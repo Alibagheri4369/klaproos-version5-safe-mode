@@ -1,0 +1,26 @@
+{
+  "name": "Klaproos Interieur",
+  "description": "Klaproos Interieur creates warm, tactile, architectural homes shaped around how you live. From turnkey residential transformations to bespoke furniture.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "api": {
+    "type": "openai",
+    "endpoint": "/api/chat",
+    "models": ["gemini-2.0-flash-exp", "gemini-1.5-pro"]
+  },
+  "features": {
+    "streaming": true,
+    "systemInstructions": true,
+    "functionCalling": true,
+    "multimodal": true
+  },
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "dev": {
+    "command": "npm run dev",
+    "port": 3000
+  }
+}

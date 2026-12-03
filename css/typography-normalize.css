@@ -1,0 +1,233 @@
+/*
+ * Typography & Button Size Normalization
+ * Ensures consistent sizing across all language versions (EN, NL, FA)
+ */
+
+/* ============================================
+   HERO SECTION - Consistent sizing for all languages
+   ============================================ */
+
+/* Hero Eyebrow */
+.hero__eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+/* Hero H1 Title - Same size for all languages */
+.hero h1 {
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+  line-height: 1.04;
+  font-weight: 500;
+}
+
+/* Hero Subtitle */
+.hero__sub {
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+/* ============================================
+   BUTTONS - Consistent sizing
+   ============================================ */
+
+.btn-x {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 0.9rem 1.6rem;
+  font-weight: 600;
+}
+
+.btn-x svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================
+   SECTION TITLES - Consistent sizing
+   ============================================ */
+
+.section-title {
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+  line-height: 1.12;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+/* ============================================
+   BODY TEXT - Consistent sizing
+   ============================================ */
+
+.section-lead {
+  font-size: clamp(0.96rem, 1.4vw, 1.12rem);
+  line-height: 1.7;
+}
+
+/* ============================================
+   NAVIGATION - Consistent sizing
+   ============================================ */
+
+.desktop-nav__link {
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+}
+
+.mobile-nav__links a {
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   RESPONSIVE OVERRIDES
+   ============================================ */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: clamp(2.15rem, 8.2vw, 3.1rem);
+  }
+
+  .btn-x {
+    font-size: 0.75rem;
+    padding: 0.85rem 1.35rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 6vw, 2.4rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: clamp(1.95rem, 8vw, 2.4rem);
+  }
+}
+
+/* ============================================
+   RTL SPECIFIC (Farsi)
+   ============================================ */
+
+[dir="rtl"] .hero h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .hero__eyebrow,
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0.02em;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] .hero__sub,
+[dir="rtl"] .section-lead {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.82;
+}
+
+[dir="rtl"] .desktop-nav__link {
+  letter-spacing: 0;
+}
+
+/* ============================================
+   REMOVE BACKDROP BLUR ON MOBILE MENU
+   ============================================ */
+/* CRITICAL FIX: Remove blurry background when mobile menu opens */
+/* The .nav-backdrop element was causing entire screen to blur and darken */
+
+.nav-backdrop,
+.nav-backdrop.is-open {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  background: transparent !important;
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Ensure no blur is applied to body or main when menu is open */
+body.nav-open,
+body.menu-open,
+html.nav-open,
+html.menu-open {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+}
+
+body.nav-open main,
+body.menu-open main,
+body.nav-open .hero,
+body.menu-open .hero {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+}
+
+/* ============================================
+   LOGO STYLING - Remove white background completely, clean display
+   ============================================ */
+/* CRITICAL: Remove ALL white backgrounds, borders, shadows from logo */
+.brand .brand-mark {
+  background: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  width: clamp(44px, 5vw, 56px) !important;
+  height: clamp(44px, 5vw, 56px) !important;
+}
+
+.brand:hover .brand-mark {
+  background: none !important;
+  box-shadow: none !important;
+  transform: scale(1.08) !important;
+}
+
+/* Remove any ::before or ::after pseudo elements */
+.brand .brand-mark::before,
+.brand .brand-mark::after {
+  display: none !important;
+}
+
+/* Ensure img has transparent background */
+.brand .brand-mark img {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Footer logo bigger */
+.footer__brand .brand .brand-mark {
+  width: clamp(52px, 6vw, 68px) !important;
+  height: clamp(52px, 6vw, 68px) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile logo */
+@media (max-width: 768px) {
+  .brand .brand-mark {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  
+  .footer__brand .brand .brand-mark {
+    width: 52px !important;
+    height: 52px !important;
+  }
+}
+
+/* Mobile nav header logo */
+.mobile-nav__brand-logo {
+  width: 40px !important;
+  height: 40px !important;
+  background: transparent !important;
+}

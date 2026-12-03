@@ -1,0 +1,304 @@
+﻿<!-- ================= PROJECTS: BEFORE & AFTER - 12 PROJECTS ================= -->
+    <section class="section section--before-after" id="projects" dir="rtl" aria-label="پروژه‌های قبل و بعد">
+      <div class="container-full">
+        <div class="ba-header">
+          <div class="ba-header__intro" data-reveal>
+            <span class="eyebrow">دگرگونی‌ها</span>
+            <h2 class="section-title">تغییرات دکوراسیون به چه شکلی اتفاق می‌افتند؟</h2>
+            <p class="section-lead">کشف کنید که چگونه طراحی سنجیده، فضاهای مسکونی را به دکوراسیون‌های متعادل و شخصی تبدیل می‌کند.</p>
+          </div>
+          <div class="ba-header__nav" data-reveal>
+            <div class="ba-counter" aria-live="polite" aria-label="شمارنده پروژه‌ها">
+              <span class="ba-counter__curr" id="baCounterCurr">۰۱</span>
+              <span class="ba-counter__sep">/</span>
+              <span class="ba-counter__total" id="baCounterTotal">۱۲</span>
+            </div>
+            <div class="ba-controls">
+              <button class="ba-nav-btn ba-nav-btn--prev" id="baPrevBtn" aria-label="پروژه قبلی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="ba-nav-btn ba-nav-btn--next" id="baNextBtn" aria-label="پروژه بعدی">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Comparison Slider - FULL WIDTH -->
+        <div class="ba-stage-wrap" data-reveal data-delay="1">
+          <div class="ba-stage" id="baStage" role="region" aria-label="مقایسه تعاملی قبل و بعد" tabindex="0">
+            <div class="ba-layer ba-layer--before">
+              <img src="../img/before-after/before/project-1-before.webp" id="baImgBefore" alt="پروژه ۱ قبل از بازسازی" class="ba-img" width="800" height="600" loading="eager" decoding="async">
+              <span class="ba-badge ba-badge--before">قبل</span>
+            </div>
+            <div class="ba-layer ba-layer--after" id="baAfterLayer">
+              <img src="../img/before-after/after/project-1-after.webp" id="baImgAfter" alt="پروژه ۱ بعد از بازسازی" class="ba-img" width="800" height="600" loading="eager" decoding="async">
+              <span class="ba-badge ba-badge--after">بعد</span>
+            </div>
+            <div class="ba-divider" id="baDivider" role="slider" aria-label="موقعیت لغزنده مقایسه" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+              <div class="ba-divider__line"></div>
+              <div class="ba-divider__handle" aria-hidden="true">
+                <svg class="ba-divider__arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="ba-hint" id="baHint" aria-hidden="true">برای مقایسه، خط جداکننده را بکشید</div>
+          </div>
+        </div>
+
+        <!-- Project Carousel - FULL WIDTH SCROLLABLE -->
+        <div class="ba-carousel-wrap-full" data-reveal data-delay="2">
+          <button class="ba-carousel-btn ba-carousel-btn--prev" id="baCarouselPrev" aria-label="پروژه قبلی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+          </button>
+          <div class="ba-thumbs-track" id="baThumbsTrack" role="tablist" aria-label="انتخاب پروژه">
+            
+            <!-- Project 1 -->
+            <button class="ba-thumb is-active" role="tab" aria-selected="true" aria-label="پروژه ۱"
+              data-index="0"
+              data-before="../img/before-after/before/project-1-before.webp"
+              data-after="../img/before-after/after/project-1-after.webp"
+              data-cat="نشیمن"
+              data-title="دگرگونی اتاق نشیمن اول"
+              data-meta="آمستردام · ۲۰۲۴"
+              data-desc="بازطراحی کامل اتاق نشیمن — دیوارهای لایم‌واش کرم، شومینه مینیمال، مبل بوکله منحنی و پارکت بلوط شاه‌ماهی."
+              data-alt-before="پروژه ۱ قبل از بازسازی"
+              data-alt-after="پروژه ۱ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-1-after.webp" alt="پروژه ۱" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۱</span>
+              </div>
+            </button>
+
+            <!-- Project 2 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۲"
+              data-index="1"
+              data-before="../img/before-after/before/project-2-before.webp"
+              data-after="../img/before-after/after/project-2-after.webp"
+              data-cat="آشپزخانه"
+              data-title="بازسازی آشپزخانه مدرن"
+              data-meta="روتردام · ۲۰۲۴"
+              data-desc="آشپزخانه مدرن با کابینت‌های چوب بلوط، سنگ مرمر طبیعی و نورپردازی مخفی LED."
+              data-alt-before="پروژه ۲ قبل از بازسازی"
+              data-alt-after="پروژه ۲ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-2-after.webp" alt="پروژه ۲" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۲</span>
+              </div>
+            </button>
+
+            <!-- Project 3 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۳"
+              data-index="2"
+              data-before="../img/before-after/before/project-3-before.webp"
+              data-after="../img/before-after/after/project-3-after.webp"
+              data-cat="اتاق خواب"
+              data-title="سوئیت خواب آرامش‌بخش"
+              data-meta="اوترخت · ۲۰۲۳"
+              data-desc="فضای خواب آرام با دیوارپوش‌های پارچه‌ای، نور طبیعی فراوان و کمدهای دیواری سفارشی."
+              data-alt-before="پروژه ۳ قبل از بازسازی"
+              data-alt-after="پروژه ۳ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-3-after.webp" alt="پروژه ۳" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۳</span>
+              </div>
+            </button>
+
+            <!-- Project 4 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۴"
+              data-index="3"
+              data-before="../img/before-after/before/project-4-before.webp"
+              data-after="../img/before-after/after/project-4-after.webp"
+              data-cat="حمام"
+              data-title="حمام لوکس مینیمال"
+              data-meta="لاهه · ۲۰۲۴"
+              data-desc="حمام مدرن با سنگ تراورتن، شیرآلات برنجی و دوش شیشه‌ای تمام قد."
+              data-alt-before="پروژه ۴ قبل از بازسازی"
+              data-alt-after="پروژه ۴ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-4-after.webp" alt="پروژه ۴" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۴</span>
+              </div>
+            </button>
+
+            <!-- Project 5 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۵"
+              data-index="4"
+              data-before="../img/before-after/before/project-5-before.webp"
+              data-after="../img/before-after/after/project-5-after.webp"
+              data-cat="فضای کار"
+              data-title="دفتر کار خانگی"
+              data-meta="آیندهوون · ۲۰۲۴"
+              data-desc="فضای کاری معماری با میز معلق چوب بلوط، کمد دیواری‌های سفارشی و نور LED."
+              data-alt-before="پروژه ۵ قبل از بازسازی"
+              data-alt-after="پروژه ۵ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-5-after.webp" alt="پروژه ۵" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۵</span>
+              </div>
+            </button>
+
+            <!-- Project 6 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۶"
+              data-index="5"
+              data-before="../img/before-after/before/project-6-before.webp"
+              data-after="../img/before-after/after/project-6-after.webp"
+              data-cat="آشپزخانه"
+              data-title="آشپزخانه سبز زمردی"
+              data-meta="گرونینگن · ۲۰۲۳"
+              data-desc="کابینت‌های سبز تیره سفارشی همراه با سنگ مرمر صیقل‌خورده و جزئیات برنجی."
+              data-alt-before="پروژه ۶ قبل از بازسازی"
+              data-alt-after="پروژه ۶ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-6-after.webp" alt="پروژه ۶" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۶</span>
+              </div>
+            </button>
+
+            <!-- Project 7 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۷"
+              data-index="6"
+              data-before="../img/before-after/before/project-7-before.webp"
+              data-after="../img/before-after/after/project-7-after.webp"
+              data-cat="نشیمن"
+              data-title="سالن پذیرایی گالری"
+              data-meta="هارلم · ۲۰۲۴"
+              data-desc="سقف‌های بلند، پوشش بتن‌اکسپوز ظریف و پنل‌های دیواری سفارشی برای حس گالری هنری."
+              data-alt-before="پروژه ۷ قبل از بازسازی"
+              data-alt-after="پروژه ۷ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-7-after.webp" alt="پروژه ۷" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۷</span>
+              </div>
+            </button>
+
+            <!-- Project 8 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۸"
+              data-index="7"
+              data-before="../img/before-after/before/project-8-before.webp"
+              data-after="../img/before-after/after/project-8-after.webp"
+              data-cat="اتاق خواب"
+              data-title="سوئیت خواب چوب گردو"
+              data-meta="لایدن · ۲۰۲۴"
+              data-desc="دیوارپوش‌های گرم چوب گردو، پرده‌های کتانی طبیعی و میزهای پاتختی معلق."
+              data-alt-before="پروژه ۸ قبل از بازسازی"
+              data-alt-after="پروژه ۸ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-8-after.webp" alt="پروژه ۸" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۸</span>
+              </div>
+            </button>
+
+            <!-- Project 9 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۹"
+              data-index="8"
+              data-before="../img/before-after/before/project-9-before.webp"
+              data-after="../img/before-after/after/project-9-after.webp"
+              data-cat="آشپزخانه"
+              data-title="جزیره آشپزخانه یکپارچه"
+              data-meta="دلفت · ۲۰۲۳"
+              data-desc="خطوط معماری شفاف با چوب گردوی روغن‌خورده و نورپردازی مخفی در شلف‌ها."
+              data-alt-before="پروژه ۹ قبل از بازسازی"
+              data-alt-after="پروژه ۹ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-9-after.webp" alt="پروژه ۹" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۰۹</span>
+              </div>
+            </button>
+
+            <!-- Project 10 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۱۰"
+              data-index="9"
+              data-before="../img/before-after/before/project-10-before.webp"
+              data-after="../img/before-after/after/project-10-after.webp"
+              data-cat="نشیمن"
+              data-title="اتاق نشیمن بوکله"
+              data-meta="ماستریخت · ۲۰۲۴"
+              data-desc="فضای گرم با مبلمان منحنی بوکله، چراغ‌های برنجی و فرش پشمی دست‌بافت."
+              data-alt-before="پروژه ۱۰ قبل از بازسازی"
+              data-alt-after="پروژه ۱۰ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-10-after.webp" alt="پروژه ۱۰" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۱۰</span>
+              </div>
+            </button>
+
+            <!-- Project 11 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۱۱"
+              data-index="10"
+              data-before="../img/before-after/before/project-11-before.webp"
+              data-after="../img/before-after/after/project-11-after.webp"
+              data-cat="حمام"
+              data-title="حمام مرمر و برنج"
+              data-meta="نایمخن · ۲۰۲۳"
+              data-desc="حمام لوکس با سنگ مرمر کالاکاتا، شیرآلات برنجی طلایی و نورپردازی معماری."
+              data-alt-before="پروژه ۱۱ قبل از بازسازی"
+              data-alt-after="پروژه ۱۱ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-11-after.webp" alt="پروژه ۱۱" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۱۱</span>
+              </div>
+            </button>
+
+            <!-- Project 12 -->
+            <button class="ba-thumb" role="tab" aria-selected="false" aria-label="پروژه ۱۲"
+              data-index="11"
+              data-before="../img/before-after/before/project-12-before.webp"
+              data-after="../img/before-after/after/project-12-after.webp"
+              data-cat="فضای کار"
+              data-title="کتابخانه خانگی"
+              data-meta="زووله · ۲۰۲۴"
+              data-desc="کتابخانه‌های سفارشی چوب بلوط تا سقف، نردبان لغزنده برنجی و نورپردازی نقطه‌ای."
+              data-alt-before="پروژه ۱۲ قبل از بازسازی"
+              data-alt-after="پروژه ۱۲ بعد از بازسازی">
+              <div class="ba-thumb__media">
+                <img src="../img/before-after/after/project-12-after.webp" alt="پروژه ۱۲" class="ba-thumb__img" loading="lazy" width="200" height="150">
+              </div>
+              <div class="ba-thumb__info">
+                <span class="ba-thumb__num">۱۲</span>
+              </div>
+            </button>
+
+          </div>
+          <button class="ba-carousel-btn ba-carousel-btn--next" id="baCarouselNext" aria-label="پروژه بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Project Description - BELOW Carousel -->
+        <div class="ba-editorial" id="baEditorial" data-reveal data-delay="3">
+          <div class="ba-editorial__identity">
+            <span class="ba-editorial__cat" id="baCat">نشیمن</span>
+            <h3 class="ba-editorial__title" id="baTitle">دگرگونی اتاق نشیمن اول</h3>
+            <div class="ba-editorial__meta" id="baMeta">آمستردام · ۲۰۲۴</div>
+          </div>
+          <div class="ba-editorial__narrative">
+            <p class="ba-editorial__desc" id="baDesc">بازطراحی کامل اتاق نشیمن — دیوارهای لایم‌واش کرم، شومینه مینیمال، مبل بوکله منحنی و پارکت بلوط شاه‌ماهی.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>

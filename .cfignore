@@ -1,0 +1,69 @@
+# Cloudflare Pages - Files to ignore during deployment
+
+# Development files
+.agents/
+.claude/
+.git/
+.kiro/
+.vscode/
+.wrangler/
+node_modules/
+src/
+
+# Large folders not needed for live site
+cms-desktop
+cms-desktop/**
+cart postal3d/
+gallery image/
+gallery service/
+project image/
+img/about us/
+img/befor and afer/
+img/hero section/
+img/hime galery/
+img/logo/
+preview.png
+
+# Documentation and config
+*.md
+!README.md
+*.txt
+!robots.txt
+.gitignore
+.cfignore
+package.json
+package-lock.json
+wrangler.toml
+server.js
+skills-lock.json
+
+# Scripts
+*.ps1
+*.py
+*.cjs
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+*.log
+
+# Test files
+test-*.html
+
+# Build tools
+minify-*.cjs
+optimize-*.cjs
+fix-*.cjs
+translate_*.py
+bulk_*.ps1
+create-*.ps1
+
+# API folder (if using Cloudflare Workers)
+api/
+
+# Documentation
+docs/
+
+# Locales (if not needed)
+locales/

@@ -1,0 +1,180 @@
+# ═══════════════════════════════════════════════════════════
+#  دستورات Deploy به GitHub — آماده برای Copy & Paste
+# ═══════════════════════════════════════════════════════════
+
+# ───────────────────────────────────────────────────────────
+# مرحله 1: ساخت Repository در GitHub
+# ───────────────────────────────────────────────────────────
+
+1. برو به: https://github.com/new
+
+2. تنظیمات را به این شکل وارد کن:
+   Repository name: klaproos-org
+   Description: Premium Interior Design & Consultation System — Production Ready
+   Visibility: Public (یا Private)
+   
+   ❌ DO NOT check any of these:
+      - Add a README file
+      - Add .gitignore
+      - Choose a license
+   
+3. کلیک "Create repository"
+
+
+# ───────────────────────────────────────────────────────────
+# مرحله 2: Connect Local Repo to GitHub
+# ───────────────────────────────────────────────────────────
+
+# این دستورات را در PowerShell اجرا کن:
+
+cd "C:\Users\Alibexar\Downloads\klaproos org"
+
+git remote add origin https://github.com/Alibagheri4369/klaproos-org.git
+
+git branch -M main
+
+git push -u origin main
+
+
+# ───────────────────────────────────────────────────────────
+# تایید موفقیت
+# ───────────────────────────────────────────────────────────
+
+# بعد از push، برو به این آدرس:
+https://github.com/Alibagheri4369/klaproos-org
+
+# باید تمام فایل‌ها را ببینی!
+
+
+# ───────────────────────────────────────────────────────────
+# مرحله 3: Deploy به Vercel
+# ───────────────────────────────────────────────────────────
+
+# روش 1: از Vercel Dashboard (توصیه می‌شود)
+
+1. برو به: https://vercel.com/
+2. Sign in with GitHub
+3. کلیک "Add New..." → "Project"
+4. Import کن: Alibagheri4369/klaproos-org
+5. تنظیمات:
+   Framework Preset: Other
+   Root Directory: ./
+   Build Command: (leave empty)
+   Output Directory: (leave empty)
+   Install Command: (leave empty)
+6. کلیک "Deploy"
+
+
+# روش 2: با Vercel CLI (اگر CLI نصب کردی)
+
+npm install -g vercel
+vercel login
+vercel --prod
+
+
+# ───────────────────────────────────────────────────────────
+# مرحله 4: تنظیم Environment Variables در Vercel
+# ───────────────────────────────────────────────────────────
+
+1. برو به: https://vercel.com/Alibagheri4369/klaproos-org/settings/environment-variables
+
+2. این متغیرها را یکی یکی اضافه کن:
+
+   Name: TURNSTILE_SECRET_KEY
+   Value: [کلید Turnstile Secret که از Cloudflare گرفتی]
+   Environments: Production ✓  Preview ✓  Development ✓
+   
+   Name: EMAIL_API_KEY
+   Value: [کلید API که از Resend گرفتی - شروع با re_]
+   Environments: Production ✓  Preview ✓  Development ✓
+   
+   Name: EMAIL_FROM
+   Value: noreply@klaproosinterieur.nl
+   Environments: Production ✓  Preview ✓  Development ✓
+   
+   Name: CONTACT_TO_EMAIL
+   Value: klaproosinterieur@gmail.com
+   Environments: Production ✓  Preview ✓  Development ✓
+
+3. Save کن
+
+
+# ───────────────────────────────────────────────────────────
+# مرحله 5: Redeploy (بعد از تنظیم Variables)
+# ───────────────────────────────────────────────────────────
+
+# روش 1: از Vercel Dashboard
+برو به: https://vercel.com/Alibagheri4369/klaproos-org
+Deployments → آخرین deployment → ... (سه نقطه) → Redeploy
+
+# روش 2: با CLI
+vercel --prod
+
+
+# ───────────────────────────────────────────────────────────
+# تست نهایی
+# ───────────────────────────────────────────────────────────
+
+1. باز کن: https://klaproos-org.vercel.app
+
+2. رفتن به: /consultation.html
+
+3. فرم را پر کن و submit کن
+
+4. بررسی email در: klaproosinterieur@gmail.com
+
+
+# ═══════════════════════════════════════════════════════════
+#  لینک‌های مهم
+# ═══════════════════════════════════════════════════════════
+
+GitHub Repository:
+https://github.com/Alibagheri4369/klaproos-org
+
+Vercel Dashboard:
+https://vercel.com/dashboard
+
+Vercel Project:
+https://vercel.com/Alibagheri4369/klaproos-org
+
+Production URL (بعد از deploy):
+https://klaproos-org.vercel.app
+
+
+# ═══════════════════════════════════════════════════════════
+#  نکات مهم
+# ═══════════════════════════════════════════════════════════
+
+✅ Git repository آماده است (22 commits)
+✅ همه فایل‌ها commit شده
+✅ .gitignore صحیح است (هیچ secret ای expose نشده)
+✅ Documentation کامل است
+✅ Code production-ready است
+
+⚠️ قبل از تست باید:
+   1. Turnstile setup کنی
+   2. Resend setup کنی
+   3. Environment variables رو در Vercel تنظیم کنی
+
+📧 Email Destination: klaproosinterieur@gmail.com
+🔑 Frontend Turnstile Site Keys باید در این فایل‌ها جایگزین شوند:
+   - consultation.html (line 290)
+   - js/consultation-form.js (line 12)
+
+
+# ═══════════════════════════════════════════════════════════
+# اگر مشکلی پیش آمد
+# ═══════════════════════════════════════════════════════════
+
+# مشکل: remote origin already exists
+git remote remove origin
+git remote add origin https://github.com/Alibagheri4369/klaproos-org.git
+
+# مشکل: failed to push
+git pull origin main --allow-unrelated-histories
+git push -u origin main --force
+
+# مشکل: authentication failed
+# از Personal Access Token استفاده کن:
+# https://github.com/settings/tokens
+

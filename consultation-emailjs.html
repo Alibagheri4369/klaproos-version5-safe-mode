@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Consultation — Klaproos Interieur</title>
+  
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; line-height: 1.6; background: #FAF8F5; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #3B342E; margin-bottom: 10px; }
+    .subtitle { text-align: center; color: #7A7465; margin-bottom: 30px; font-size: 14px; }
+    .notice { background: #E8F5E9; border-left: 4px solid #4CAF50; padding: 15px; margin-bottom: 30px; font-size: 14px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #3B342E; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #DCD5CC; border-radius: 4px; font-size: 15px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #C6A56A; }
+    textarea { resize: vertical; min-height: 100px; }
+    button { width: 100%; padding: 16px; background: #3B342E; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+    button:hover { background: #C6A56A; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .required { color: #C6A56A; }
+    .loading { display: none; text-align: center; padding: 20px; }
+    .loading.active { display: block; }
+    .spinner { border: 3px solid #EFECE6; border-top: 3px solid #C6A56A; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .result { margin-top: 20px; padding: 15px; border-radius: 4px; display: none; }
+    .result.success { background: #E8F5E9; border-left: 4px solid #4CAF50; color: #2E7D32; display: block; }
+    .result.error { background: #FFEBEE; border-left: 4px solid #F44336; color: #C62828; display: block; }
+    .setup-notice { background: #FFF4E6; border-left: 4px solid #FF9800; padding: 15px; margin-bottom: 30px; font-size: 13px; }
+    .setup-notice code { background: #FFE0B2; padding: 2px 6px; border-radius: 2px; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Request a Consultation</h1>
+  <p class="subtitle">Klaproos Interieur — Interior Design & Consultation</p>
+  
+  <div class="setup-notice">
+    <strong>⚙️ Setup EmailJS اول:</strong><br>
+    1. برو به <a href="https://www.emailjs.com" target="_blank">EmailJS.com</a> و ثبت‌نام کن<br>
+    2. Add Email Service (Gmail) و login کن<br>
+    3. Create Template با نام <code>consultation_request</code><br>
+    4. دریافت کلیدها و جایگزین کن در خط 192-194 این فایل<br>
+    5. Save و test کن!
+  </div>
+  
+  <div class="notice">
+    ✅ این فرم از EmailJS استفاده می‌کند - مستقیماً به Gmail ارسال می‌شود!
+  </div>
+
+  <form id="emailjsForm">
+    <div class="field">
+      <label for="name">Full Name <span class="required">*</span></label>
+      <input type="text" id="name" name="name" required minlength="2" maxlength="100">
+    </div>
+    
+    <div class="field">
+      <label for="email">Email Address <span class="required">*</span></label>
+      <input type="email" id="email" name="email" required maxlength="254">
+    </div>
+    
+    <div class="field">
+      <label for="phone">Phone Number <span class="required">*</span></label>
+      <input type="tel" id="phone" name="phone" required>
+    </div>
+    
+    <div class="field">
+      <label for="service">Service Type <span class="required">*</span></label>
+      <select id="service" name="service" required>
+        <option value="">Select a service...</option>
+        <option value="Online Interior Advice">Online Interior Advice</option>
+        <option value="Home Visit Advice">Home Visit Advice</option>
+        <option value="Room Refresh">Room Refresh</option>
+        <option value="Complete Room">Complete Room</option>
+        <option value="Whole Home">Whole Home</option>
+        <option value="Design & Shop">Design & Shop</option>
+        <option value="Signature Home">Signature Home</option>
+      </select>
+    </div>
+    
+    <div class="field">
+      <label for="budget">Approximate Budget</label>
+      <select id="budget" name="budget">
+        <option value="">Prefer not to say</option>
+        <option value="Under €10,000">Under €10,000</option>
+        <option value="€10,000 – €25,000">€10,000 – €25,000</option>
+        <option value="€25,000 – €50,000">€25,000 – €50,000</option>
+        <option value="€50,000 – €100,000">€50,000 – €100,000</option>
+        <option value="€100,000+">€100,000+</option>
+      </select>
+    </div>
+    
+    <div class="field">
+      <label for="timing">Project Timeline</label>
+      <select id="timing" name="timing">
+        <option value="">Not sure yet</option>
+        <option value="Ready to start immediately">Ready to start immediately</option>
+        <option value="Within 1-3 months">Within 1-3 months</option>
+        <option value="Within 3-6 months">Within 3-6 months</option>
+        <option value="6+ months">6+ months</option>
+        <option value="Just planning / exploring">Just planning / exploring</option>
+      </select>
+    </div>
+    
+    <div class="field">
+      <label for="project_description">Project Description <span class="required">*</span></label>
+      <textarea id="project_description" name="project_description" required minlength="10" maxlength="3000" placeholder="Tell us about your project..."></textarea>
+    </div>
+    
+    <div class="field">
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" name="notes" maxlength="3000"></textarea>
+    </div>
+    
+    <button type="submit" id="submitBtn">Send Request →</button>
+    
+    <p style="text-align: center; margin-top: 15px; font-size: 13px; color: #7A7465;">
+      * Required fields
+    </p>
+  </form>
+  
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p style="margin-top: 15px; color: #7A7465;">Sending your request...</p>
+  </div>
+  
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  // Initialize EmailJS
+  // ⚠️ جایگزین کن با کلیدهای خودت از EmailJS Dashboard
+  
+  emailjs.init('YOUR_PUBLIC_KEY_HERE'); // Public Key از Account → API Keys
+  
+  const SERVICE_ID = 'YOUR_SERVICE_ID_HERE'; // مثل: service_abc123
+  const TEMPLATE_ID = 'YOUR_TEMPLATE_ID_HERE'; // مثل: template_xyz789
+  
+  const form = document.getElementById('emailjsForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const loading = document.getElementById('loading');
+  const result = document.getElementById('result');
+  
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Hide previous result
+    result.className = 'result';
+    result.textContent = '';
+    
+    // Show loading
+    form.style.display = 'none';
+    loading.classList.add('active');
+    submitBtn.disabled = true;
+    
+    // Get form data
+    const formData = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      service: document.getElementById('service').value,
+      budget: document.getElementById('budget').value || 'Not specified',
+      timing: document.getElementById('timing').value || 'Not specified',
+      project_description: document.getElementById('project_description').value.trim(),
+      notes: document.getElementById('notes').value.trim() || 'None',
+      submission_date: new Date().toLocaleString('en-NL', { timeZone: 'Europe/Amsterdam' })
+    };
+    
+    try {
+      // Send email via EmailJS
+      const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, formData);
+      
+      console.log('Success!', response);
+      
+      // Show success
+      loading.classList.remove('active');
+      result.className = 'result success';
+      result.innerHTML = `
+        <strong>✅ Success!</strong><br>
+        Your consultation request has been sent successfully.<br>
+        We will review your request and contact you soon at: <strong>${formData.email}</strong>
+      `;
+      
+      // Reset form
+      form.reset();
+      
+    } catch (error) {
+      console.error('Failed:', error);
+      
+      // Show error
+      loading.classList.remove('active');
+      form.style.display = 'block';
+      submitBtn.disabled = false;
+      
+      result.className = 'result error';
+      result.innerHTML = `
+        <strong>❌ Error</strong><br>
+        Failed to send your request. Please try again or contact us directly at:<br>
+        <strong>klaproosinterieur@gmail.com</strong><br><br>
+        <small>Error: ${error.text || error.message || 'Unknown error'}</small>
+      `;
+    }
+  });
+</script>
+
+</body>
+</html>

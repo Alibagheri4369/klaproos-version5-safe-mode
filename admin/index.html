@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Klaproos Interieur — Studio CMS</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.min.css?v=13">
+  <link rel="stylesheet" href="/css/accordion-gallery.css?v=10">
+  <link rel="stylesheet" href="/admin/admin.css?v=3">
+</head>
+<body class="adm-body">
+  <!-- Auth Gate (Login or First-Run Setup) -->
+  <div class="adm-auth-shell" id="admAuthShell" hidden>
+    <div class="adm-auth-card">
+      <div class="adm-auth-toprow">
+        <div class="adm-auth-brand">
+          <img src="/img/klaproos-logo.webp" alt="Klaproos Interieur" width="44" height="44">
+          <div>
+            <div class="adm-auth-brand__name">Klaproos Interieur</div>
+            <div class="adm-auth-brand__sub" data-i18n="authSub">Content &amp; Reviews Management</div>
+          </div>
+        </div>
+        <div class="cms-lang-switch cms-lang-switch--compact" role="group" aria-label="CMS UI Language">
+          <button type="button" class="cms-lang-switch__btn" data-cms-ui-lang="en">EN</button>
+          <button type="button" class="cms-lang-switch__btn" data-cms-ui-lang="fa">فا</button>
+        </div>
+      </div>
+
+      <!-- First-run setup form -->
+      <form id="admSetupForm" class="adm-auth-form" hidden novalidate>
+        <h1 class="adm-auth-title" data-i18n="setupTitle">Initialize Administrator</h1>
+        <p class="adm-auth-lead" data-i18n="setupLead">
+          Configure the initial password for administrator account klaproos0011. You can also set KLAPROOS_ADMIN_PASSWORD in server secrets.
+        </p>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupUsername" data-i18n="setupUsernameLabel">Username</label>
+          <input class="adm-input" id="setupUsername" type="text" value="klaproos0011" readonly>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupPassword" data-i18n="setupPasswordLabel">New Password (min 10 characters)</label>
+          <input class="adm-input" id="setupPassword" type="password" autocomplete="new-password" minlength="10" required>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupPasswordConfirm" data-i18n="setupConfirmLabel">Confirm Password</label>
+          <input class="adm-input" id="setupPasswordConfirm" type="password" autocomplete="new-password" minlength="10" required>
+        </div>
+
+        <div class="adm-alert adm-alert--error" id="setupError" hidden role="alert"></div>
+
+        <button class="adm-btn adm-btn--primary adm-btn--full" type="submit" id="setupSubmitBtn" data-i18n="setupSubmit">
+          Save Password &amp; Sign In
+        </button>
+      </form>
+
+      <!-- Standard Login Form -->
+      <form id="admLoginForm" class="adm-auth-form" hidden novalidate>
+        <h1 class="adm-auth-title" data-i18n="loginTitle">Administrator Sign In</h1>
+        <p class="adm-auth-lead" data-i18n="loginLead">Sign in to manage customer reviews, the homepage gallery, and all 12 before &amp; after projects.</p>
+
+        <div class="adm-field">
+          <label class="adm-label" for="loginUsername" data-i18n="loginUsernameLabel">Username</label>
+          <input class="adm-input" id="loginUsername" name="username" type="text" autocomplete="username" placeholder="klaproos0011" required>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="loginPassword" data-i18n="loginPasswordLabel">Password</label>
+          <input class="adm-input" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <div class="adm-alert adm-alert--error" id="loginError" hidden role="alert"></div>
+
+        <button class="adm-btn adm-btn--primary adm-btn--full" type="submit" id="loginSubmitBtn" data-i18n="loginSubmit">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Dashboard Workspace -->
+  <div class="adm-app" id="admApp" hidden>
+    <header class="adm-topbar">
+      <div class="adm-topbar__brand">
+        <img src="/img/klaproos-logo.webp" alt="Klaproos" width="36" height="36">
+        <div>
+          <span class="adm-topbar__title" data-i18n="brandTitle">Klaproos Studio CMS</span>
+          <span class="adm-topbar__meta" id="admAdminBadge">klaproos0011</span>
+        </div>
+      </div>
+
+      <!-- Main CMS Navigation -->
+      <nav class="cms-main-nav" role="tablist" aria-label="CMS Sections">
+        <button type="button" class="cms-nav-btn is-active" data-cms-section="dashboard" role="tab" aria-selected="true" data-i18n="navDashboard">Dashboard</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="pages" role="tab" aria-selected="false" data-i18n="navPages">Pages &amp; Content</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="globals" role="tab" aria-selected="false" data-i18n="navGlobals">Global Settings</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="seo" role="tab" aria-selected="false" data-i18n="navSeo">SEO &amp; Metadata</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="media" role="tab" aria-selected="false" data-i18n="navMedia">Media Library</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="reviews" role="tab" aria-selected="false" data-i18n="navReviews">Customer Reviews</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="gallery" role="tab" aria-selected="false" data-i18n="navGallery">Gallery Management</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="before-after" role="tab" aria-selected="false" data-i18n="navBeforeAfter">Before &amp; After</button>
+        <button type="button" class="cms-nav-btn" data-cms-section="history" role="tab" aria-selected="false" data-i18n="navHistory">Version History</button>
+      </nav>
+
+      <div class="adm-topbar__actions">
+        <div class="cms-topbar-search-wrap">
+          <input class="adm-input" id="cmsGlobalSearchInput" type="search" data-i18n-placeholder="globalSearchPlaceholder" placeholder="Search CMS pages, gallery, projects, reviews…">
+          <div class="cms-search-results" id="cmsGlobalSearchResults" hidden></div>
+        </div>
+        <span class="cms-unsaved-badge" id="cmsUnsavedBadge" hidden data-i18n="unsavedBadge">Unsaved edits</span>
+        <div class="cms-lang-switch" role="group" aria-label="CMS UI Language">
+          <button type="button" class="cms-lang-switch__btn" data-cms-ui-lang="en">EN</button>
+          <button type="button" class="cms-lang-switch__btn" data-cms-ui-lang="fa">فا</button>
+        </div>
+        <button type="button" class="adm-btn adm-btn--primary" id="cmsPublishAllBtn" data-i18n="publishAllBtn">Publish All</button>
+        <button type="button" class="adm-btn adm-btn--secondary" id="cmsSecurityBtn" data-i18n="securityBtn">Security</button>
+        <a href="/" class="adm-btn adm-btn--ghost" id="cmsViewWebsiteLink" target="_blank" rel="noopener" data-i18n="viewWebsite">View Website</a>
+        <button type="button" class="adm-btn adm-btn--secondary" id="admRefreshBtn" data-i18n="refresh">Refresh</button>
+        <button type="button" class="adm-btn adm-btn--ghost" id="admLogoutBtn" data-i18n="signOut">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <!-- Global CMS Toast Feedback -->
+      <div class="adm-alert adm-alert--success" id="admToastSuccess" hidden role="status"></div>
+      <div class="adm-alert adm-alert--error" id="admToastError" hidden role="alert"></div>
+
+      <!-- ================================================================
+           SECTION 0: STUDIO CMS DASHBOARD OVERVIEW
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionDashboard" hidden aria-label="Studio CMS Overview">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="dashTitle">Studio CMS Overview</h1>
+              <p class="cms-page-sub" data-i18n="dashSubtitle">Manage pages, multilingual copy, global settings, media assets, and publishing state across the website.</p>
+            </div>
+            <div class="cms-quick-actions">
+              <button type="button" class="adm-btn adm-btn--primary" id="cmsDashOpenPagesBtn" data-i18n="dashOpenPages">Edit Pages &amp; Sections</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsDashOpenGlobalsBtn" data-i18n="dashOpenGlobals">Edit Global Settings</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsDashOpenMediaBtn" data-i18n="dashOpenMedia">Browse Media Library</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsDashExportBtn" data-i18n="dashExportPublished">Export Published Snapshot</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="adm-kpi-grid" aria-label="Studio CMS overview statistics">
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashPagesCount">Managed Pages</div><div class="adm-kpi-value" id="cmsDashKpiPages">4</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashSectionsCount">Active Sections</div><div class="adm-kpi-value" id="cmsDashKpiSections">0</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashCollectionsCount">Collection Items</div><div class="adm-kpi-value" id="cmsDashKpiCols">0</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashMediaCount">Media Assets</div><div class="adm-kpi-value" id="cmsDashKpiMedia">0</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashUnpublishedCount">Unpublished Drafts</div><div class="adm-kpi-value adm-kpi-value--amber" id="cmsDashKpiUnpub">0</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-label" data-i18n="dashCompleteness">Translation Health</div><div class="adm-kpi-value adm-kpi-value--green" id="cmsDashKpiComp">100%</div></div>
+        </section>
+
+        <div class="cms-dash-grid">
+          <section class="adm-panel">
+            <div class="adm-panel__head"><h2 data-i18n="dashPagesHealthTitle">Pages &amp; Draft Status</h2></div>
+            <div class="cms-pages-health-grid" id="cmsDashPagesHealth"></div>
+          </section>
+          <section class="adm-panel">
+            <div class="adm-panel__head"><h2 data-i18n="dashRecentHistory">Recent CMS Activity</h2></div>
+            <div class="adm-table-wrap">
+              <table class="adm-table" style="min-width:0">
+                <thead>
+                  <tr>
+                    <th data-i18n="historyColWhen">Timestamp</th>
+                    <th data-i18n="historyColAction">Action</th>
+                    <th data-i18n="historyColSummary">Summary</th>
+                    <th data-i18n="thActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cmsDashRecentBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 0B: PAGES, SECTIONS & BOUND COLLECTIONS
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionPages" hidden aria-label="Pages and Visual Section Editor">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="pagesTitle">Pages &amp; Visual Section Editor</h1>
+              <p class="cms-page-sub" data-i18n="pagesSubtitle">Select a page, reorder or toggle sections, edit multilingual text &amp; images, preview responsive drafts, and publish.</p>
+            </div>
+            <div class="cms-toolbar__actions">
+              <div class="adm-status-tabs" id="cmsPagesTabs" role="tablist">
+                <button type="button" class="adm-tab is-active" data-site-page="home" data-i18n="pageHome">Homepage</button>
+                <button type="button" class="adm-tab" data-site-page="about" data-i18n="pageAbout">About Studio</button>
+                <button type="button" class="adm-tab" data-site-page="service" data-i18n="pageService">Services (7 Tiers)</button>
+                <button type="button" class="adm-tab" data-site-page="consultation" data-i18n="pageConsultation">Consultation</button>
+              </div>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsPagesPreviewBtn" data-i18n="pagesPreviewBtn">Live Responsive Preview</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsPagesAddSectionBtn" data-i18n="pagesAddSection">+ Add Custom Section</button>
+              <button type="button" class="adm-btn adm-btn--primary" id="cmsPagesPublishBtn" data-i18n="pagesPublishAll">Publish Page Changes</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsPagesRestoreOrderBtn" data-i18n="pagesRestoreOrder">Restore Section Order</button>
+              <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsPagesRestorePageBtn" data-i18n="pagesRestorePage">Load Baseline Draft</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cms-pages-workspace">
+          <div class="adm-panel">
+            <div class="adm-panel__head"><h2 data-i18n="pagesSectionsListTitle">Page Sections Order &amp; Visibility</h2></div>
+            <div class="cms-section-list" id="cmsPagesSectionList"></div>
+            <div id="cmsPagesDeletedWrap" hidden style="margin-top:1rem">
+              <div class="cms-fieldset-title" data-i18n="pagesDeletedSectionsTitle">Removed Sections (Recoverable)</div>
+              <div class="cms-section-list" id="cmsPagesDeletedList"></div>
+            </div>
+          </div>
+
+          <div class="adm-panel" id="cmsSectionInspectorBody"></div>
+        </div>
+
+        <div class="cms-collections-block" id="cmsPagesCollectionsWrap"></div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 0C: GLOBAL WEBSITE SETTINGS
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionGlobals" hidden aria-label="Global Settings">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="globalsTitle">Global Website Settings</h1>
+              <p class="cms-page-sub" data-i18n="globalsSubtitle">Manage brand identity, header labels, footer details, contact channels, floating widget, and form messages.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cms-globals-grid">
+          <div class="cms-globals-nav" id="cmsGlobalsNav"></div>
+          <div class="adm-panel" id="cmsGlobalsEditorBody"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 0D: SEO & METADATA MANAGER
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionSeo" hidden aria-label="SEO and Metadata">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="seoTitle">SEO &amp; Social Metadata Manager</h1>
+              <p class="cms-page-sub" data-i18n="seoSubtitle">Edit page titles, meta descriptions, OpenGraph share cards, and canonical URLs per page and language.</p>
+            </div>
+            <div class="cms-toolbar__actions">
+              <div class="adm-status-tabs" id="cmsSeoPageTabs">
+                <button type="button" class="adm-tab is-active" data-seo-page="home" data-i18n="pageHome">Homepage</button>
+                <button type="button" class="adm-tab" data-seo-page="about" data-i18n="pageAbout">About Studio</button>
+                <button type="button" class="adm-tab" data-seo-page="service" data-i18n="pageService">Services</button>
+                <button type="button" class="adm-tab" data-seo-page="consultation" data-i18n="pageConsultation">Consultation</button>
+              </div>
+              <div class="adm-status-tabs" id="cmsSeoLangTabs">
+                <button type="button" class="adm-tab is-active" data-seo-lang="nl">Nederlands</button>
+                <button type="button" class="adm-tab" data-seo-lang="en">English</button>
+                <button type="button" class="adm-tab" data-seo-lang="fa">فارسی</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="adm-panel" id="cmsSeoEditorBody"></div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 0E: CENTRALIZED MEDIA LIBRARY
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionMedia" hidden aria-label="Media Library">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="mediaTitle">Centralized Media Library</h1>
+              <p class="cms-page-sub" data-i18n="mediaSubtitle">Upload assets, search repository images, configure focal points &amp; crop fit, and inspect active references.</p>
+            </div>
+            <div class="cms-toolbar__actions">
+              <input type="file" id="cmsMediaUploadInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+              <button type="button" class="adm-btn adm-btn--primary" id="cmsMediaUploadBtn" data-i18n="mediaUploadNew">+ Upload Image</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsMediaScanOrphansBtn" data-i18n="orphansScanBtn">Scan Unused Uploads</button>
+            </div>
+          </div>
+          <div class="adm-filters" style="margin-top:0.85rem;margin-bottom:0">
+            <input class="adm-input adm-filter-search" id="cmsMediaSearchInput" type="search" data-i18n-placeholder="mediaSearchPlaceholder" placeholder="Search filename or URL…">
+            <select class="adm-select" id="cmsMediaSourceSelect">
+              <option value="" data-i18n="mediaSourceAll">All Sources</option>
+              <option value="uploaded" data-i18n="mediaSourceUploaded">Uploaded Assets</option>
+              <option value="static" data-i18n="mediaSourceStatic">Built-in (/img)</option>
+            </select>
+            <select class="adm-select" id="cmsMediaFolderSelect">
+              <option value="" data-i18n="mediaFolderAll">All Folders</option>
+            </select>
+            <label class="adm-checkbox">
+              <input type="checkbox" id="cmsMediaUnusedCheck">
+              <span data-i18n="mediaUnusedOnly">Unused Only</span>
+            </label>
+          </div>
+          <div class="adm-alert adm-alert--success" id="cmsMediaOrphansBanner" hidden style="margin-top:0.75rem"></div>
+        </div>
+        <div class="adm-panel">
+          <div class="cms-media-grid" id="cmsMediaLibraryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 0F: VERSION HISTORY, BACKUPS, LEADS & AUDIT LOG
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionHistory" hidden aria-label="Version History and Audit">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="historyTitle">CMS Revision History &amp; Restore</h1>
+              <p class="cms-page-sub" data-i18n="historySubtitle">Inspect every draft save, publish, and restore action across the CMS and roll back any change in 1 click.</p>
+            </div>
+            <div class="adm-status-tabs" id="cmsHistorySubtabs">
+              <button type="button" class="adm-tab is-active" data-history-tab="revisions" data-i18n="historyTabRevisions">Revision History</button>
+              <button type="button" class="adm-tab" data-history-tab="backups" data-i18n="historyTabBackups">Database Backups</button>
+              <button type="button" class="adm-tab" data-history-tab="leads" data-i18n="historyTabLeads">Leads &amp; Newsletter</button>
+              <button type="button" class="adm-tab" data-history-tab="audit" data-i18n="historyTabAudit">Audit Log</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="cmsHistoryPane_revisions">
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th data-i18n="historyColWhen">Timestamp</th>
+                  <th data-i18n="historyColEntity">Entity</th>
+                  <th data-i18n="historyColAction">Action</th>
+                  <th data-i18n="historyColSummary">Summary</th>
+                  <th data-i18n="historyColUser">Admin</th>
+                  <th class="adm-th-actions" data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cmsHistoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="cmsHistoryPane_backups" hidden>
+          <div class="adm-panel__head">
+            <h2 data-i18n="historyTabBackups">Database Backups</h2>
+            <button type="button" class="adm-btn adm-btn--primary" id="cmsBackupCreateBtn" data-i18n="backupCreateBtn">+ Create Backup Snapshot</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Snapshot File</th>
+                  <th>Label</th>
+                  <th>Size</th>
+                  <th data-i18n="historyColWhen">Timestamp</th>
+                  <th class="adm-th-actions" data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cmsBackupsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="cmsHistoryPane_leads" hidden>
+          <div class="adm-panel">
+            <div class="adm-panel__head"><h2 data-i18n="leadsConsultationsTitle">Consultation Requests</h2></div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr><th>Ref</th><th data-i18n="thCustomer">Customer</th><th>Service</th><th>Budget / Timing</th><th>Notes</th><th data-i18n="thDate">Date</th></tr>
+                </thead>
+                <tbody id="cmsLeadsConsultationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="adm-panel">
+            <div class="adm-panel__head"><h2 data-i18n="leadsNewsletterTitle">Newsletter Subscribers</h2></div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr><th>Email</th><th data-i18n="thLang">Lang</th><th data-i18n="thStatus">Status</th><th data-i18n="thDate">Date</th></tr>
+                </thead>
+                <tbody id="cmsLeadsNewsletterBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="cmsHistoryPane_audit" hidden>
+          <div class="adm-panel__head"><h2 data-i18n="auditLogsTitle">Administrative Audit Log</h2></div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr><th data-i18n="historyColWhen">Timestamp</th><th>Actor</th><th data-i18n="historyColAction">Action</th><th data-i18n="historyColEntity">Entity</th><th>IP</th></tr>
+              </thead>
+              <tbody id="cmsAuditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 1: CUSTOMER REVIEWS (Preserved Intact)
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionReviews" aria-label="Customer Reviews">
+        <section class="adm-kpi-grid" aria-label="Review overview statistics">
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiTotal">Total Reviews</div>
+            <div class="adm-kpi-value" id="kpiTotal">0</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiPublished">Published</div>
+            <div class="adm-kpi-value adm-kpi-value--green" id="kpiPublished">0</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiPending">Pending Approval</div>
+            <div class="adm-kpi-value adm-kpi-value--amber" id="kpiPending">0</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiRejected">Rejected</div>
+            <div class="adm-kpi-value adm-kpi-value--red" id="kpiRejected">0</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiAvg">Average Rating</div>
+            <div class="adm-kpi-value" id="kpiAvg">0.0</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label" data-i18n="kpiFiveStar">5-Star Reviews</div>
+            <div class="adm-kpi-value" id="kpiFiveStar">0</div>
+          </div>
+        </section>
+
+        <section class="adm-panel adm-recent-panel" aria-label="Recent submissions">
+          <div class="adm-panel__head">
+            <h2 data-i18n="recentSubmissions">Recent Submissions</h2>
+            <span class="adm-panel__sub" id="admDemoNotice"></span>
+          </div>
+          <div class="adm-recent-list" id="admRecentList"></div>
+        </section>
+
+        <section class="adm-panel" aria-label="Review management">
+          <div class="adm-panel__head">
+            <h2 data-i18n="reviewManagement">Review Management</h2>
+            <div class="adm-status-tabs" role="tablist" aria-label="Quick status filter">
+              <button type="button" class="adm-tab is-active" data-status="" data-i18n="tabAll">All</button>
+              <button type="button" class="adm-tab" data-status="PENDING" data-i18n="tabPending">Pending</button>
+              <button type="button" class="adm-tab" data-status="APPROVED" data-i18n="tabApproved">Approved</button>
+              <button type="button" class="adm-tab" data-status="REJECTED" data-i18n="tabRejected">Rejected</button>
+              <button type="button" class="adm-tab" data-status="HIDDEN" data-i18n="tabHidden">Hidden</button>
+            </div>
+          </div>
+
+          <div class="adm-filters">
+            <input class="adm-input adm-filter-search" id="filterQuery" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search customer name, city, or review text...">
+
+            <select class="adm-select" id="filterRating" aria-label="Filter by rating">
+              <option value="" data-i18n="allRatings">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+
+            <select class="adm-select" id="filterLanguage" aria-label="Filter by language">
+              <option value="" data-i18n="allLanguages">All Languages</option>
+              <option value="nl" data-i18n="langNlOpt">Dutch (nl)</option>
+              <option value="en" data-i18n="langEnOpt">English (en)</option>
+              <option value="fa" data-i18n="langFaOpt">Persian (fa)</option>
+            </select>
+
+            <select class="adm-select" id="filterDemo" aria-label="Filter by demo flag">
+              <option value="" data-i18n="allRecords">All Records</option>
+              <option value="0" data-i18n="customerSubmissions">Customer Submissions</option>
+              <option value="1" data-i18n="initialDemoContent">Initial Demo Content</option>
+            </select>
+
+            <input class="adm-input adm-filter-date" id="filterDateFrom" type="date" aria-label="From date">
+            <input class="adm-input adm-filter-date" id="filterDateTo" type="date" aria-label="To date">
+
+            <select class="adm-select" id="filterSort" aria-label="Sort reviews">
+              <option value="newest" data-i18n="sortNewest">Newest First</option>
+              <option value="oldest" data-i18n="sortOldest">Oldest First</option>
+              <option value="highest" data-i18n="sortHighest">Highest Rating</option>
+              <option value="lowest" data-i18n="sortLowest">Lowest Rating</option>
+            </select>
+          </div>
+
+          <div class="cms-bulk-bar" id="cmsReviewsBulkBar" hidden>
+            <span class="cms-bulk-bar__count" id="cmsReviewsBulkCount">0 selected</span>
+            <div class="cms-bulk-bar__actions">
+              <button type="button" class="adm-act-btn adm-act-btn--approve" data-reviews-bulk="approve" data-i18n="bulkApprove">Approve</button>
+              <button type="button" class="adm-act-btn" data-reviews-bulk="hide" data-i18n="bulkHide">Hide</button>
+              <button type="button" class="adm-act-btn adm-act-btn--feature" data-reviews-bulk="feature" data-i18n="bulkFeature">Feature</button>
+              <button type="button" class="adm-act-btn adm-act-btn--reject" data-reviews-bulk="reject" data-i18n="bulkReject">Reject</button>
+              <button type="button" class="adm-act-btn adm-act-btn--reject" data-reviews-bulk="delete" data-i18n="bulkDelete">Delete</button>
+              <button type="button" class="adm-act-btn" id="cmsReviewsBulkClear" data-i18n="bulkClear">Clear</button>
+            </div>
+          </div>
+
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th style="width:32px"><input type="checkbox" id="admReviewsSelectAll" aria-label="Select all reviews"></th>
+                  <th data-i18n="thCustomer">Customer</th>
+                  <th data-i18n="thRating">Rating</th>
+                  <th data-i18n="thReview">Review</th>
+                  <th data-i18n="thLang">Lang</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thFeatured">Featured</th>
+                  <th data-i18n="thDate">Date</th>
+                  <th class="adm-th-actions" data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admTableBody">
+                <tr><td colspan="9" class="adm-table-empty" data-i18n="loadingReviews">Loading reviews…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="adm-pagination" id="admPagination">
+            <span class="adm-pagination__info" id="admPaginationInfo"></span>
+            <div class="adm-pagination__btns">
+              <button type="button" class="adm-btn adm-btn--secondary" id="admPrevPage" data-i18n="btnPrev">Previous</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="admNextPage" data-i18n="btnNext">Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================================================================
+           SECTION 2: GALLERY MANAGEMENT (Visual Preview + Card Manager)
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionGallery" hidden aria-label="Gallery Management">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="galleryTitle">Gallery Management</h1>
+              <p class="cms-page-sub" data-i18n="gallerySubtitle">Edit the live homepage accordion gallery visually across Dutch, English, and Persian.</p>
+            </div>
+            <div class="cms-toolbar__actions">
+              <div class="cms-site-lang-bar" role="group" aria-label="Managed Website Language">
+                <span class="cms-site-lang-bar__label" data-i18n="contentLangBarLabel">Website Language:</span>
+                <button type="button" class="cms-site-lang-btn is-active" data-gallery-site-lang="nl">Nederlands</button>
+                <button type="button" class="cms-site-lang-btn" data-gallery-site-lang="en">English</button>
+                <button type="button" class="cms-site-lang-btn" data-gallery-site-lang="fa">فارسی</button>
+              </div>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsGalleryEditChromeBtn" data-i18n="galleryEditChrome">Edit Header &amp; Filter Labels</button>
+              <button type="button" class="adm-btn adm-btn--primary" id="cmsGalleryAddBtn" data-i18n="galleryAddItem">+ Add Gallery Item</button>
+              <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsGalleryRestoreAllBtn" data-i18n="galleryRestoreAll">Restore Entire Gallery</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Public Homepage Visual Preview Stage -->
+        <div class="adm-panel cms-preview-panel">
+          <div class="cms-preview-bar">
+            <span class="cms-preview-bar__hint" data-i18n="galleryPreviewLabel">Live Visual Preview — Click any pencil badge or card below to edit</span>
+          </div>
+
+          <div class="cms-preview-stage" id="cmsGalleryPreviewStage" dir="ltr">
+            <section class="section section--work-gallery" id="cmsGalleryWork" aria-label="Gallery Live Preview">
+              <div class="container-x">
+                <div class="projects__top">
+                  <div class="section-head cms-editable-wrap" style="margin-bottom:0">
+                    <span class="eyebrow" id="cmsGalleryEyebrow">INTERIEUR INSPIRATIE</span>
+                    <h2 class="section-title" id="cmsGallerySectionTitle">Welke interieurs passen bij jouw leefstijl?</h2>
+                    <button type="button" class="cms-edit-pin" id="cmsGalleryChromePinHeader" aria-label="Edit gallery heading">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="filters-track cms-editable-wrap">
+                    <div class="filters" id="cmsGalleryFilters" role="group" aria-label="Filter projects">
+                      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span class="filter-btn__label">Alles</span></button>
+                      <button type="button" class="filter-btn" data-filter="living" aria-pressed="false"><span class="filter-btn__label">Woonkamer</span></button>
+                      <button type="button" class="filter-btn" data-filter="kitchen" aria-pressed="false"><span class="filter-btn__label">Keuken</span></button>
+                      <button type="button" class="filter-btn" data-filter="bedroom" aria-pressed="false"><span class="filter-btn__label">Slaapkamer</span></button>
+                      <button type="button" class="filter-btn" data-filter="bath" aria-pressed="false"><span class="filter-btn__label">Badkamer</span></button>
+                      <button type="button" class="filter-btn" data-filter="workspace" aria-pressed="false"><span class="filter-btn__label">Werkruimte</span></button>
+                    </div>
+                    <button type="button" class="cms-edit-pin" id="cmsGalleryChromePinFilters" aria-label="Edit filter labels">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="cmsAccordionGalleryContainer" data-cms-manual-init="true" role="region" aria-label="Gallery Preview"></div>
+                <p id="cmsGalleryEmpty" class="section-lead" hidden style="margin-top:2rem"></p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Complete Ordered Gallery Cards Inventory -->
+        <div class="adm-panel">
+          <div class="adm-panel__head">
+            <h2 id="cmsGalleryInventoryTitle">All Gallery Items (25)</h2>
+            <div class="adm-status-tabs" id="cmsGalleryCatFilter" role="tablist">
+              <button type="button" class="adm-tab is-active" data-cat-filter="all" data-i18n="galleryFilterAll">All Categories</button>
+              <button type="button" class="adm-tab" data-cat-filter="living" data-i18n="catLiving">Living</button>
+              <button type="button" class="adm-tab" data-cat-filter="kitchen" data-i18n="catKitchen">Kitchen</button>
+              <button type="button" class="adm-tab" data-cat-filter="bedroom" data-i18n="catBedroom">Bedroom</button>
+              <button type="button" class="adm-tab" data-cat-filter="bath" data-i18n="catBath">Bath</button>
+              <button type="button" class="adm-tab" data-cat-filter="workspace" data-i18n="catWorkspace">Workspace</button>
+            </div>
+          </div>
+
+          <div class="cms-bulk-bar" id="cmsGalleryBulkBar" hidden>
+            <span class="cms-bulk-bar__count" id="cmsGalleryBulkCount">0 selected</span>
+            <div class="cms-bulk-bar__actions">
+              <button type="button" class="adm-act-btn adm-act-btn--approve" id="cmsGalleryBulkShow" data-i18n="bulkShow">Show</button>
+              <button type="button" class="adm-act-btn" id="cmsGalleryBulkHide" data-i18n="bulkHide">Hide</button>
+              <button type="button" class="adm-act-btn adm-act-btn--reject" id="cmsGalleryBulkDelete" data-i18n="bulkDelete">Delete</button>
+              <button type="button" class="adm-act-btn" id="cmsGalleryBulkClear" data-i18n="bulkClear">Clear</button>
+            </div>
+          </div>
+
+          <div class="cms-cards-grid" id="cmsGalleryItemsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 3: BEFORE & AFTER MANAGEMENT (12 Projects Live Visual CMS)
+           ================================================================ -->
+      <section class="cms-section" id="cmsSectionBeforeAfter" hidden aria-label="Before & After Projects Management">
+        <div class="adm-panel cms-toolbar-panel">
+          <div class="cms-toolbar">
+            <div>
+              <h1 class="cms-page-title" data-i18n="baTitle">Before &amp; After Projects Management</h1>
+              <p class="cms-page-sub" data-i18n="baSubtitle">Visually manage the Before &amp; After comparison stage, captions, badges, and all 12 projects.</p>
+            </div>
+            <div class="cms-toolbar__actions">
+              <div class="cms-site-lang-bar" role="group" aria-label="Managed Website Language">
+                <span class="cms-site-lang-bar__label" data-i18n="contentLangBarLabel">Website Language:</span>
+                <button type="button" class="cms-site-lang-btn is-active" data-ba-site-lang="nl">Nederlands</button>
+                <button type="button" class="cms-site-lang-btn" data-ba-site-lang="en">English</button>
+                <button type="button" class="cms-site-lang-btn" data-ba-site-lang="fa">فارسی</button>
+              </div>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsBaEditChromeBtn" data-i18n="baEditChrome">Edit Section Header &amp; Slider Labels</button>
+              <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsBaRestoreAllBtn" data-i18n="baRestoreAll">Restore All 12 Projects</button>
+            </div>
+          </div>
+
+          <!-- Quick Project 01-12 Switcher Strip -->
+          <div class="cms-ba-quickjump" id="cmsBaQuickJump" aria-label="Quick project selector"></div>
+        </div>
+
+        <!-- Live Interactive Before/After Preview Stage -->
+        <div class="adm-panel cms-preview-panel">
+          <div class="cms-preview-bar">
+            <span class="cms-preview-bar__hint" data-i18n="baPreviewLabel">Live Interactive Comparison Preview — Drag divider or click pencil icons to edit</span>
+            <div class="cms-preview-bar__actions">
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsBaEditActiveBtn" data-i18n="baEditProject">Edit Project</button>
+              <button type="button" class="adm-btn adm-btn--secondary" id="cmsBaRestoreActiveBtn" data-i18n="baRestoreProject">Restore Default</button>
+            </div>
+          </div>
+
+          <div class="cms-preview-stage" id="cmsBaPreviewStage" dir="ltr">
+            <section class="section section--before-after" id="cmsBaSection" aria-label="Before & After Live Preview">
+              <div class="container-x">
+                <div class="ba-header">
+                  <div class="ba-header__intro cms-editable-wrap">
+                    <span class="eyebrow">TRANSFORMATIES</span>
+                    <h2 class="section-title">Hoe ziet een interieurtransformatie eruit?</h2>
+                    <p class="section-lead">Ontdek hoe een doordachte visie gewone woonruimtes transformeert.</p>
+                    <button type="button" class="cms-edit-pin" data-ba-edit="chrome" aria-label="Edit section header">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                  </div>
+                  <div class="ba-header__nav">
+                    <div class="ba-counter" aria-live="polite">
+                      <span class="ba-counter__curr">01</span>
+                      <span class="ba-counter__sep">/</span>
+                      <span class="ba-counter__total">12</span>
+                    </div>
+                    <div class="ba-controls">
+                      <button type="button" class="ba-nav-btn ba-nav-btn--prev" aria-label="Previous project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                      </button>
+                      <button type="button" class="ba-nav-btn ba-nav-btn--next" aria-label="Next project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ba-stage-wrap cms-editable-wrap">
+                  <div class="ba-stage" role="region" aria-label="Before and After Comparison" tabindex="0">
+                    <div class="ba-layer ba-layer--before">
+                      <img src="/img/before-after/before/project-1-before.webp" alt="Before renovation" class="ba-img" width="632" height="848">
+                      <span class="ba-badge ba-badge--before">VOOR</span>
+                    </div>
+                    <div class="ba-layer ba-layer--after">
+                      <img src="/img/before-after/after/project-1-after.webp" alt="After renovation" class="ba-img" width="632" height="848">
+                      <span class="ba-badge ba-badge--after">NA</span>
+                    </div>
+                    <div class="ba-divider" role="slider" aria-label="Slider position" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+                      <div class="ba-divider__line"></div>
+                      <div class="ba-divider__handle" aria-hidden="true">
+                        <svg class="ba-divider__arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="ba-hint" aria-hidden="true">Sleep scheiding om te vergelijken</div>
+
+                    <button type="button" class="cms-edit-pin cms-edit-pin--stage-before" data-ba-edit="project-before" aria-label="Edit Before Image">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      <span data-i18n="baChangeBefore">Change Before</span>
+                    </button>
+                    <button type="button" class="cms-edit-pin cms-edit-pin--stage-after" data-ba-edit="project-after" aria-label="Edit After Image">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      <span data-i18n="baChangeAfter">Change After</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section section--project-carousel" id="cmsBaCarouselSection" aria-label="Project Carousel Live Preview">
+              <div class="container-x">
+                <div class="ba-carousel-wrap">
+                  <button type="button" class="ba-carousel-btn ba-carousel-btn--prev" aria-label="Previous project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <div class="ba-thumbs-track" role="tablist" aria-label="Projects strip"></div>
+                  <button type="button" class="ba-carousel-btn ba-carousel-btn--next" aria-label="Next project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+
+                <div class="ba-editorial cms-editable-wrap">
+                  <div class="ba-editorial__identity">
+                    <span class="ba-editorial__cat"></span>
+                    <h3 class="ba-editorial__title"></h3>
+                    <div class="ba-editorial__meta"></div>
+                  </div>
+                  <div class="ba-editorial__narrative">
+                    <p class="ba-editorial__desc"></p>
+                  </div>
+                  <button type="button" class="cms-edit-pin" data-ba-edit="project-text" aria-label="Edit active project copy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Side-by-Side All 12 Projects Grid -->
+        <div class="adm-panel">
+          <div class="adm-panel__head">
+            <h2 data-i18n="baProjectsGridTitle">All 12 Before &amp; After Projects</h2>
+          </div>
+          <div class="cms-ba-grid" id="cmsBaProjectsGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================================================================
+       EXISTING REVIEWS MODALS (Preserved 100%)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="admViewModal" hidden>
+    <div class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="viewModalTitle" data-i18n="viewModalTitle">Review Details</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admViewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body" id="admViewModalBody"></div>
+      <div class="adm-modal__foot">
+        <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admViewModal" data-i18n="close">Close</button>
+        <button type="button" class="adm-btn adm-btn--primary" id="admViewToEditBtn" data-i18n="editReviewBtn">Edit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="admEditModal" hidden>
+    <div class="adm-modal adm-modal--wide" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="editModalTitle" data-i18n="editModalTitle">Edit Review</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admEditModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="admEditForm" novalidate>
+        <div class="adm-modal__body">
+          <input type="hidden" id="editReviewId">
+
+          <div class="adm-form-grid">
+            <div class="adm-field">
+              <label class="adm-label" for="editCustomerName" data-i18n="editFieldName">Customer Name *</label>
+              <input class="adm-input" id="editCustomerName" type="text" required minlength="2" maxlength="80">
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editCustomerCity" data-i18n="editFieldCity">Customer City</label>
+              <input class="adm-input" id="editCustomerCity" type="text" maxlength="80">
+            </div>
+          </div>
+
+          <div class="adm-form-grid adm-form-grid--3">
+            <div class="adm-field">
+              <label class="adm-label" for="editRating" data-i18n="editFieldRating">Rating (1–5) *</label>
+              <select class="adm-select" id="editRating" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editLanguage" data-i18n="editFieldLang">Language *</label>
+              <select class="adm-select" id="editLanguage" required>
+                <option value="nl" data-i18n="langNlOpt">Dutch (nl)</option>
+                <option value="en" data-i18n="langEnOpt">English (en)</option>
+                <option value="fa" data-i18n="langFaOpt">Persian (fa)</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editStatus" data-i18n="editFieldStatus">Publication Status *</label>
+              <select class="adm-select" id="editStatus" required>
+                <option value="PENDING">PENDING</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="REJECTED">REJECTED</option>
+                <option value="HIDDEN">HIDDEN</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="editReviewText" data-i18n="editFieldText">Review Text *</label>
+            <textarea class="adm-textarea" id="editReviewText" rows="4" required minlength="5" maxlength="2000"></textarea>
+          </div>
+
+          <div class="adm-checks-row">
+            <label class="adm-checkbox">
+              <input type="checkbox" id="editIsFeatured">
+              <span data-i18n="editFieldFeatured">Featured Review (prioritized in homepage carousel)</span>
+            </label>
+            <label class="adm-checkbox">
+              <input type="checkbox" id="editIsVerified">
+              <span data-i18n="editFieldVerified">Verified Client</span>
+            </label>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="editFormError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot">
+          <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admEditModal" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" id="editSaveBtn" data-i18n="saveChanges">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="adm-modal-backdrop" id="admConfirmModal" hidden>
+    <div class="adm-modal adm-modal--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="adm-modal__head">
+        <h2 id="confirmTitle" data-i18n="confirmAction">Confirm Action</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admConfirmModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body">
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="adm-modal__foot">
+        <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admConfirmModal" data-i18n="cancel">Cancel</button>
+        <button type="button" class="adm-btn adm-btn--danger" id="confirmProceedBtn" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       GALLERY CHROME MODAL (Section Heading & Filter Labels in NL/EN/FA)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="cmsGalleryChromeModal" hidden>
+    <div class="adm-modal adm-modal--xl" role="dialog" aria-modal="true" aria-labelledby="cmsGalleryChromeTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsGalleryChromeTitle" data-i18n="galleryChromeModalTitle">Edit Gallery Section Header &amp; Filters</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsGalleryChromeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsGalleryChromeForm" novalidate>
+        <div class="adm-modal__body">
+          <div class="cms-lang-tabs" id="cmsGalleryChromeLangTabs" role="tablist">
+            <button type="button" class="cms-lang-tab is-active" data-modal-lang="nl"><span class="cms-lang-tab__label">Nederlands</span><span class="cms-lang-dot"></span></button>
+            <button type="button" class="cms-lang-tab" data-modal-lang="en"><span class="cms-lang-tab__label">English</span><span class="cms-lang-dot"></span></button>
+            <button type="button" class="cms-lang-tab" data-modal-lang="fa"><span class="cms-lang-tab__label">فارسی</span><span class="cms-lang-dot"></span></button>
+          </div>
+
+          <div id="cmsGalleryChromeFields" dir="ltr">
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label class="adm-label" for="gcEyebrow" data-i18n="galleryFieldEyebrow">Section Eyebrow</label>
+                <input class="adm-input" id="gcEyebrow" type="text" maxlength="100">
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="gcFilterAria" data-i18n="galleryFieldFilterAria">Filter Bar Aria Label</label>
+                <input class="adm-input" id="gcFilterAria" type="text" maxlength="140">
+              </div>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="gcTitle" data-i18n="galleryFieldSectionTitle">Section Heading</label>
+              <input class="adm-input" id="gcTitle" type="text" maxlength="220">
+            </div>
+
+            <div class="cms-fieldset-title" data-i18n="galleryFieldFiltersGroup">Filter Pill Labels</div>
+            <div class="adm-form-grid adm-form-grid--3">
+              <div class="adm-field"><label class="adm-label" for="gcFilterAll" data-i18n="tabAll">All</label><input class="adm-input" id="gcFilterAll" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcFilterLiving" data-i18n="catLiving">Living</label><input class="adm-input" id="gcFilterLiving" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcFilterKitchen" data-i18n="catKitchen">Kitchen</label><input class="adm-input" id="gcFilterKitchen" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcFilterBedroom" data-i18n="catBedroom">Bedroom</label><input class="adm-input" id="gcFilterBedroom" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcFilterBath" data-i18n="catBath">Bath</label><input class="adm-input" id="gcFilterBath" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcFilterWorkspace" data-i18n="catWorkspace">Workspace</label><input class="adm-input" id="gcFilterWorkspace" type="text" maxlength="60"></div>
+            </div>
+
+            <div class="cms-fieldset-title" data-i18n="galleryFieldCatsGroup">Mobile Category Badge Names</div>
+            <div class="adm-form-grid adm-form-grid--3">
+              <div class="adm-field"><label class="adm-label" for="gcCatLiving" data-i18n="catLiving">Living</label><input class="adm-input" id="gcCatLiving" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcCatKitchen" data-i18n="catKitchen">Kitchen</label><input class="adm-input" id="gcCatKitchen" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcCatBedroom" data-i18n="catBedroom">Bedroom</label><input class="adm-input" id="gcCatBedroom" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcCatBath" data-i18n="catBath">Bath</label><input class="adm-input" id="gcCatBath" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcCatWorkspace" data-i18n="catWorkspace">Workspace</label><input class="adm-input" id="gcCatWorkspace" type="text" maxlength="60"></div>
+              <div class="adm-field"><label class="adm-label" for="gcEmptyText" data-i18n="galleryFieldEmptyText">Empty Category Message</label><input class="adm-input" id="gcEmptyText" type="text" maxlength="200"></div>
+            </div>
+
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label class="adm-label" for="gcCtaText" data-i18n="galleryFieldDefaultCta">Default Card CTA Button Text</label>
+                <input class="adm-input" id="gcCtaText" type="text" maxlength="120">
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="gcCtaUrl" data-i18n="galleryFieldDefaultCtaUrl">Default Card CTA URL</label>
+                <input class="adm-input" id="gcCtaUrl" type="text" maxlength="300" dir="ltr">
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="cmsGalleryChromeError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot cms-modal__foot-split">
+          <div>
+            <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsGalleryChromeRestoreBtn" data-i18n="galleryRestoreItem">Restore Default</button>
+          </div>
+          <div class="cms-modal__foot-right">
+            <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsGalleryChromeModal" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="adm-btn adm-btn--primary" id="cmsGalleryChromeSaveBtn" data-i18n="saveChanges">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       GALLERY ITEM MODAL (Create / Edit Single Item + Image Upload + NL/EN/FA)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="cmsGalleryItemModal" hidden>
+    <div class="adm-modal adm-modal--xl" role="dialog" aria-modal="true" aria-labelledby="cmsGalleryItemTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsGalleryItemTitle" data-i18n="galleryItemModalEdit">Edit Gallery Item</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsGalleryItemModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsGalleryItemForm" novalidate>
+        <div class="adm-modal__body">
+          <div class="cms-modal-split">
+            <!-- Left column: Category, Order, Flags & Drag/Drop Image Upload -->
+            <div class="cms-modal-col">
+              <div class="adm-form-grid">
+                <div class="adm-field">
+                  <label class="adm-label" for="giCategory" data-i18n="galleryFieldCategory">Category *</label>
+                  <select class="adm-select" id="giCategory" required>
+                    <option value="living" data-i18n="catLiving">Living</option>
+                    <option value="kitchen" data-i18n="catKitchen">Kitchen</option>
+                    <option value="bedroom" data-i18n="catBedroom">Bedroom</option>
+                    <option value="bath" data-i18n="catBath">Bath</option>
+                    <option value="workspace" data-i18n="catWorkspace">Workspace</option>
+                  </select>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="giOrder" data-i18n="galleryFieldOrder">Display Order</label>
+                  <input class="adm-input" id="giOrder" type="number" min="1" max="500" value="1">
+                </div>
+              </div>
+
+              <div class="adm-checks-row">
+                <label class="adm-checkbox">
+                  <input type="checkbox" id="giVisible" checked>
+                  <span data-i18n="galleryFieldVisible">Visible on public website</span>
+                </label>
+                <label class="adm-checkbox">
+                  <input type="checkbox" id="giShowInAll">
+                  <span data-i18n="galleryFieldShowInAll">Show as representative card in "All" filter</span>
+                </label>
+              </div>
+
+              <div class="adm-field">
+                <label class="adm-label" data-i18n="galleryFieldImage">Card Photograph *</label>
+                <div class="cms-dropzone" id="giDropzone">
+                  <div class="cms-dropzone__preview-wrap">
+                    <img id="giPreviewImg" src="/img/living-1.webp" alt="Preview" class="cms-dropzone__preview">
+                    <span class="cms-dropzone__meta" id="giImageMeta"></span>
+                  </div>
+                  <div class="cms-dropzone__controls">
+                    <input type="file" id="giFileInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+                    <div class="cms-dropzone__btn-row">
+                      <button type="button" class="adm-btn adm-btn--secondary cms-dropzone__pick" id="giPickBtn" data-i18n="uploadDropText">Drag &amp; drop image here or click to browse</button>
+                      <button type="button" class="adm-btn adm-btn--ghost cms-dropzone__revert" id="giImageResetBtn" hidden data-i18n="galleryResetImage">Revert Image</button>
+                    </div>
+                    <div class="cms-dropzone__hint" data-i18n="uploadFormatsHint">WebP, JPEG, PNG or AVIF · Max 10 MB</div>
+                    <div class="cms-upload-progress" id="giUploadProgress" hidden>
+                      <div class="cms-upload-progress__bar" id="giUploadProgressBar"></div>
+                      <span class="cms-upload-progress__text" id="giUploadProgressText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: 3 Website Languages Tabs -->
+            <div class="cms-modal-col">
+              <div class="cms-lang-tabs" id="cmsGalleryItemLangTabs" role="tablist">
+                <button type="button" class="cms-lang-tab is-active" data-modal-lang="nl"><span class="cms-lang-tab__label">Nederlands</span><span class="cms-lang-dot"></span></button>
+                <button type="button" class="cms-lang-tab" data-modal-lang="en"><span class="cms-lang-tab__label">English</span><span class="cms-lang-dot"></span></button>
+                <button type="button" class="cms-lang-tab" data-modal-lang="fa"><span class="cms-lang-tab__label">فارسی</span><span class="cms-lang-dot"></span></button>
+              </div>
+
+              <div id="cmsGalleryItemLangFields" dir="ltr">
+                <div class="adm-field">
+                  <label class="adm-label" for="giLabel" data-i18n="galleryFieldLabel">Card Title *</label>
+                  <input class="adm-input" id="giLabel" type="text" maxlength="140">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="giTag" data-i18n="galleryFieldTag">Subtitle / Materials Tag</label>
+                  <input class="adm-input" id="giTag" type="text" maxlength="240">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="giAlt" data-i18n="galleryFieldAlt">Image Alt Text (SEO &amp; Accessibility)</label>
+                  <input class="adm-input" id="giAlt" type="text" maxlength="180">
+                </div>
+                <div class="adm-form-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="giCtaText" data-i18n="galleryFieldCtaText">Action Button Text</label>
+                    <input class="adm-input" id="giCtaText" type="text" maxlength="120">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="giCtaUrl" data-i18n="galleryFieldCtaUrl">Action Button Link URL</label>
+                    <input class="adm-input" id="giCtaUrl" type="text" maxlength="300" dir="ltr" placeholder="consultation.html">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="cmsGalleryItemError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot cms-modal__foot-split">
+          <div class="cms-modal__foot-left">
+            <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsGalleryItemRestoreBtn" hidden data-i18n="galleryRestoreItem">Restore Default</button>
+            <button type="button" class="adm-btn adm-btn--secondary" id="cmsGalleryItemRestoreTextBtn" hidden data-i18n="restoreTextOnly">Restore Texts Only</button>
+          </div>
+          <div class="cms-modal__foot-right">
+            <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsGalleryItemModal" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="adm-btn adm-btn--primary" id="cmsGalleryItemSaveBtn" data-i18n="saveChanges">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       BEFORE & AFTER CHROME MODAL (Section Header & Badges in NL/EN/FA)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="cmsBaChromeModal" hidden>
+    <div class="adm-modal adm-modal--xl" role="dialog" aria-modal="true" aria-labelledby="cmsBaChromeTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsBaChromeTitle" data-i18n="baChromeModalTitle">Edit Before &amp; After Section Header &amp; Labels</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsBaChromeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsBaChromeForm" novalidate>
+        <div class="adm-modal__body">
+          <div class="cms-lang-tabs" id="cmsBaChromeLangTabs" role="tablist">
+            <button type="button" class="cms-lang-tab is-active" data-modal-lang="nl"><span class="cms-lang-tab__label">Nederlands</span><span class="cms-lang-dot"></span></button>
+            <button type="button" class="cms-lang-tab" data-modal-lang="en"><span class="cms-lang-tab__label">English</span><span class="cms-lang-dot"></span></button>
+            <button type="button" class="cms-lang-tab" data-modal-lang="fa"><span class="cms-lang-tab__label">فارسی</span><span class="cms-lang-dot"></span></button>
+          </div>
+
+          <div id="cmsBaChromeFields" dir="ltr">
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label class="adm-label" for="bcEyebrow" data-i18n="baFieldEyebrow">Section Eyebrow</label>
+                <input class="adm-input" id="bcEyebrow" type="text" maxlength="100">
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="bcHint" data-i18n="baFieldHint">Slider Drag Hint Text</label>
+                <input class="adm-input" id="bcHint" type="text" maxlength="140">
+              </div>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="bcTitle" data-i18n="baFieldTitle">Section Heading</label>
+              <input class="adm-input" id="bcTitle" type="text" maxlength="220">
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="bcLead" data-i18n="baFieldLead">Section Lead Paragraph</label>
+              <textarea class="adm-textarea" id="bcLead" rows="2" maxlength="500"></textarea>
+            </div>
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label class="adm-label" for="bcBeforeBadge" data-i18n="baFieldBeforeBadge">Default "Before" Badge Label</label>
+                <input class="adm-input" id="bcBeforeBadge" type="text" maxlength="40">
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="bcAfterBadge" data-i18n="baFieldAfterBadge">Default "After" Badge Label</label>
+                <input class="adm-input" id="bcAfterBadge" type="text" maxlength="40">
+              </div>
+            </div>
+            <div class="adm-form-grid">
+              <div class="adm-field">
+                <label class="adm-label" for="bcPrevLabel" data-i18n="baFieldPrevLabel">Previous Button Aria Label</label>
+                <input class="adm-input" id="bcPrevLabel" type="text" maxlength="80">
+              </div>
+              <div class="adm-field">
+                <label class="adm-label" for="bcNextLabel" data-i18n="baFieldNextLabel">Next Button Aria Label</label>
+                <input class="adm-input" id="bcNextLabel" type="text" maxlength="80">
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="cmsBaChromeError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot cms-modal__foot-split">
+          <div>
+            <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsBaChromeRestoreBtn" data-i18n="baRestoreProject">Restore Default</button>
+          </div>
+          <div class="cms-modal__foot-right">
+            <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsBaChromeModal" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="adm-btn adm-btn--primary" id="cmsBaChromeSaveBtn" data-i18n="saveChanges">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       BEFORE & AFTER PROJECT MODAL (Dual Uploaders + All NL/EN/FA Texts)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="cmsBaProjectModal" hidden>
+    <div class="adm-modal adm-modal--xxl" role="dialog" aria-modal="true" aria-labelledby="cmsBaProjectModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsBaProjectModalTitle">Edit Project 01</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsBaProjectModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsBaProjectForm" novalidate>
+        <div class="adm-modal__body">
+          <div class="cms-modal-split">
+            <!-- Left column: Dual Independent BEFORE & AFTER Uploaders + Optional Thumb + Order/Visibility -->
+            <div class="cms-modal-col">
+              <div class="adm-field">
+                <label class="adm-label" data-i18n="baBeforeUploaderTitle">BEFORE Image (Original State)</label>
+                <div class="cms-dropzone" id="baBeforeDropzone">
+                  <div class="cms-dropzone__preview-wrap">
+                    <img id="baBeforePreviewImg" src="/img/before-after/before/project-1-before.webp" alt="Before" class="cms-dropzone__preview">
+                    <span class="cms-dropzone__meta" id="baBeforeMeta"></span>
+                  </div>
+                  <div class="cms-dropzone__controls">
+                    <input type="file" id="baBeforeFileInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+                    <div class="cms-dropzone__btn-row">
+                      <button type="button" class="adm-btn adm-btn--secondary cms-dropzone__pick" id="baBeforePickBtn" data-i18n="uploadDropText">Drag &amp; drop image here or click to browse</button>
+                      <button type="button" class="adm-btn adm-btn--ghost cms-dropzone__revert" id="baBeforeResetBtn" hidden data-i18n="galleryResetImage">Revert Image</button>
+                    </div>
+                    <div class="cms-dropzone__hint" data-i18n="uploadFormatsHint">WebP, JPEG, PNG or AVIF · Max 10 MB</div>
+                    <div class="cms-upload-progress" id="baBeforeUploadProgress" hidden>
+                      <div class="cms-upload-progress__bar" id="baBeforeUploadProgressBar"></div>
+                      <span class="cms-upload-progress__text" id="baBeforeUploadProgressText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-field">
+                <label class="adm-label" data-i18n="baAfterUploaderTitle">AFTER Image (Transformed Result)</label>
+                <div class="cms-dropzone" id="baAfterDropzone">
+                  <div class="cms-dropzone__preview-wrap">
+                    <img id="baAfterPreviewImg" src="/img/before-after/after/project-1-after.webp" alt="After" class="cms-dropzone__preview">
+                    <span class="cms-dropzone__meta" id="baAfterMeta"></span>
+                  </div>
+                  <div class="cms-dropzone__controls">
+                    <input type="file" id="baAfterFileInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+                    <div class="cms-dropzone__btn-row">
+                      <button type="button" class="adm-btn adm-btn--secondary cms-dropzone__pick" id="baAfterPickBtn" data-i18n="uploadDropText">Drag &amp; drop image here or click to browse</button>
+                      <button type="button" class="adm-btn adm-btn--ghost cms-dropzone__revert" id="baAfterResetBtn" hidden data-i18n="galleryResetImage">Revert Image</button>
+                    </div>
+                    <div class="cms-dropzone__hint" data-i18n="uploadFormatsHint">WebP, JPEG, PNG or AVIF · Max 10 MB</div>
+                    <div class="cms-upload-progress" id="baAfterUploadProgress" hidden>
+                      <div class="cms-upload-progress__bar" id="baAfterUploadProgressBar"></div>
+                      <span class="cms-upload-progress__text" id="baAfterUploadProgressText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-field">
+                <label class="adm-label" data-i18n="baThumbUploaderTitle">Custom Carousel Thumbnail (optional — defaults to After image)</label>
+                <div class="cms-dropzone cms-dropzone--compact" id="baThumbDropzone">
+                  <div class="cms-dropzone__preview-wrap">
+                    <img id="baThumbPreviewImg" src="/img/before-after/after/project-1-after.webp" alt="Thumbnail" class="cms-dropzone__preview">
+                    <span class="cms-dropzone__meta" id="baThumbMeta"></span>
+                  </div>
+                  <div class="cms-dropzone__controls">
+                    <input type="file" id="baThumbFileInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+                    <div class="cms-dropzone__btn-row">
+                      <button type="button" class="adm-btn adm-btn--secondary cms-dropzone__pick" id="baThumbPickBtn" data-i18n="uploadDropText">Drag &amp; drop image here or click to browse</button>
+                      <button type="button" class="adm-btn adm-btn--ghost" id="baThumbClearBtn" hidden>&times;</button>
+                    </div>
+                    <div class="cms-upload-progress" id="baThumbUploadProgress" hidden>
+                      <div class="cms-upload-progress__bar" id="baThumbUploadProgressBar"></div>
+                      <span class="cms-upload-progress__text" id="baThumbUploadProgressText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-form-grid adm-form-grid--3">
+                <div class="adm-field">
+                  <label class="adm-label" for="baProjNumber" data-i18n="baFieldProjNumber">Project Number (01–99)</label>
+                  <input class="adm-input" id="baProjNumber" type="number" min="1" max="99" value="1">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="baProjOrder" data-i18n="baFieldOrder">Display Order</label>
+                  <input class="adm-input" id="baProjOrder" type="number" min="1" max="50" value="1">
+                </div>
+                <div class="adm-field cms-field-center-check">
+                  <label class="adm-checkbox">
+                    <input type="checkbox" id="baProjVisible" checked>
+                    <span data-i18n="baFieldVisible">Visible on public website</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: 3 Website Languages Tabs + All Text, Badge, Alt & Optional CTA Fields -->
+            <div class="cms-modal-col">
+              <div class="cms-lang-tabs" id="cmsBaProjLangTabs" role="tablist">
+                <button type="button" class="cms-lang-tab is-active" data-modal-lang="nl"><span class="cms-lang-tab__label">Nederlands</span><span class="cms-lang-dot"></span></button>
+                <button type="button" class="cms-lang-tab" data-modal-lang="en"><span class="cms-lang-tab__label">English</span><span class="cms-lang-dot"></span></button>
+                <button type="button" class="cms-lang-tab" data-modal-lang="fa"><span class="cms-lang-tab__label">فارسی</span><span class="cms-lang-dot"></span></button>
+              </div>
+
+              <div id="cmsBaProjLangFields" dir="ltr">
+                <div class="adm-form-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpCat" data-i18n="baFieldCat">Project Category Label *</label>
+                    <input class="adm-input" id="bpCat" type="text" maxlength="80">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpMeta" data-i18n="baFieldMeta">Location &amp; Year Metadata</label>
+                    <input class="adm-input" id="bpMeta" type="text" maxlength="120">
+                  </div>
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="bpTitle" data-i18n="baFieldProjTitle">Project Title *</label>
+                  <input class="adm-input" id="bpTitle" type="text" maxlength="180">
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="bpDesc" data-i18n="baFieldDesc">Project Description *</label>
+                  <textarea class="adm-textarea" id="bpDesc" rows="3" maxlength="1200"></textarea>
+                </div>
+                <div class="adm-form-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpAltBefore" data-i18n="baFieldAltBefore">Before Image Alt Text</label>
+                    <input class="adm-input" id="bpAltBefore" type="text" maxlength="200">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpAltAfter" data-i18n="baFieldAltAfter">After Image Alt Text</label>
+                    <input class="adm-input" id="bpAltAfter" type="text" maxlength="200">
+                  </div>
+                </div>
+                <div class="adm-form-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpBeforeLabel" data-i18n="baFieldBeforeBadgeOverride">Custom "Before" Badge (optional)</label>
+                    <input class="adm-input" id="bpBeforeLabel" type="text" maxlength="40">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpAfterLabel" data-i18n="baFieldAfterBadgeOverride">Custom "After" Badge (optional)</label>
+                    <input class="adm-input" id="bpAfterLabel" type="text" maxlength="40">
+                  </div>
+                </div>
+                <div class="adm-form-grid">
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpAboveText" data-i18n="baFieldAboveText">Optional Caption Above Slider</label>
+                    <input class="adm-input" id="bpAboveText" type="text" maxlength="300">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpBelowText" data-i18n="baFieldBelowText">Optional Caption Below Slider</label>
+                    <input class="adm-input" id="bpBelowText" type="text" maxlength="300">
+                  </div>
+                </div>
+                <div class="adm-form-grid adm-form-grid--3">
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpCtaText" data-i18n="baFieldCtaText">Optional Action Button Text</label>
+                    <input class="adm-input" id="bpCtaText" type="text" maxlength="120">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpCtaSubtext" data-i18n="baFieldCtaSubtext">Optional Button Subtitle</label>
+                    <input class="adm-input" id="bpCtaSubtext" type="text" maxlength="160">
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="bpCtaUrl" data-i18n="baFieldCtaUrl">Optional Action Button URL</label>
+                    <input class="adm-input" id="bpCtaUrl" type="text" maxlength="300" dir="ltr" placeholder="consultation.html">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="cmsBaProjectError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot cms-modal__foot-split">
+          <div class="cms-modal__foot-left">
+            <button type="button" class="adm-btn adm-btn--danger-outline" id="cmsBaProjectRestoreBtn" data-i18n="baRestoreProject">Restore Default</button>
+            <button type="button" class="adm-btn adm-btn--secondary" id="cmsBaProjectRestoreTextBtn" data-i18n="restoreTextOnly">Restore Texts Only</button>
+          </div>
+          <div class="cms-modal__foot-right">
+            <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsBaProjectModal" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="adm-btn adm-btn--primary" id="cmsBaProjectSaveBtn" data-i18n="saveChanges">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FULL STUDIO CMS MODALS (Custom Section, Collection Item, Media Inspector/Picker, Preview, Security)
+       ================================================================ -->
+  <div class="adm-modal-backdrop" id="cmsCustomSectionModal" hidden>
+    <div class="adm-modal adm-modal--sm" role="dialog" aria-modal="true" aria-labelledby="cmsCustomSectionModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsCustomSectionModalTitle" data-i18n="secCustomModalTitle">Add Custom Section</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsCustomSectionModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsCustomSectionForm" novalidate>
+        <div class="adm-modal__body">
+          <div class="adm-field">
+            <label class="adm-label" for="cmsCustomTplSelect" data-i18n="secTemplateField">Template Layout</label>
+            <select class="adm-select" id="cmsCustomTplSelect">
+              <option value="editorial_banner">Editorial Text Banner</option>
+              <option value="split_feature">Image + Story Split Feature</option>
+              <option value="cta_band">Call to Action Band</option>
+              <option value="faq_block">Custom Q&amp;A Block</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="cmsCustomTitleInput" data-i18n="secLabelField">Section Name / Heading</label>
+            <input class="adm-input" id="cmsCustomTitleInput" type="text" maxlength="120" required>
+          </div>
+        </div>
+        <div class="adm-modal__foot">
+          <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsCustomSectionModal" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" data-i18n="secAddSubmit">Create Section Draft</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="cmsCollectionItemModal" hidden>
+    <div class="adm-modal adm-modal--xl" role="dialog" aria-modal="true" aria-labelledby="cmsCollectionItemTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsCollectionItemTitle" data-i18n="colItemModalEdit">Edit Collection Item</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsCollectionItemModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsCollectionItemForm" novalidate>
+        <div class="adm-modal__body" id="cmsCollectionItemBody"></div>
+        <div class="adm-modal__foot">
+          <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsCollectionItemModal" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--secondary" data-i18n="secSaveDraft">Save Draft</button>
+          <button type="button" class="adm-btn adm-btn--primary" id="cmsCollectionItemPublishBtn" data-i18n="secPublishNow">Save &amp; Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="cmsMediaInspectorModal" hidden>
+    <div class="adm-modal adm-modal--wide" role="dialog" aria-modal="true" aria-labelledby="cmsMediaInspTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsMediaInspTitle" data-i18n="mediaInspectorTitle">Image Focal Point &amp; Metadata</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsMediaInspectorModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="cmsMediaInspectorForm" novalidate>
+        <div class="adm-modal__body">
+          <p class="adm-customer-city" data-i18n="mediaFocalHint">Click anywhere on the image preview to position the focal point:</p>
+          <div class="cms-focal-stage" id="cmsMediaFocalStage">
+            <img id="cmsMediaInspectorImg" src="/img/hero.webp" alt="">
+            <div class="cms-focal-pin" id="cmsMediaFocalPin"></div>
+          </div>
+          <div class="adm-form-grid" style="margin-top:0.9rem">
+            <div class="adm-field">
+              <label class="adm-label" for="cmsMediaObjectFit" data-i18n="mediaObjectFitLabel">Crop Mode (object-fit)</label>
+              <select class="adm-select" id="cmsMediaObjectFit">
+                <option value="cover">cover</option>
+                <option value="contain">contain</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="cmsMediaFolderInput">Folder</label>
+              <input class="adm-input" id="cmsMediaFolderInput" type="text" maxlength="40">
+            </div>
+          </div>
+          <div class="adm-form-grid adm-form-grid--3">
+            <div class="adm-field"><label class="adm-label" for="cmsMediaAltNl">Alt (NL)</label><input class="adm-input" id="cmsMediaAltNl" type="text"></div>
+            <div class="adm-field"><label class="adm-label" for="cmsMediaAltEn">Alt (EN)</label><input class="adm-input" id="cmsMediaAltEn" type="text"></div>
+            <div class="adm-field"><label class="adm-label" for="cmsMediaAltFa">Alt (FA)</label><input class="adm-input" id="cmsMediaAltFa" type="text" dir="rtl"></div>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" data-i18n="mediaReferencesTitle">Active Usage References</label>
+            <div id="cmsMediaReferencesList" style="display:flex;flex-wrap:wrap;gap:0.35rem"></div>
+          </div>
+        </div>
+        <div class="adm-modal__foot">
+          <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="cmsMediaInspectorModal" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" data-i18n="saveChanges">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="cmsMediaPickerModal" hidden>
+    <div class="adm-modal adm-modal--xl" role="dialog" aria-modal="true" aria-labelledby="cmsMediaPickerTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsMediaPickerTitle" data-i18n="mediaPickerTitle">Select or Upload Image</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsMediaPickerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body">
+        <div class="cms-toolbar" style="margin-bottom:0.85rem">
+          <input class="adm-input" id="cmsMediaPickerSearch" type="search" data-i18n-placeholder="mediaSearchPlaceholder" placeholder="Search filename or URL…" style="max-width:340px">
+          <div>
+            <input type="file" id="cmsMediaPickerFileInput" accept="image/webp,image/jpeg,image/png,image/avif" hidden>
+            <button type="button" class="adm-btn adm-btn--primary" id="cmsMediaPickerUploadBtn" data-i18n="mediaUploadNew">+ Upload Image</button>
+          </div>
+        </div>
+        <div class="cms-media-grid" id="cmsMediaPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="cmsResponsivePreviewModal" hidden>
+    <div class="adm-modal adm-modal--xxl" role="dialog" aria-modal="true" aria-labelledby="cmsRespPreviewTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsRespPreviewTitle" data-i18n="previewModalTitle">Responsive Live Website Preview</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsResponsivePreviewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="cms-preview-toolbar">
+        <div class="adm-status-tabs">
+          <button type="button" class="adm-tab is-active" data-preview-vp="desktop" data-i18n="previewVpDesktop">Desktop (1440px)</button>
+          <button type="button" class="adm-tab" data-preview-vp="tablet" data-i18n="previewVpTablet">Tablet (768px)</button>
+          <button type="button" class="adm-tab" data-preview-vp="mobile" data-i18n="previewVpMobile">Mobile (375px)</button>
+        </div>
+        <div class="adm-status-tabs">
+          <button type="button" class="adm-tab is-active" data-preview-mode="draft" data-i18n="previewModeDraft">Draft Preview</button>
+          <button type="button" class="adm-tab" data-preview-mode="published" data-i18n="previewModeLive">Published Live</button>
+        </div>
+        <div class="adm-status-tabs">
+          <button type="button" class="adm-tab is-active" data-preview-lang="nl">NL</button>
+          <button type="button" class="adm-tab" data-preview-lang="en">EN</button>
+          <button type="button" class="adm-tab" data-preview-lang="fa">FA</button>
+        </div>
+        <a href="/" id="cmsPreviewOpenTabLink" target="_blank" rel="noopener" class="adm-btn adm-btn--secondary" data-i18n="previewOpenTab">Open in New Tab</a>
+      </div>
+      <div class="cms-preview-frame-shell">
+        <iframe id="cmsResponsivePreviewIframe" class="cms-preview-iframe" title="Live Responsive Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-modal-backdrop" id="cmsSecurityModal" hidden>
+    <div class="adm-modal adm-modal--wide" role="dialog" aria-modal="true" aria-labelledby="cmsSecurityModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="cmsSecurityModalTitle" data-i18n="securityModalTitle">Admin Security &amp; Active Sessions</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="cmsSecurityModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body">
+        <h3 style="margin-top:0" data-i18n="secPwTitle">Change Administrator Password</h3>
+        <div class="adm-alert adm-alert--success" id="cmsSecPwEnvNotice" hidden data-i18n="secPwEnvManaged">Password is managed via server secret KLAPROOS_ADMIN_PASSWORD.</div>
+        <form id="cmsSecurityPwForm" novalidate>
+          <div class="adm-form-grid adm-form-grid--3">
+            <div class="adm-field">
+              <label class="adm-label" for="secCurrentPw" data-i18n="secPwCurrent">Current Password *</label>
+              <input class="adm-input" id="secCurrentPw" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="secNewPw" data-i18n="secPwNew">New Password (min 10 characters) *</label>
+              <input class="adm-input" id="secNewPw" type="password" autocomplete="new-password" minlength="10" required>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="secConfirmPw" data-i18n="secPwConfirm">Confirm New Password *</label>
+              <input class="adm-input" id="secConfirmPw" type="password" autocomplete="new-password" minlength="10" required>
+            </div>
+          </div>
+          <div class="adm-alert adm-alert--error" id="cmsSecPwError" hidden role="alert"></div>
+          <button type="submit" class="adm-btn adm-btn--primary" data-i18n="secPwSubmit">Update Password</button>
+        </form>
+
+        <div style="margin-top:1.35rem;padding-top:1rem;border-top:1px solid var(--line)">
+          <h3 style="margin-top:0" data-i18n="secSessionsTitle">Active Administrator Sessions</h3>
+          <div id="cmsSecSessionsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="/js/accordion-gallery.js?v=15" defer></script>
+  <script src="/js/before-after-renderer.js?v=3" defer></script>
+  <script src="/admin/admin-i18n.js?v=2" defer></script>
+  <script src="/admin/admin-gallery.js?v=2" defer></script>
+  <script src="/admin/admin-before-after.js?v=2" defer></script>
+  <script src="/admin/admin-site-cms.js?v=1" defer></script>
+  <script src="/admin/admin.js?v=3" defer></script>
+</body>
+</html>

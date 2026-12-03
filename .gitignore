@@ -1,0 +1,97 @@
+# ==========================================================================
+# Klaproos Interieur - Git Ignore Rules
+# ==========================================================================
+
+# Environment Variables - NEVER COMMIT THESE
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Vercel
+.vercel
+.vercel.json.backup
+
+# Cloudflare
+.wrangler/
+wrangler.toml.bak
+node_modules/.cache/wrangler/
+.dev.vars
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+
+# Logs
+logs/
+*.log
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor directories and files
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Testing
+coverage/
+.nyc_output/
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Misc
+*.pid
+*.seed
+*.pid.lock
+
+# Agent working files
+.agents/
+DEPLOYMENT_SUMMARY.md
+
+.vercel
+.env*
+
+# Runtime SQLite database & uploaded CMS media
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+

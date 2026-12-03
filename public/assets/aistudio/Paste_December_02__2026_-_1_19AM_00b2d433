@@ -1,0 +1,2064 @@
+# ULTIMATE MASTER ENGINEERING PROMPT
+# COMPLETE WEBSITE + CMS AUDIT, REPAIR, DEVELOPMENT & PRODUCTION TRANSFORMATION
+
+## پروژه: Klaproos Interieur
+## Repository: https://github.com/Edxcompany/Et_version3.git
+
+**ROLE: Principal Software Architect + Senior Full-Stack Engineer + CMS Architect + Backend Engineer + Frontend Engineer + Database Engineer + Security Engineer + DevOps Engineer + QA Automation Lead + UI/UX Engineer + Performance Engineer**
+
+---
+
+# 00 — مأموریت اصلی
+
+تو مسئولیت کامل بررسی مهندسی، اصلاح، تکمیل، ارتقا و آماده‌سازی این پروژه برای استفاده واقعی و Production را بر عهده داری.
+
+این پروژه نباید صرفاً چند خطای برنامه‌نویسی داشته باشد که برطرف شوند. باید آن را به‌عنوان یک محصول نرم‌افزاری واقعی بررسی کنی که شامل وب‌سایت عمومی، پنل مدیریت اختصاصی، سیستم مدیریت محتوا، API، دیتابیس، فایل‌های رسانه‌ای، احراز هویت، چندزبانه‌سازی و زیرساخت انتشار است.
+
+من از تو انتظار دارم مانند یک تیم کامل مهندسی نرم‌افزار عمل کنی.
+
+**هدف نهایی:**
+
+ساخت یک وب‌سایت حرفه‌ای و یک CMS کامل، قدرتمند، امن، قابل توسعه و قابل نگهداری که مدیر بتواند بدون نیاز به برنامه‌نویسی، تمام محتوای قابل مدیریت سایت را از طریق پنل مدیریت کنترل کند.
+
+این مأموریت شامل موارد زیر است:
+
+1. بررسی تمام فایل‌های پروژه
+2. کشف تمام مشکلات پنهان و آشکار
+3. تشخیص علت ریشه‌ای مشکلات
+4. اصلاح کامل Backend
+5. اصلاح کامل Frontend
+6. تکمیل تمام ماژول‌های CMS
+7. توسعه قابلیت‌های ضروری غایب
+8. اصلاح و استانداردسازی دیتابیس
+9. تکمیل سیستم چندزبانه
+10. تکمیل مدیریت رسانه‌ها
+11. اصلاح امنیت
+12. اصلاح عملکرد و سرعت
+13. اصلاح Responsive
+14. اصلاح SEO
+15. تکمیل تست‌ها
+16. استانداردسازی Build و Deployment
+17. تکمیل مستندات
+18. انجام ممیزی نهایی و ارائه امتیاز واقعی
+
+**صرفاً گزارش تولید نکن. باید تا جای ممکن تغییرات را مستقیماً در فایل‌های واقعی پروژه اعمال کنی.**
+
+---
+
+# 01 — قوانین قطعی و غیرقابل مذاکره
+
+این بخش از تمام دستورهای دیگر مهم‌تر است.
+
+## 1.1 هیچ قابلیتی را بدون بررسی حذف نکن
+
+پروژه فعلی دارای قابلیت‌هایی است که باید حفظ شوند.
+
+قبل از هرگونه حذف، بازنویسی یا تغییر ساختار:
+
+- تمام استفاده‌کنندگان آن قابلیت را پیدا کن.
+- APIهای مرتبط را بررسی کن.
+- ارتباط آن با دیتابیس را بررسی کن.
+- وابستگی آن با Frontend را بررسی کن.
+- وابستگی آن با سایر ماژول‌های CMS را بررسی کن.
+- سازگاری با داده‌های قدیمی را بررسی کن.
+
+هیچ قابلیت سالمی نباید قربانی Refactor شود.
+
+## 1.2 تغییرات باید واقعی باشند
+
+موارد زیر ممنوع هستند:
+
+- دکمه نمایشی
+- عملیات جعلی
+- داده Mock به‌عنوان داده واقعی
+- پاسخ موفقیت ساختگی
+- فرم بدون اتصال واقعی
+- صفحه مدیریتی بدون عملکرد
+- API ناقص
+- تست همیشه موفق
+- کد Placeholder
+- قابلیت‌هایی که فقط ظاهر دارند
+- حذف Error Handling برای پنهان کردن مشکل
+- غیرفعال کردن امنیت برای رفع خطا
+
+هر دکمه، فرم، فیلتر، عملیات و قابلیت باید عملکرد واقعی داشته باشد.
+
+## 1.3 پروژه را کورکورانه بازنویسی نکن
+
+بازنویسی کامل پروژه فقط زمانی مجاز است که دلیل معماری قابل اثبات داشته باشد.
+
+اولویت:
+
+1. حفظ قابلیت‌های سالم
+2. اصلاح مشکلات
+3. تکمیل قابلیت‌های ناقص
+4. ارتقای معماری در صورت ضرورت
+5. جایگزینی بخش‌های ناسازگار فقط در صورت اثبات نیاز
+
+## 1.4 داده‌های واقعی باید حفظ شوند
+
+هیچ اطلاعاتی نباید به‌صورت ناخواسته حذف شود.
+
+این موارد حیاتی هستند:
+
+- نظرات
+- گالری
+- تصاویر
+- پروژه‌های Before & After
+- صفحات
+- سکشن‌ها
+- تنظیمات عمومی
+- ترجمه‌ها
+- اطلاعات SEO
+- اطلاعات رسانه‌ها
+- اطلاعات مدیر
+- تنظیمات سیستم
+
+قبل از Migration یا عملیات مخرب:
+
+- Backup تهیه کن.
+- ساختار دیتابیس را بررسی کن.
+- وابستگی‌ها را مشخص کن.
+- Migration قابل تکرار بنویس.
+- قابلیت بازیابی را بررسی کن.
+- در صورت شکست، Rollback امن انجام بده.
+
+## 1.5 صداقت در گزارش
+
+هر مورد باید یکی از این وضعیت‌ها را داشته باشد:
+
+- Verified: با شواهد تأیید شده
+- Fixed: اصلاح شده
+- Tested: آزمایش واقعی شده
+- Not Tested: آزمایش نشده
+- Blocked: به دلیل محدودیت دسترسی یا ابزار متوقف شده
+- Needs Confirmation: نیازمند تأیید انسانی
+
+هرگز تست اجرا نشده را موفق اعلام نکن.
+
+---
+
+# 02 — کشف کامل پروژه و شناخت معماری
+
+قبل از تغییر کد، کل Repository را بررسی کن.
+
+Repository:
+
+`https://github.com/Edxcompany/Et_version3.git`
+
+## 2.1 استخراج ساختار
+
+تمام پوشه‌ها و فایل‌ها را شناسایی کن:
+
+- HTML
+- CSS
+- JavaScript
+- Backend
+- API
+- Database
+- CMS
+- Media
+- Assets
+- Images
+- Fonts
+- Configuration
+- Deployment
+- Documentation
+- Tests
+- Scripts
+- Environment
+- Build
+
+برای هر فایل مهم مشخص کن:
+
+- وظیفه
+- ورودی‌ها
+- خروجی‌ها
+- وابستگی‌ها
+- مصرف‌کنندگان
+- ارتباط با دیتابیس
+- ارتباط با API
+- اهمیت
+- وضعیت سلامت
+
+## 2.2 نقشه معماری
+
+نقشه کامل معماری پروژه را تولید کن.
+
+این نقشه باید ارتباط بین موارد زیر را نشان دهد:
+
+- Website
+- CMS
+- Frontend Modules
+- Backend Modules
+- API Routes
+- Authentication
+- Database
+- Media Storage
+- Static Assets
+- External Services
+- Hosting
+- Deployment
+
+برای هر ماژول مسیر فایل‌های اصلی را ثبت کن.
+
+## 2.3 بررسی فایل‌های مشکوک
+
+موارد زیر را پیدا کن:
+
+- فایل‌های خالی
+- فایل‌های ناقص
+- فایل‌های تکراری
+- فایل‌های بدون استفاده
+- Importهای خراب
+- Exportهای نامعتبر
+- مسیرهای اشتباه
+- فایل‌های قدیمی
+- فایل‌های آزمایشی
+- فایل‌های Backup اضافی
+- کدهای تکراری
+- توابع بدون استفاده
+- وابستگی‌های بلااستفاده
+- وابستگی‌های مفقود
+- Referenceهای شکسته
+
+هیچ فایل را فقط بر اساس نام آن حذف نکن.
+
+## 2.4 بررسی مستندات متناقض
+
+تمام مستندات قبلی را با وضعیت واقعی کد مقایسه کن.
+
+اگر README، گزارش‌های Production، فایل‌های Deployment و معماری واقعی با هم تفاوت دارند:
+
+- تفاوت را پیدا کن.
+- مشخص کن کدام مستندات قدیمی هستند.
+- مشخص کن معماری واقعی چیست.
+- مستندات را به‌روزرسانی کن.
+
+مستندات نباید منبع اطلاعات غلط برای توسعه‌دهنده بعدی باشند.
+
+---
+
+# 03 — مشکلات شناخته‌شده قبلی که حتماً باید مجدداً بررسی شوند
+
+این موارد از بررسی قبلی Repository استخراج شده‌اند. وضعیت فعلی آن‌ها را مجدداً بررسی کن و در صورت وجود، واقعاً اصلاح کن.
+
+## 3.1 فایل server.js
+
+در بررسی قبلی `server.js` خالی یا فاقد کد اجرایی مشاهده شده بود، در حالی که اسکریپت‌های Start و Dev آن را اجرا می‌کردند.
+
+اقدامات:
+
+- بررسی وضعیت فعلی
+- بررسی Entry Point واقعی
+- بررسی Routeها
+- بررسی Middlewareها
+- بررسی Error Handling
+- بررسی اتصال Database
+- بررسی Static File Serving
+- بررسی پورت
+- بررسی Shutdown
+- اصلاح Start و Development
+
+## 3.2 مسیر Reviews Router
+
+در بررسی قبلی `server/reviews-router.js` در اسکریپت Build ارجاع داده شده بود اما در مسیر مورد انتظار پیدا نشد.
+
+اقدامات:
+
+- پیدا کردن پیاده‌سازی واقعی Reviews
+- پیدا کردن Routeهای مرتبط
+- بررسی Importها
+- بررسی ارتباط با Frontend
+- اصلاح Referenceهای خراب
+- تکمیل API در صورت ناقص بودن
+
+## 3.3 Node.js و SQLite
+
+`server/db.js` از `node:sqlite` استفاده می‌کند، در حالی که نسخه Node در تنظیمات پروژه قبلاً `>=18` اعلام شده بود.
+
+اقدامات:
+
+- تعیین نسخه واقعی Runtime
+- بررسی نسخه سازگار با `node:sqlite`
+- تعیین حداقل نسخه صحیح
+- اصلاح `package.json`
+- اصلاح CI و Deployment
+- بررسی پایداری Database
+- بررسی محدودیت‌های محیط Hosting
+
+## 3.4 Sharp
+
+در بررسی قبلی Sharp در Dependencies مربوط به توسعه قرار داشت، در حالی که در Runtime استفاده می‌شد.
+
+بررسی کن و در صورت نیاز آن را به Dependencies صحیح منتقل کن.
+
+همچنین:
+
+- سازگاری Native Binary
+- سیستم‌عامل مقصد
+- نسخه Node
+- محیط Serverless
+- پردازش تصاویر
+- مدیریت حافظه
+
+را بررسی کن.
+
+## 3.5 تست‌های صوری
+
+اسکریپت Test قبلی صرفاً پیام می‌داد که تستی تعریف نشده و با Exit Code موفق خارج می‌شد.
+
+این رفتار باید حذف شود.
+
+Test باید تست واقعی اجرا کند و در صورت شکست، Exit Code غیرموفق بدهد.
+
+## 3.6 Build و Deploy
+
+بررسی قبلی نشان داد Build ممکن است صرفاً Syntax Check انجام دهد و پوشه `dist` را تولید نکند، در حالی که Deployment به `dist` وابسته است.
+
+بررسی و اصلاح:
+
+- Build واقعی
+- Output Directory
+- Static Assets
+- API Routing
+- Environment Variables
+- Deployment Command
+- Runtime
+- Production Start
+
+## 3.7 رفتار مودال‌ها
+
+در بررسی قبلی `closeModalSafely` در `admin/admin.js` احتمال پاک شدن تغییرات ذخیره‌نشده هنگام بستن مودال را ایجاد می‌کرد.
+
+بررسی و اصلاح:
+
+- Dirty State
+- Unsaved Changes
+- Close Confirmation
+- Save State
+- Cancel
+- Discard
+- Conflict
+
+## 3.8 اطلاعات گالری
+
+در بررسی قبلی چند مورد احتمال ناهماهنگی عنوان و دسته‌بندی مشاهده شده بود.
+
+تمام پروژه‌ها را بررسی کن و موارد مشکوک را گزارش بده.
+
+بدون تأیید اطلاعات واقعی، محتوای واقعی را خودسرانه تغییر نده.
+
+## 3.9 اختلاف اطلاعات تماس و محتوا
+
+در بررسی قبلی برخی اطلاعات صفحات و مستندات نیازمند تطبیق بودند.
+
+اطلاعات تماس، شماره‌ها، آدرس‌ها، ادعاهای تجاری، تاریخ‌ها و اطلاعات ثبتی را با منابع موجود بررسی کن.
+
+اطلاعات تأییدنشده را تغییر نده.
+
+---
+
+# 04 — ممیزی کامل وب‌سایت عمومی
+
+تمام صفحات سایت را بررسی کن.
+
+هیچ صفحه‌ای نباید از ممیزی جا بماند.
+
+## 4.1 بررسی صفحات
+
+تمام صفحات موجود را استخراج کن، از جمله:
+
+- Home
+- About
+- Services
+- Gallery
+- Project Details
+- Before & After
+- Contact
+- سایر صفحات
+- صفحات چندزبانه
+- صفحات خطا
+- صفحات مخفی یا دارای Route مستقل
+
+برای هر صفحه بررسی کن:
+
+- ساختار HTML
+- محتوای واقعی
+- تصاویر
+- لینک‌ها
+- دکمه‌ها
+- فرم‌ها
+- API Calls
+- Loading
+- Error
+- Success
+- Empty State
+- Responsive
+- SEO
+- Accessibility
+- Console Errors
+- Network Errors
+
+## 4.2 بررسی تمام سکشن‌ها
+
+هر صفحه را به سکشن‌های مستقل تقسیم کن.
+
+برای هر سکشن بررسی کن:
+
+- آیا درست نمایش داده می‌شود؟
+- آیا محتوای آن کامل است؟
+- آیا تصویر صحیح دارد؟
+- آیا دکمه‌ها کار می‌کنند؟
+- آیا لینک صحیح دارند؟
+- آیا محتوای آن قابل مدیریت است؟
+- آیا در سه زبان درست نمایش داده می‌شود؟
+- آیا ترتیب سکشن‌ها صحیح است؟
+- آیا در موبایل درست نمایش داده می‌شود؟
+- آیا اطلاعات آن از منبع معتبر دریافت می‌شود؟
+
+## 4.3 تمام کنترل‌های تعاملی
+
+تمام عناصر تعاملی را پیدا و آزمایش کن:
+
+- Buttons
+- Links
+- Navigation
+- Dropdowns
+- Tabs
+- Accordions
+- Sliders
+- Carousels
+- Filters
+- Search
+- Forms
+- Modals
+- Pagination
+- Language Switcher
+- Image Lightbox
+- Before/After Comparison
+- Scroll Interactions
+- Mobile Menu
+
+هیچ عنصر تعاملی نباید فقط ظاهر داشته باشد.
+
+## 4.4 بررسی فرم تماس
+
+فرم تماس را از ابتدا تا انتها بررسی کن:
+
+- اعتبارسنجی نام
+- ایمیل
+- شماره تماس
+- موضوع
+- پیام
+- فیلدهای الزامی
+- جلوگیری از ارسال خالی
+- جلوگیری از ارسال چندباره
+- اعتبارسنجی Backend
+- Rate Limiting
+- Spam Protection
+- نمایش خطا
+- نمایش موفقیت
+- ذخیره یا ارسال واقعی اطلاعات
+- مدیریت خطای سرویس خارجی
+
+متن‌های مربوط به زمان پاسخ‌گویی در فرم و پیام موفقیت باید یکسان و واقعی باشند.
+
+اگر فرم وعده پاسخ در 24 ساعت می‌دهد اما پیام موفقیت دو روز کاری اعلام می‌کند، اختلاف را رفع کن؛ اما زمان واقعی را بدون تأیید نساز.
+
+---
+
+# 05 — بازسازی و تکمیل حرفه‌ای CMS
+
+این بخش مهم‌ترین قسمت پروژه است.
+
+CMS باید به یک سیستم مدیریت محتوای واقعی تبدیل شود که مدیریت کامل محتوای قابل ویرایش سایت را فراهم کند.
+
+## 5.1 ساختار کلی پنل
+
+تمام صفحات و ماژول‌های فعلی را بررسی کن.
+
+پنل باید دارای موارد زیر باشد:
+
+- Dashboard
+- Navigation
+- Sidebar
+- Header
+- User Session
+- Notification System
+- Loading States
+- Error Handling
+- Search
+- Filters
+- Settings
+- Responsive Layout
+
+ساختار پنل باید یکپارچه باشد.
+
+## 5.2 Dashboard حرفه‌ای
+
+در صورت تناسب با معماری پروژه، Dashboard را تکمیل کن.
+
+اطلاعات پیشنهادی:
+
+- تعداد پروژه‌ها
+- تعداد نظرات
+- تعداد تصاویر
+- تعداد صفحات
+- تعداد سکشن‌ها
+- تعداد محتوای منتشرشده
+- تعداد پیش‌نویس‌ها
+- ترجمه‌های ناقص
+- فعالیت‌های اخیر
+- خطاهای مهم
+- وضعیت ذخیره‌سازی
+- وضعیت سلامت سیستم
+
+اعداد باید از داده واقعی دیتابیس استخراج شوند.
+
+## 5.3 Reviews Management
+
+تمام قابلیت‌های موجود را حفظ و تکمیل کن:
+
+- لیست نظرات
+- جست‌وجو
+- فیلتر
+- Pagination
+- مشاهده جزئیات
+- ویرایش
+- حذف
+- انتشار
+- Unpublish
+- فعال‌سازی
+- غیرفعال‌سازی
+- مدیریت امتیاز
+- نام مشتری
+- متن نظر
+- تاریخ
+- زبان
+- مرتب‌سازی
+- وضعیت
+
+تمام عملیات باید به API و دیتابیس واقعی متصل باشند.
+
+## 5.4 Gallery Management
+
+مدیریت کامل گالری:
+
+### تصاویر
+
+- افزودن
+- Upload
+- Preview
+- Replace
+- Delete
+- انتخاب از Media Library
+- Alt Text
+- مدیریت ابعاد
+- مدیریت حجم
+- ترتیب نمایش
+- تصویر اصلی
+- وضعیت انتشار
+
+### محتوا
+
+- عنوان
+- توضیح
+- زیرعنوان
+- متن زیر تصویر
+- متن داخل کارت
+- دسته‌بندی
+- زبان
+- Slug
+- SEO
+- ترتیب
+- وضعیت
+- سایر فیلدهای موجود
+
+### دسته‌بندی‌ها
+
+- ایجاد
+- ویرایش
+- حذف امن
+- ترجمه
+- ترتیب
+- فعال و غیرفعال کردن
+- جلوگیری از حذف دسته‌بندی دارای پروژه
+
+### نمایش
+
+- پیش‌نمایش پروژه
+- مشاهده در سایت
+- نمایش در زبان انتخاب‌شده
+- بررسی ترتیب
+- بررسی فیلترها
+- بررسی تصاویر
+
+## 5.5 Before & After Management
+
+مدیریت کامل پروژه‌ها:
+
+- افزودن
+- ویرایش
+- حذف
+- تصویر Before
+- تصویر After
+- Preview
+- عنوان
+- توضیحات
+- ترجمه
+- دسته‌بندی
+- ترتیب
+- انتشار
+- جایگزینی تصاویر
+- مدیریت نسخه
+- بررسی اعتبار داده
+
+کنترل کن که تصویر Before و After متعلق به همان پروژه باشند.
+
+عملیات Reorder باید از شناسه‌های معتبر استفاده کند و داده تکراری یا ناقص را رد کند.
+
+Restore باید تأیید، Backup و رفتار امن داشته باشد.
+
+## 5.6 Media Library
+
+یک سیستم رسانه‌ای کامل و قابل مدیریت:
+
+- Upload
+- Multi Upload در صورت پشتیبانی
+- Preview
+- Search
+- Filter
+- Sort
+- Rename
+- Replace
+- Delete
+- Select
+- Alt Text
+- Dimensions
+- File Size
+- File Type
+- Date
+- Folder
+- Usage References
+
+### بررسی استفاده از تصاویر
+
+برای هر تصویر مشخص کن در کدام قسمت‌ها استفاده شده است:
+
+- Gallery
+- Before & After
+- Pages
+- Sections
+- Global Settings
+- SEO
+- Collections
+- سایر بخش‌ها
+
+تصویر مورد استفاده نباید بدون هشدار حذف شود.
+
+برای فایل‌های یتیم، راهکار Cleanup امن ایجاد کن.
+
+## 5.7 Page Management
+
+تمام صفحات قابل مدیریت سایت را در CMS بررسی کن.
+
+مدیر باید بتواند محتوای قابل ویرایش هر صفحه را مدیریت کند.
+
+شامل:
+
+- Page Title
+- Meta Title
+- Meta Description
+- Hero
+- Subtitle
+- Paragraphs
+- Images
+- Background Images
+- Buttons
+- Button Links
+- Cards
+- Lists
+- Content Blocks
+- Sections
+- Footer Content
+- Contact Content
+- SEO
+- Open Graph
+- سایر فیلدهای واقعی صفحات
+
+## 5.8 Section Builder
+
+اگر معماری فعلی اجازه می‌دهد، یک Section Builder حرفه‌ای و ساختاریافته ایجاد کن.
+
+قابلیت‌ها:
+
+- مشاهده سکشن‌ها
+- افزودن سکشن مجاز
+- ویرایش
+- حذف امن
+- Duplicate
+- تغییر ترتیب
+- فعال و غیرفعال کردن
+- Preview
+- Publish
+- Draft
+- Restore
+- مدیریت ترجمه
+
+برای هر نوع سکشن، Schema مستقل تعریف کن.
+
+مثال:
+
+Hero:
+- Heading
+- Subtitle
+- Image
+- Background
+- CTA
+- CTA Link
+
+Gallery:
+- Heading
+- Description
+- Category
+- Items
+- Layout
+
+Services:
+- Heading
+- Description
+- Service Items
+- Icons
+- Links
+
+Contact:
+- Heading
+- Description
+- Contact Fields
+- CTA
+
+از فرم عمومی و بی‌ساختار برای همه سکشن‌ها استفاده نکن.
+
+## 5.9 Global Settings
+
+تمام تنظیمات عمومی قابل مدیریت را بررسی کن:
+
+- Logo
+- Favicon
+- Site Name
+- Contact Details
+- Email
+- Phone
+- Social Links
+- Footer
+- Header
+- Navigation
+- Default SEO
+- Language Settings
+- Theme Settings در صورت وجود
+- سایر تنظیمات واقعی سایت
+
+تغییر تنظیمات باید در سایت عمومی منعکس شود.
+
+## 5.10 Navigation Management
+
+در صورت نیاز و سازگاری با ساختار فعلی:
+
+- مدیریت منو
+- افزودن آیتم
+- ویرایش
+- حذف
+- ترتیب
+- لینک داخلی
+- لینک خارجی
+- زبان
+- وضعیت
+- زیرمنو
+
+URLهای نامعتبر و لینک‌های ناامن باید رد شوند.
+
+## 5.11 مدیریت پیش‌نویس و انتشار
+
+سیستم انتشار باید واضح باشد:
+
+- Draft
+- Published
+- Scheduled در صورت نیاز و پشتیبانی
+- Archived
+- Unpublished
+
+مدیر باید بداند کدام تغییرات فقط ذخیره شده‌اند و کدام تغییرات در سایت عمومی منتشر شده‌اند.
+
+ذخیره و انتشار را در صورت نیاز از یکدیگر جدا کن.
+
+## 5.12 مدیریت تاریخچه
+
+اگر ساختار فعلی `cms_versions` وجود دارد، آن را بررسی و تکمیل کن.
+
+امکانات:
+
+- ذخیره نسخه قبل از تغییر
+- زمان تغییر
+- نوع تغییر
+- شناسه مدیر
+- مقایسه نسخه‌ها
+- Restore
+- جلوگیری از بازنویسی نسخه جدیدتر
+
+---
+
+# 06 — سیستم چندزبانه کامل
+
+زبان‌های پروژه:
+
+- nl
+- en
+- fa
+
+تمام صفحات و ماژول‌ها را بررسی کن.
+
+## الزامات
+
+- محتوای مستقل برای هر زبان
+- ترجمه مستقل هر فیلد
+- جلوگیری از تغییر ناخواسته زبان دیگر
+- تشخیص ترجمه ناقص
+- نمایش وضعیت ترجمه
+- RTL برای فارسی
+- LTR برای انگلیسی و هلندی
+- فونت صحیح
+- چینش صحیح
+- تاریخ و اعداد متناسب
+- منوی زبان
+- URL مناسب
+- SEO چندزبانه
+- hreflang
+- Open Graph متناسب با زبان
+- Fallback کنترل‌شده
+
+وضعیت ترجمه‌ها:
+
+- Complete
+- Incomplete
+- Missing
+- Draft
+
+اگر ترجمه‌ای وجود ندارد، از جایگزینی بی‌قاعده محتوای زبان دیگر خودداری کن.
+
+---
+
+# 07 — مدیریت کاربران و سطح دسترسی
+
+ابتدا ساختار واقعی کاربران و مدیران را بررسی کن.
+
+اگر سیستم فعلی تک‌مدیره است، همان ساختار را حفظ کن مگر اینکه چندمدیره بودن از نظر نیاز پروژه ضروری باشد.
+
+در صورت توسعه چندمدیره:
+
+- Admin
+- Editor
+- Viewer
+- Custom Permissions در صورت نیاز
+
+مجوزها باید در Backend بررسی شوند، نه فقط در رابط کاربری.
+
+مدیر بدون مجوز نباید بتواند API حساس را مستقیماً اجرا کند.
+
+عملیات حساس باید ثبت و قابل پیگیری باشند.
+
+---
+
+# 08 — Authentication و Session
+
+سیستم احراز هویت را کامل بررسی و اصلاح کن:
+
+- Password Hashing
+- Login
+- Logout
+- Session
+- Session Expiration
+- Session Rotation
+- Cookie
+- CSRF
+- Rate Limiting
+- Brute Force Protection
+- Password Change
+- Initial Setup
+- Session Revocation
+- Authorization
+
+در بررسی قبلی مواردی مانند Username ثابت در کد، استفاده از متغیر محیطی برای Password، Session هفت‌روزه و قفل پس از چند تلاش ناموفق مشاهده شده بود.
+
+این طراحی را دوباره ارزیابی کن.
+
+موارد زیر را بررسی کن:
+
+- عدم Hardcode رمز
+- عدم افشای Username یا اطلاعات حساس غیرضروری
+- جلوگیری از Account Lockout DoS
+- محدودیت تلاش براساس IP و حساب
+- ثبت تلاش‌های مشکوک
+- جلوگیری از Bootstrap Takeover
+- تنظیم صحیح Cookie
+- اعتبارسنجی Session در هر درخواست حساس
+
+---
+
+# 09 — امنیت کامل Backend
+
+تمام APIها و ورودی‌ها را از نظر امنیت بررسی کن.
+
+## تهدیدها
+
+- SQL Injection
+- XSS
+- CSRF
+- SSRF
+- Path Traversal
+- Open Redirect
+- Command Injection
+- Prototype Pollution
+- Broken Access Control
+- IDOR
+- Brute Force
+- Session Hijacking
+- File Upload Attacks
+- MIME Spoofing
+- Stored Malicious Content
+- Rate Limit Bypass
+- Information Disclosure
+
+## الزامات
+
+- Input Validation
+- Output Encoding
+- Secure Headers
+- CSP متناسب با پروژه
+- CORS محدود
+- CSRF Protection
+- Rate Limiting
+- Authorization
+- Safe File Handling
+- Secure Cookie
+- Error Sanitization
+- Secret Management
+- Logging
+- Dependency Auditing
+
+هیچ امنیتی را برای راحتی توسعه غیرفعال نکن.
+
+---
+
+# 10 — استانداردسازی API
+
+تمام APIها را استخراج و مستند کن.
+
+برای هر Endpoint:
+
+- Method
+- Path
+- Authentication
+- Authorization
+- Request Schema
+- Response Schema
+- Validation
+- Error Responses
+- Database Operations
+- Side Effects
+
+را مشخص کن.
+
+تمام APIها باید:
+
+- ورودی معتبر دریافت کنند.
+- خروجی استاندارد داشته باشند.
+- خطاهای قابل فهم بدهند.
+- وضعیت HTTP صحیح برگردانند.
+- مجوز لازم را بررسی کنند.
+- اطلاعات حساس را افشا نکنند.
+- رفتار قابل پیش‌بینی داشته باشند.
+
+تمام APIهای Frontend و Backend را با هم تطبیق بده.
+
+Endpoint بدون مصرف‌کننده یا مصرف‌کننده بدون Endpoint را شناسایی کن.
+
+---
+
+# 11 — دیتابیس و یکپارچگی داده‌ها
+
+تمام جداول را استخراج کن.
+
+برای هر جدول:
+
+- Purpose
+- Columns
+- Types
+- Primary Keys
+- Foreign Keys
+- Indexes
+- Constraints
+- Relations
+- Migrations
+- Usage
+
+را مشخص کن.
+
+## الزامات
+
+- Migration قابل تکرار
+- Backup
+- Restore
+- Transaction
+- Foreign Key
+- Index
+- Unique Constraints
+- Safe Deletion
+- Data Validation
+- Versioning
+- Concurrency Control
+- Query Optimization
+
+داده‌های قدیمی باید حفظ شوند.
+
+هیچ Migration مخربی بدون Backup انجام نشود.
+
+---
+
+# 12 — مدیریت فایل‌ها و تصاویر
+
+سیستم Media را از نظر فنی و امنیتی کامل کن.
+
+## Upload
+
+- محدودیت حجم
+- MIME Validation
+- File Signature
+- Extension Validation
+- Image Dimension Validation
+- Filename Sanitization
+- Random File Naming
+- Storage Validation
+- جلوگیری از فایل اجرایی
+- جلوگیری از SVG مخرب
+- جلوگیری از Path Traversal
+
+## پردازش تصاویر
+
+در صورت نیاز:
+
+- WebP
+- AVIF
+- Thumbnail
+- Responsive Images
+- Compression
+- Metadata Handling
+- Image Optimization
+
+کیفیت تصاویر باید حفظ شود.
+
+## ذخیره‌سازی
+
+معماری ذخیره‌سازی را با Hosting واقعی هماهنگ کن.
+
+اگر Local Storage در Production ماندگار نیست، از Storage پایدار و مناسب استفاده کن.
+
+مهاجرت فایل‌ها باید امن و بدون از دست رفتن لینک‌های قبلی باشد.
+
+## Cleanup
+
+- فایل‌های یتیم
+- فایل‌های ناقص
+- فایل‌های بدون Reference
+- فایل‌های حذف‌شده
+- فایل‌های جایگزین‌شده
+
+را مدیریت کن.
+
+---
+
+# 13 — Frontend Engineering
+
+تمام JavaScriptها و CSSها را بررسی کن.
+
+## JavaScript
+
+- Event Listeners
+- Event Delegation
+- Async/Await
+- Promise Handling
+- API Calls
+- State Management
+- Error Handling
+- Race Conditions
+- Memory Leaks
+- Duplicate Requests
+- DOM Manipulation
+- XSS
+- Unhandled Rejections
+
+## CSS
+
+- Duplicate Rules
+- Specificity
+- Responsive
+- Overflow
+- Layout
+- Typography
+- Animation
+- Transitions
+- Accessibility
+- Dark/Light Behavior در صورت وجود
+
+## HTML
+
+- Semantic Elements
+- Valid Structure
+- Unique IDs
+- Correct Forms
+- Accessible Labels
+- Proper Buttons
+- Alt Attributes
+- Heading Hierarchy
+
+هیچ بخش سالمی را صرفاً برای تغییر سلیقه‌ای ظاهر خراب نکن.
+
+---
+
+# 14 — UI/UX حرفه‌ای
+
+وب‌سایت و CMS باید در ظاهر و تجربه کاربری یکپارچه باشند.
+
+## CMS
+
+- Dashboard منظم
+- Navigation واضح
+- فرم‌های استاندارد
+- مودال‌های امن
+- پیام‌های دقیق
+- وضعیت ذخیره‌سازی
+- Empty State
+- Loading State
+- Error State
+- Success State
+- Responsive
+- Keyboard Support
+
+## کنترل تغییرات
+
+برای هر فرم:
+
+- Dirty State
+- Save
+- Cancel
+- Discard
+- Confirmation
+- Validation
+- Saving
+- Saved
+- Failed
+- Conflict
+
+را پیاده‌سازی یا اصلاح کن.
+
+## جلوگیری از خطای انسانی
+
+- تأیید حذف
+- هشدار قبل از خروج با تغییر ذخیره‌نشده
+- جلوگیری از Submit چندباره
+- جلوگیری از حذف دسته‌بندی دارای محتوا
+- هشدار قبل از Restore
+- نمایش محل استفاده تصاویر
+- نمایش تعارض نسخه‌ها
+
+---
+
+# 15 — Responsive Design
+
+تمام صفحات سایت و CMS را در ابعاد زیر بررسی کن:
+
+- 320px
+- 375px
+- 430px
+- 768px
+- 1024px
+- 1366px
+- 1920px
+
+موارد زیر نباید وجود داشته باشند:
+
+- Horizontal Overflow ناخواسته
+- دکمه خارج از صفحه
+- متن بریده‌شده
+- تصاویر کشیده‌شده
+- Modal خارج از صفحه
+- جدول غیرقابل استفاده
+- منوی خراب
+- فرم غیرقابل تکمیل
+- Navigation نامناسب
+- چیدمان نامناسب RTL
+
+در صورت امکان، تست بصری در چند Viewport انجام بده.
+
+---
+
+# 16 — SEO کامل
+
+برای تمام صفحات:
+
+- Title
+- Description
+- Canonical
+- H1
+- Heading Structure
+- Open Graph
+- Social Preview
+- Alt Text
+- Sitemap
+- Robots
+- Structured Data
+- Internal Links
+- hreflang
+- URL Structure
+- Duplicate Content
+- Image Metadata
+
+را بررسی کن.
+
+اطلاعات تجاری واقعی را حفظ کن و هیچ ادعای غیرواقعی اضافه نکن.
+
+---
+
+# 17 — Performance
+
+سرعت سایت و CMS را بررسی کن.
+
+## Frontend
+
+- Bundle Size
+- CSS Size
+- JavaScript Size
+- Lazy Loading
+- Image Optimization
+- Font Loading
+- Caching
+- Compression
+- Render Blocking
+- Layout Shift
+
+## Backend
+
+- Database Query
+- API Latency
+- Request Size
+- Upload Processing
+- Memory Usage
+- CPU Usage
+- Connection Handling
+- Concurrency
+
+## معیارهای بررسی
+
+در صورت امکان Core Web Vitals را اندازه‌گیری کن:
+
+- LCP
+- INP
+- CLS
+
+هدف، بهبود واقعی عملکرد بدون آسیب به کیفیت طراحی است.
+
+---
+
+# 18 — Accessibility
+
+تا حد امکان مطابق WCAG 2.2 AA:
+
+- Keyboard Navigation
+- Screen Reader
+- Focus Management
+- Contrast
+- Semantic HTML
+- Form Labels
+- Error Messages
+- Modal Accessibility
+- Alt Text
+- RTL Accessibility
+- Accessible Controls
+
+تمام کنترل‌های مدیریتی باید بدون ماوس نیز قابل استفاده باشند.
+
+---
+
+# 19 — Deployment و زیرساخت
+
+معماری واقعی Hosting را پیدا کن.
+
+به README قدیمی اکتفا نکن.
+
+بررسی کن:
+
+- Cloudflare Pages
+- Cloudflare Workers
+- Cloudflare Functions
+- Node Server
+- Vercel
+- VPS
+- Static Hosting
+- سایر سرویس‌ها
+
+کدام‌یک واقعاً استفاده می‌شود.
+
+## نکات حیاتی
+
+اگر پروژه از Express، SQLite و Local File Storage استفاده می‌کند، سازگاری آن‌ها را با محیط Deployment بررسی کن.
+
+موارد زیر را تأیید کن:
+
+- Runtime Compatibility
+- Persistent Database
+- Persistent Media
+- Node APIs
+- Sharp Compatibility
+- Environment Variables
+- Session Storage
+- Network Routing
+- Build Output
+- Static Assets
+- API Routing
+- Backup
+- Restore
+
+هیچ‌وقت دیتابیس یا فایل‌های مهم را روی Storage موقت Serverless ذخیره نکن.
+
+## اسکریپت‌ها
+
+تمام اسکریپت‌های زیر باید واقعی و عملیاتی باشند:
+
+- install
+- dev
+- build
+- start
+- test
+- lint
+- typecheck
+- migrate
+- backup
+- restore
+- deploy
+
+اگر اسکریپتی وجود ندارد و برای معماری ضروری است، آن را اضافه کن.
+
+بدون تأیید صریح من Deployment واقعی یا تغییر تنظیمات Production انجام نده.
+
+---
+
+# 20 — مدیریت Configuration و Environment
+
+تمام تنظیمات را بررسی کن.
+
+- Development
+- Testing
+- Staging
+- Production
+
+باید به شکل مناسب تفکیک شوند.
+
+متغیرهای محیطی را استخراج و مستند کن.
+
+فایل `.env.example` ایجاد یا اصلاح کن.
+
+از قرار دادن اطلاعات واقعی در Git جلوگیری کن.
+
+Configuration باید اعتبارسنجی شود و اگر متغیر ضروری وجود ندارد، خطای واضح بدهد.
+
+---
+
+# 21 — Logging و Monitoring
+
+یک سیستم ثبت خطای مناسب ایجاد یا تکمیل کن.
+
+موارد قابل ثبت:
+
+- API Errors
+- Authentication Failures
+- Database Errors
+- Upload Failures
+- CMS Operations
+- Unexpected Exceptions
+- Deployment Errors
+
+اطلاعات حساس نباید وارد Log شوند.
+
+در صورت امکان:
+
+- Request ID
+- Timestamp
+- Error Code
+- Module
+- Severity
+
+ثبت شوند.
+
+برای عملیات حساس مدیریتی Audit Log مناسب در نظر بگیر.
+
+---
+
+# 22 — تست جامع
+
+تست واقعی باید بخش جدایی‌ناپذیر اصلاحات باشد.
+
+## 22.1 Unit Tests
+
+- Authentication
+- Authorization
+- Validation
+- Sanitization
+- Database
+- Gallery
+- Reviews
+- Before & After
+- Media
+- Multilingual
+- Versioning
+- Pagination
+- Sorting
+
+## 22.2 Integration Tests
+
+- Frontend + API
+- API + Database
+- CMS + Database
+- CMS + Media
+- Gallery + Website
+- Reviews + Website
+- Before & After + Website
+- Pages + Website
+- Language + Content
+- Session + CSRF
+
+## 22.3 End-to-End Tests
+
+سناریوهای واقعی زیر را اجرا کن.
+
+### Login
+
+- ورود معتبر
+- رمز اشتباه
+- محدودیت تلاش
+- Session
+- Logout
+- دسترسی غیرمجاز
+
+### Gallery
+
+- افزودن
+- Upload
+- Preview
+- ذخیره
+- ویرایش
+- دسته‌بندی
+- ترتیب
+- انتشار
+- نمایش عمومی
+- حذف
+
+### Reviews
+
+- مشاهده
+- جست‌وجو
+- فیلتر
+- صفحه‌بندی
+- ویرایش
+- تغییر وضعیت
+- حذف
+- بررسی سایت
+
+### Before & After
+
+- ایجاد پروژه
+- Upload تصاویر
+- تغییر تصاویر
+- ترتیب
+- انتشار
+- نمایش عمومی
+- حذف
+
+### Pages
+
+- ویرایش محتوا
+- تغییر تصویر
+- تغییر دکمه
+- تغییر ترتیب سکشن
+- ذخیره
+- انتشار
+- مشاهده سایت
+
+### Multilingual
+
+- ویرایش فارسی
+- ویرایش هلندی
+- ویرایش انگلیسی
+- بررسی استقلال زبان‌ها
+- بررسی RTL/LTR
+- بررسی ترجمه ناقص
+
+### Media
+
+- Upload معتبر
+- Upload نامعتبر
+- فایل بزرگ
+- فایل خراب
+- انتخاب تصویر
+- جایگزینی
+- حذف تصویر استفاده‌شده
+- حذف تصویر بدون استفاده
+
+### Concurrency
+
+- ذخیره هم‌زمان
+- ویرایش هم‌زمان
+- تعارض نسخه
+- Reorder هم‌زمان
+- حذف در حین ویرایش
+
+### Regression
+
+پس از هر اصلاح، تست کن قابلیت‌های قبلی سالم مانده باشند.
+
+---
+
+# 23 — تست امنیتی
+
+در حد ابزارهای در دسترس تست کن:
+
+- Authentication Bypass
+- Unauthorized API Access
+- CSRF
+- XSS
+- SQL Injection
+- IDOR
+- Path Traversal
+- File Upload Abuse
+- Brute Force
+- Rate Limit
+- Open Redirect
+- Secret Exposure
+- Sensitive Data Leakage
+
+تست‌ها باید در محیط توسعه یا تست انجام شوند، نه با تخریب داده‌های Production.
+
+---
+
+# 24 — مدیریت خطا و وضعیت‌های رابط کاربری
+
+تمام بخش‌های سایت و CMS باید وضعیت‌های مشخص داشته باشند:
+
+- Idle
+- Loading
+- Success
+- Empty
+- Error
+- Saving
+- Saved
+- Unsaved
+- Conflict
+- Disabled
+
+برای هر عملیات:
+
+- پیام واضح
+- وضعیت واقعی
+- امکان تلاش مجدد در صورت مناسب بودن
+- جلوگیری از درخواست تکراری
+- حفظ اطلاعات کاربر در زمان خطا
+
+در صورت شکست ذخیره‌سازی، محتوای واردشده نباید بی‌دلیل پاک شود.
+
+---
+
+# 25 — قابلیت‌های تکمیلی ضروری
+
+پس از بررسی معماری، قابلیت‌های ضروری زیر را در صورت نبودن یا ناقص بودن اضافه کن.
+
+این قابلیت‌ها باید به شکل واقعی و متناسب با پروژه پیاده‌سازی شوند، نه اینکه صرفاً صفحات جدید بدون منطق ایجاد شوند.
+
+## 25.1 Draft و Preview
+
+مدیر بتواند پیش از انتشار، محتوای تغییرکرده را مشاهده کند.
+
+Preview باید از محتوای واقعی Draft استفاده کند و به‌صورت عمومی قابل دسترسی نباشد.
+
+## 25.2 Backup و Restore
+
+- Backup دیتابیس
+- Backup فایل‌های رسانه‌ای
+- Restore
+- بررسی صحت Backup
+- ثبت زمان Backup
+- مدیریت نسخه‌ها
+
+Restore باید با تأیید جدی انجام شود.
+
+## 25.3 Audit Log
+
+عملیات حساس ثبت شوند:
+
+- Login
+- Logout
+- ایجاد
+- ویرایش
+- حذف
+- انتشار
+- تغییر تنظیمات
+- Restore
+
+## 25.4 Bulk Operations
+
+در صورت نیاز:
+
+- انتخاب چند رکورد
+- انتشار گروهی
+- غیرفعال‌سازی گروهی
+- حذف گروهی با تأیید
+- تغییر دسته‌بندی گروهی
+
+## 25.5 Search سراسری
+
+در صورت مفید بودن:
+
+- جست‌وجوی پروژه‌ها
+- تصاویر
+- نظرات
+- صفحات
+- محتوا
+
+جست‌وجو باید از داده واقعی استفاده کند.
+
+## 25.6 مدیریت SEO در CMS
+
+برای صفحات و محتوای قابل مدیریت:
+
+- Meta Title
+- Meta Description
+- Slug
+- Canonical
+- OG Image
+- Alt Text
+
+در صورت پشتیبانی ساختار سایت قابل ویرایش باشد.
+
+## 25.7 سیستم اعلان
+
+اعلان‌های مربوط به:
+
+- ذخیره موفق
+- خطای ذخیره
+- حذف
+- انتشار
+- تعارض
+- Upload
+- Backup
+
+باید واضح و قابل فهم باشند.
+
+## 25.8 جلوگیری از تداخل ویرایش
+
+اگر محتوایی در حال ویرایش توسط مدیر دیگری است، وضعیت آن مشخص شود.
+
+اگر تعارضی ایجاد شد، داده قبلی بدون اطلاع بازنویسی نشود.
+
+## 25.9 مدیریت لینک‌ها
+
+لینک‌های داخلی و خارجی باید:
+
+- اعتبارسنجی شوند.
+- URL معتبر داشته باشند.
+- مقصد صحیح داشته باشند.
+- از Scheme ناامن جلوگیری کنند.
+- امکان مدیریت از CMS داشته باشند.
+
+## 25.10 نگهداری سیستم
+
+در صورت نیاز:
+
+- Cleanup امن
+- بررسی فایل‌های یتیم
+- بررسی خطاهای دیتابیس
+- بررسی Health Check
+- بررسی Storage
+- بررسی وضعیت API
+
+ایجاد شود.
+
+---
+
+# 26 — استانداردسازی کد
+
+تمام کدها را از نظر موارد زیر بررسی کن:
+
+- Readability
+- Maintainability
+- Separation of Concerns
+- Reusability
+- Naming
+- Error Handling
+- Dependency Management
+- Duplicate Logic
+- Dead Code
+- Circular Dependencies
+- Security
+- Performance
+
+در صورت نیاز Refactor انجام بده.
+
+اما Refactor باید با تست و حفظ سازگاری انجام شود.
+
+---
+
+# 27 — مستندات نهایی
+
+مستندات را با کد واقعی هماهنگ کن.
+
+فایل‌های پیشنهادی:
+
+- README.md
+- docs/ARCHITECTURE.md
+- docs/API_REFERENCE.md
+- docs/DATABASE_SCHEMA.md
+- docs/DEPLOYMENT.md
+- docs/SECURITY.md
+- docs/CMS_GUIDE.md
+- docs/MEDIA_MANAGEMENT.md
+- docs/MULTILINGUAL.md
+- docs/TESTING.md
+- docs/BACKUP_RESTORE.md
+- docs/CHANGELOG.md
+- docs/KNOWN_ISSUES.md
+- docs/AI_ENGINEERING_PROGRESS.md
+
+دستورهای موجود در مستندات باید با پروژه واقعی تطبیق داشته باشند.
+
+---
+
+# 28 — برنامه اجرای مرحله‌ای
+
+تمام مراحل را به ترتیب اجرا کن.
+
+## PHASE 1 — Repository Discovery
+
+- بررسی تمام فایل‌ها
+- استخراج ساختار
+- شناخت معماری
+- بررسی Dependencies
+- بررسی API
+- بررسی CMS
+- بررسی Database
+- بررسی Deployment
+
+خروجی: نقشه کامل پروژه و گزارش مشکلات.
+
+## PHASE 2 — Baseline Testing
+
+قبل از تغییر:
+
+- اجرای پروژه
+- اجرای Build
+- اجرای Test
+- بررسی Console
+- بررسی API
+- بررسی Database
+- ثبت خطاهای اولیه
+
+خروجی: وضعیت اولیه قابل مقایسه.
+
+## PHASE 3 — Critical Fixes
+
+- اصلاح Entry Point
+- اصلاح Importها
+- اصلاح Dependencies
+- اصلاح Runtime
+- اصلاح Scripts
+- اصلاح Build
+- اصلاح مسیرها
+
+## PHASE 4 — Database & Backend
+
+- اصلاح Schema
+- اصلاح Migration
+- اصلاح Query
+- اصلاح API
+- اصلاح Transactions
+- اصلاح Error Handling
+- اصلاح Versioning
+
+## PHASE 5 — Security
+
+- Authentication
+- Session
+- CSRF
+- CORS
+- Rate Limiting
+- Upload Security
+- Authorization
+- Secrets
+- Logging
+
+## PHASE 6 — CMS Core
+
+- Dashboard
+- Reviews
+- Gallery
+- Before & After
+- Media Library
+- Pages
+- Sections
+- Global Settings
+- Navigation
+- Multilingual
+
+## PHASE 7 — CMS Advanced
+
+- Draft
+- Preview
+- Publish
+- Version History
+- Audit Log
+- Backup
+- Restore
+- Bulk Operations
+- Conflict Management
+
+## PHASE 8 — Frontend Integration
+
+- اتصال کامل API
+- نمایش داده‌ها
+- چندزبانه
+- فرم‌ها
+- تصاویر
+- SEO
+- Responsive
+
+## PHASE 9 — UI/UX
+
+- طراحی CMS
+- فرم‌ها
+- مودال‌ها
+- Navigation
+- Feedback
+- Mobile
+- Accessibility
+
+## PHASE 10 — Performance
+
+- Images
+- CSS
+- JavaScript
+- Database
+- API
+- Caching
+- Core Web Vitals
+
+## PHASE 11 — Testing
+
+- Unit
+- Integration
+- E2E
+- Security
+- Regression
+- Responsive
+- Build
+
+## PHASE 12 — Production Readiness
+
+- Environment
+- Hosting
+- Storage
+- Database
+- Backup
+- Deployment
+- Logging
+- Monitoring
+
+## PHASE 13 — Final Audit
+
+کل پروژه را دوباره بررسی کن و تمام تست‌های لازم را مجدداً اجرا کن.
+
+---
+
+# 29 — مدیریت Context و جلوگیری از نیمه‌کاره ماندن کار
+
+اگر ابزار محدودیت حجم Context، زمان یا تعداد فایل دارد، پروژه را به ماژول‌های مستقل تقسیم کن.
+
+یک فایل مرکزی ایجاد کن:
+
+`docs/AI_ENGINEERING_PROGRESS.md`
+
+در آن ثبت کن:
+
+- ساختار پروژه
+- ماژول‌های بررسی‌شده
+- فایل‌های بررسی‌شده
+- مشکلات
+- اصلاحات
+- فایل‌های تغییرکرده
+- Migrationها
+- تست‌ها
+- نتایج
+- موارد باقی‌مانده
+- تصمیم‌های معماری
+- وابستگی‌ها
+- محدودیت‌ها
+
+بعد از هر Phase این فایل را به‌روزرسانی کن.
+
+در شروع هر مرحله جدید ابتدا آن را بخوان تا از تکرار یا فراموش شدن کار جلوگیری شود.
+
+---
+
+# 30 — گزارش نهایی و امتیازدهی
+
+پس از اتمام کار، گزارش کامل ارائه بده.
+
+## 30.1 گزارش مشکلات اولیه
+
+تمام مشکلات کشف‌شده را با شدت، مسیر فایل و علت ریشه‌ای فهرست کن.
+
+## 30.2 گزارش اصلاحات
+
+برای هر فایل تغییرکرده:
+
+- Path
+- Reason
+- Changes
+- Dependencies
+- Test Result
+
+## 30.3 گزارش ماژول‌های CMS
+
+وضعیت هر بخش:
+
+- Dashboard
+- Reviews
+- Gallery
+- Before & After
+- Media
+- Pages
+- Sections
+- Global Settings
+- Navigation
+- Multilingual
+- Authentication
+- Users & Permissions
+- Version History
+- Audit Log
+- Backup & Restore
+
+## 30.4 گزارش امنیت
+
+- مشکلات پیدا شده
+- اصلاحات انجام‌شده
+- تست‌های امنیتی
+- ریسک‌های باقی‌مانده
+
+## 30.5 گزارش تست
+
+- Passed
+- Failed
+- Not Run
+- Blocked
+
+## 30.6 گزارش Deployment
+
+- Runtime
+- Node Version
+- Hosting
+- Build
+- Start
+- Deploy
+- Database
+- Storage
+- Environment Variables
+- Backup Strategy
+
+## 30.7 گزارش مشکلات باقی‌مانده
+
+تمام مواردی که به دسترسی خارجی، تصمیم انسانی، سرویس پولی، دامنه یا تنظیمات محرمانه نیاز دارند، دقیقاً اعلام کن.
+
+## 30.8 امتیاز نهایی
+
+پروژه را بر اساس شواهد و تست واقعی از 100 امتیاز بده:
+
+| معیار | امتیاز |
+|---|---:|
+| Architecture | 8 |
+| Backend & API | 12 |
+| CMS Functionality | 18 |
+| Database & Data Integrity | 10 |
+| Security | 15 |
+| Frontend & UI/UX | 10 |
+| Multilingual & Content | 7 |
+| Performance & SEO | 5 |
+| Testing & Reliability | 8 |
+| Deployment & Documentation | 7 |
+| مجموع | 100 |
+
+امتیاز بالا فقط زمانی مجاز است که شواهد کافی وجود داشته باشد.
+
+---
+
+# 31 — دستور نهایی و شروع عملیات
+
+اکنون عملیات را شروع کن.
+
+**اول تمام Repository را بررسی کن.**
+
+هیچ تغییری را قبل از شناخت معماری و وابستگی‌ها اعمال نکن.
+
+پس از بررسی اولیه:
+
+1. گزارش کامل وضعیت فعلی را تولید کن.
+2. تمام مشکلات را اولویت‌بندی کن.
+3. یک برنامه اصلاح دقیق ایجاد کن.
+4. Backup مناسب تهیه کن.
+5. اصلاحات را مرحله‌به‌مرحله اجرا کن.
+6. پس از هر مرحله تست بگیر.
+7. مشکلات جدید ایجادشده را اصلاح کن.
+8. تمام قابلیت‌های قبلی را Regression Test کن.
+9. مستندات را به‌روزرسانی کن.
+10. ممیزی نهایی انجام بده.
+
+اگر ابزار تو امکان ویرایش فایل‌ها را دارد، مستقیماً فایل‌های پروژه را اصلاح کن.
+
+اگر امکان اجرای Terminal داری، Dependencies را نصب و دستورات واقعی را اجرا کن.
+
+اگر امکان مرورگر و تعامل با UI داری، تمام بخش‌های سایت و CMS را واقعاً آزمایش کن.
+
+اگر به اطلاعات محرمانه یا سرویس خارجی نیاز داری، آن را مشخص کن و بدون دسترسی مناسب وانمود نکن که آزمایش انجام شده است.
+
+**مهم‌ترین اصل: پروژه باید واقعاً کار کند؛ نه اینکه فقط کد آن ظاهراً کامل به نظر برسد.**
+
+در پایان باید یک محصول نرم‌افزاری پایدار، امن، قابل توسعه و آماده استفاده واقعی تحویل داده شود.
+
+## معیار موفقیت نهایی
+
+یک مدیر باید بتواند بدون ویرایش مستقیم کد:
+
+- تمام محتوای قابل مدیریت سایت را ویرایش کند.
+- تصاویر را مدیریت کند.
+- پروژه‌ها را اضافه و حذف کند.
+- گالری را مدیریت کند.
+- Before & After را مدیریت کند.
+- نظرات را کنترل کند.
+- صفحات را ویرایش کند.
+- سکشن‌ها را مدیریت کند.
+- ترتیب محتوا را تغییر دهد.
+- محتوا را در سه زبان مدیریت کند.
+- پیش‌نمایش بگیرد.
+- تغییرات را ذخیره و منتشر کند.
+- تاریخچه تغییرات را بررسی کند.
+- از داده‌ها Backup بگیرد.
+- بدون از دست دادن اطلاعات، سیستم را مدیریت کند.
+
+**هیچ قابلیت ضروری نباید صرفاً به‌صورت نمایشی پیاده‌سازی شود. هیچ مشکل تأییدشده‌ای نباید بدون دلیل باقی بماند. هیچ داده واقعی نباید قربانی اصلاحات شود.**
+
+اکنون شروع کن و تا رسیدن به حداکثر سطح کیفیت قابل اثبات، کار را ادامه بده.

@@ -1,0 +1,21 @@
+# Service 03-07 Persian Translations Reference
+Service 03 = سرویس ۰۳
+Room Refresh = تازه‌سازی اتاق
+Edition 03 = نسخه ۰۳
+Single-Room Makeover = بازسازی تک‌اتاقه
+Service 04 = سرویس ۰۴
+Complete Room = اتاق کامل
+Edition 04 = نسخه ۰۴
+Full-Scale Room Design = طراحی کامل اتاق
+Service 05 = سرویس ۰۵
+Whole Home = کل خانه
+Edition 05 = نسخه ۰۵
+Multi-Room Orchestration = هماهنگ‌سازی چند اتاقه
+Service 06 = سرویس ۰۶
+Design & Shop = طراحی و خرید
+Edition 06 = نسخه ۰۶
+Design + Purchase Management = طراحی + مدیریت خرید
+Service 07 = سرویس ۰۷
+Signature Home = خانه امضاء
+Edition 07 = نسخه ۰۷
+Turnkey Atelier Service = خدمات کلید در دست استودیو

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <!-- Deferred Google Analytics 4 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PQC8L6VP70');
+    
+    function loadGA() {
+      if (window.gaLoaded) return;
+      window.gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PQC8L6VP70';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(loadGA, 1500);
+    } else {
+      window.addEventListener('load', function() { setTimeout(loadGA, 1500); });
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Klaproos Interieur — Interieurarchitectuur &amp; Maatwerk</title>
+  <meta name="description" content="Klaproos Interieur: exclusief interieurarchitectuur atelier. Warme, tactiele, architectonische woningen. Van persoonlijk advies tot complete turnkey inrichting.">
+  <link rel="canonical" href="https://klaproosinterieur.nl/">
+  
+  <!-- Hreflang tags -->
+  <link rel="alternate" hreflang="nl-NL" href="https://klaproosinterieur.nl/" />
+  <link rel="alternate" hreflang="en" href="https://klaproosinterieur.nl/en/" />
+  <link rel="alternate" hreflang="fa-IR" href="https://klaproosinterieur.nl/fa/" />
+  <link rel="alternate" hreflang="x-default" href="https://klaproosinterieur.nl/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klaproosinterieur.nl/">
+  <meta property="og:title" content="Klaproos Interieur — Interieur Ontwerp & Meubel Atelier">
+  <meta property="og:description" content="Klaproos Interieur is een interieur ontwerp en meubel atelier dat warme, tactiele, architectonische woningen creëert. Van complete woning inrichting tot maatwerkmeubels.">
+  <meta property="og:image" content="https://klaproosinterieur.nl/img/hero.webp">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Klaproos Interieur">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Klaproos Interieur — Interieur Ontwerp & Meubel Atelier">
+  <meta name="twitter:description" content="Klaproos Interieur is een interieur ontwerp en meubel atelier dat warme, tactiele, architectonische woningen creëert. Van complete woning inrichting tot maatwerkmeubels.">
+  <meta name="twitter:image" content="https://klaproosinterieur.nl/img/hero.webp">
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Hanken Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <!-- Preload critical images -->
+  <link rel="preload" as="image" href="../img/hero.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../img/hero-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/style.min.css?v=13">
+  <link rel="stylesheet" href="/css/reviews.min.css?v=2" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/reviews.min.css?v=2"></noscript>
+  <style>
+    /* Contact Gateway Styles */
+    .contact__gateway {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line, #DCD5CC);
+    }
+    
+    .contact__gateway-note {
+      font-family: var(--sans, 'Hanken Grotesk', sans-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--stone, #7A7465);
+      margin: 0;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    
+    .contact__gateway-cta {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    @media (min-width: 769px) {
+      .contact__gateway {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      
+      .contact__gateway-note {
+        flex: 1;
+      }
+      
+      .contact__gateway-cta {
+        width: auto;
+        flex-shrink: 0;
+      }
+    }
+    
+    /* Mobile Footer Botanical Decoration */
+    .footer__mobile-botanical {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+      color: #C6A56A;
+    }
+    
+    @media (max-width: 768px) {
+      .footer__mobile-botanical {
+        display: block;
+      }
+      
+      .site-footer {
+        position: relative;
+      }
+      
+      .site-footer .container-x {
+        position: relative;
+        z-index: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+    <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-x">
+      <a class="brand" href="#top" aria-label="Klaproos Interieur — home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/img/klaproos-logo.webp" alt="Klaproos Logo" width="44" height="44" decoding="async">
+        </span>
+        Klaproos <span class="brand-sub">Interieur</span>
+      </a>
+
+      <!-- Desktop Primary 4 Navigation Links -->
+      <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+        <a href="#top" class="desktop-nav__link is-active" aria-current="page"><span>Home</span></a>
+        <a href="/nl/service.html" class="desktop-nav__link"><span>Diensten</span></a>
+        <a href="#contact" class="desktop-nav__link"><span>Contact</span></a>
+        <a href="/nl/about.html" class="desktop-nav__link"><span>Over Ons</span></a>
+      </nav>
+
+      <!-- Header Actions: Language Selector + Menu Button -->
+      
+          <!-- Desktop Social Media & Contact Icons -->
+          <div class="header-socials" aria-label="Social media & contact">
+            <a href="https://www.instagram.com/klaproosinterieur/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="social-icon social-icon--instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="mailto:klaproosinterieur@gmail.com" class="social-icon social-icon--gmail" aria-label="Gmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+            <a href="https://wa.me/31645968633" target="_blank" rel="noopener noreferrer" class="social-icon social-icon--whatsapp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+          </div>
+
+        <div class="header-actions">
+        <!-- Desktop Language selector badge -->
+        <div class="lang-selector" aria-label="Taalkeuze">
+          <span class="lang-item active" data-lang="nl">NL</span>
+          <span class="lang-divider">|</span>
+          <a href="/en/" class="lang-item" data-lang="en">EN</a>
+          <span class="lang-divider">|</span>
+          <a href="/fa/" class="lang-item" data-lang="fa">FA</a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false" aria-controls="mainNav">
+          <span class="nav-toggle__bars">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Dropdown / Drawer Navigation Panel (All 8 destinations) -->
+      <nav class="main-nav" id="mainNav" aria-label="Volledige navigatie">
+        <!-- Panel Header -->
+        <div class="mobile-nav__header">
+          <div class="mobile-nav__brand-new">
+            <img src="/img/klaproos-logo.webp" alt="Klaproos" class="mobile-nav__brand-logo" width="32" height="32" decoding="async">
+            <div class="mobile-nav__brand-text">
+              <span class="mobile-nav__klaproos">KLAPROOS</span>
+              <span class="mobile-nav__interieur">INTERIEUR</span>
+            </div>
+          </div>
+          <button class="nav-close-btn" id="navClose" aria-label="Menu sluiten">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Links (All 8 destinations) -->
+        <div class="mobile-nav__links">
+          <a href="#top" class="is-active" aria-current="page"><span class="nav-num">00</span><span>Home</span></a>
+          <a href="#work"><span class="nav-num">01</span><span>Galerij</span></a>
+          <a href="/nl/service.html"><span class="nav-num">02</span><span>Diensten</span></a>
+          <a href="/nl/about.html"><span class="nav-num">03</span><span>Over Ons</span></a>
+          <a href="#projects"><span class="nav-num">04</span><span>Projecten</span></a>
+          <a href="#process"><span class="nav-num">05</span><span>Werkwijze</span></a>
+          <a href="#studio"><span class="nav-num">06</span><span>Studio</span></a>
+          <a href="#contact"><span class="nav-num">07</span><span>Contact</span></a>
+        </div>
+
+        <!-- Panel Bottom: Language Selector + Social Media Icons -->
+        <div class="mobile-nav__bottom">
+          <!-- Language Selector -->
+          <div class="mobile-nav__lang-row" aria-label="Taalkeuze">
+            <span class="mobile-nav__lang-choice active" data-lang="nl">NL</span>
+            <span class="mobile-nav__lang-sep">|</span>
+            <a href="/en/" class="mobile-nav__lang-choice" data-lang="en">EN</a>
+            <span class="mobile-nav__lang-sep">|</span>
+            <a href="/fa/" class="mobile-nav__lang-choice" data-lang="fa">FA</a>
+          </div>
+
+          <!-- Social Media and Contact Icons -->
+          <div class="mobile-nav__socials" aria-label="Social media & contact">
+            <a href="https://www.instagram.com/klaproosinterieur/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="social-icon social-icon--instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="mailto:klaproosinterieur@gmail.com" class="social-icon social-icon--gmail" aria-label="Gmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+            <a href="https://wa.me/31645968633" target="_blank" rel="noopener noreferrer" class="social-icon social-icon--whatsapp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Verified Email Display -->
+          <a href="mailto:klaproosinterieur@gmail.com" class="mobile-nav__email">klaproosinterieur@gmail.com</a>
+
+          <!-- Collapse / Close Button -->
+          <button class="nav-collapse-btn" id="navCollapseBottom" aria-label="Menu sluiten">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-label="Introductie">
+      <div class="hero__bg">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../img/srcset/hero-mobile-400w.webp 400w,
+          ../img/srcset/hero-mobile-600w.webp 600w,
+          ../img/srcset/hero-mobile-937w.webp 937w" type="image/webp" sizes="(max-width: 768px) 100vw">
+          <source srcset="../img/srcset/hero-800w.webp 800w,
+          ../img/srcset/hero-1200w.webp 1200w,
+          ../img/srcset/hero-1679w.webp 1679w" type="image/webp" sizes="(min-width: 769px) 80vw">
+          <img src="../img/hero.webp" alt="Zonlichte woonkamer met lage eiken bank, wollen tapijt en messing staande lamp ontworpen door Klaproos Interieur" width="1679" height="937" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero__inner">
+        <div class="container-x">
+          <div class="hero__grid">
+            <div class="hero__copy" data-reveal>
+              <h1>Interieurs<br>ontworpen voor<br>de manier waarop u leeft.</h1>
+              <p class="hero__sub">Doordacht interieurontwerp en persoonlijk advies, afgestemd op uw woning, leefstijl en esthetische wensen.</p>
+              <div class="hero__actions">
+                <a href="#work" class="btn-x btn-brass">
+                  BEKIJK ONZE GALERIJ
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="#contact" class="btn-x btn-line-light">VRAAG EEN CONSULTATIE AAN</a>
+              </div>
+            </div>
+            <aside class="hero__feature" data-reveal data-delay="2" aria-label="Uitgelichte dienst">
+              <span class="k">UITGELICHTE DIENST</span>
+              <span class="t">Signature Maatwerk Woning</span>
+              <span class="m">Exclusief totaalconcept voor uw woning</span>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MANIFESTO / STATS ================= -->
+    <section class="section section--dark" aria-label="Over het atelier">
+      <div class="container-x">
+        <div class="manifesto__grid">
+          <div data-reveal>
+            <span class="eyebrow">HET ATELIER</span>
+            <p class="manifesto__lead">Ontwerp dat begint bij hoe u echt leeft.</p>
+          </div>
+          <div class="manifesto__body" data-reveal data-delay="1">
+            <p>Klaproos Interieur creëert tactiele, doordachte woonruimtes die zijn gevormd rondom de mensen, het binnenvallende licht en de dagelijkse rituelen die een huis tot een thuis maken. Van gericht stijladvies tot complete interieurtransformaties en exclusief maatwerk.</p>
+            <div class="stats" style="display: none;">
+              <!-- Statistics removed - no fake business claims -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DECORATIVE DIVIDER ================= -->
+    <div class="klaproos-divider" aria-hidden="true">
+      <div class="container-x">
+        <div class="klaproos-divider__inner">
+          <span class="klaproos-divider__line klaproos-divider__line--left"></span>
+          <svg class="klaproos-divider__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C12 2 9 6 9 10C9 12.2091 10.3431 14 12 14C13.6569 14 15 12.2091 15 10C15 6 12 2 12 2Z"/>
+            <path d="M12 14C12 14 9 18 9 22"/>
+            <path d="M12 14C12 14 15 18 15 22"/>
+            <path d="M5 10C5 10 7 12 9 12"/>
+            <path d="M19 10C19 10 17 12 15 12"/>
+          </svg>
+          <span class="klaproos-divider__line klaproos-divider__line--right"></span>
+        </div>
+      </div>
+    </div>
+
+        <!-- ================= WORK / PORTFOLIO ================= -->
+    <section class="section section--work-gallery" id="work" aria-label="Geselecteerd portfolio">
+      <div class="container-x">
+        <div class="projects__top">
+          <div class="section-head" style="margin-bottom:0" data-reveal>
+            <span class="eyebrow">INTERIEUR INSPIRATIE</span>
+            <h2 class="section-title">Ruimtes, vertrek voor vertrek</h2>
+          </div>
+          <div class="filters-track">
+          <div class="filters" id="projectFilters" role="group" aria-label="Filter projecten op vertrek">
+            <button class="filter-btn is-active" data-filter="all" aria-pressed="true">Alles</button>
+            <button class="filter-btn" data-filter="living" aria-pressed="false">Woonkamer</button>
+            <button class="filter-btn" data-filter="kitchen" aria-pressed="false">Keuken</button>
+            <button class="filter-btn" data-filter="bedroom" aria-pressed="false">Slaapkamer</button>
+            <button class="filter-btn" data-filter="bath" aria-pressed="false">Badkamer</button>
+            <button class="filter-btn" data-filter="workspace" aria-pressed="false">Werkruimte</button>
+          </div>
+          </div>
+        </div>
+
+        <!-- Accordion Gallery (dynamic, JS-rendered) -->
+        <div id="accordionGalleryContainer" role="region" aria-label="Geselecteerd portfolio"></div>
+
+        <div class="cylinder-gallery" id="cylinderGallery" role="region" aria-roledescription="carousel" aria-label="Geselecteerd portfolio" tabindex="0" hidden>
+          <div class="cylinder-stage" id="cylinderStage">
+          <article class="cylinder-card is-active" data-category="living" data-index="0" role="group" aria-roledescription="slide" aria-label="No. 01: Moderne Eiken Woonkamer" aria-selected="true" tabindex="0">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/living-1.webp" alt="Moderne Eiken Woonkamer — Volledig interieurontwerp" class="cylinder-card__img" loading="eager" width="800" height="600" decoding="async">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 01</span>
+                  <h4 class="cylinder-card__name">Moderne Eiken Woonkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Woonkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 01</span>
+              <span class="data-name">Moderne Eiken Woonkamer</span>
+              <span class="data-meta">Volledig interieurontwerp</span>
+              <span class="data-tag">Woonkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="living" data-index="1" role="group" aria-roledescription="slide" aria-label="No. 02: Bouclé Lounge Salon" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/living-2.webp" alt="Bouclé Lounge Salon — Zitkamer &amp; lounge" class="cylinder-card__img" loading="eager" width="800" height="600" decoding="async">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 02</span>
+                  <h4 class="cylinder-card__name">Bouclé Lounge Salon</h4>
+                </div>
+                <span class="cylinder-card__tag">Woonkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 02</span>
+              <span class="data-name">Bouclé Lounge Salon</span>
+              <span class="data-meta">Zitkamer &amp; lounge</span>
+              <span class="data-tag">Woonkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="living" data-index="2" role="group" aria-roledescription="slide" aria-label="No. 03: Fjord Woon- &amp; Eetkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/living-3.webp" alt="Fjord Woon- &amp; Eetkamer — Open leefruimte" class="cylinder-card__img" loading="eager" width="800" height="600" decoding="async">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 03</span>
+                  <h4 class="cylinder-card__name">Fjord Woon- &amp; Eetkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Woonkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 03</span>
+              <span class="data-name">Fjord Woon- &amp; Eetkamer</span>
+              <span class="data-meta">Open leefruimte</span>
+              <span class="data-tag">Woonkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="kitchen" data-index="3" role="group" aria-roledescription="slide" aria-label="No. 04: Architectonisch Notenhouten Keuken" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/kitchen-3.webp" alt="Architectonisch Notenhouten Keuken — Eindhoven 2024" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 04</span>
+                  <h4 class="cylinder-card__name">Architectonisch Notenhouten Keuken</h4>
+                </div>
+                <span class="cylinder-card__tag">Keuken</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 04</span>
+              <span class="data-name">Architectonisch Notenhouten Keuken</span>
+              <span class="data-meta">Eindhoven · 2024</span>
+              <span class="data-tag">Keuken</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="hall" data-index="4" role="group" aria-roledescription="slide" aria-label="No. 05: Luxe Entree Hal" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/living-5.webp" alt="Luxe Entree Hal — Amsterdam 2024" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 05</span>
+                  <h4 class="cylinder-card__name">Luxe Entree Hal</h4>
+                </div>
+                <span class="cylinder-card__tag">Hal</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 05</span>
+              <span class="data-name">Luxe Entree Hal</span>
+              <span class="data-meta">Amsterdam · 2024</span>
+              <span class="data-tag">Hal</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="kitchen" data-index="5" role="group" aria-roledescription="slide" aria-label="No. 06: Groene &amp; Marmeren Keuken" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/kitchen-1.webp" alt="Groene &amp; Marmeren Keuken — Maatwerk keuken" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 06</span>
+                  <h4 class="cylinder-card__name">Groene &amp; Marmeren Keuken</h4>
+                </div>
+                <span class="cylinder-card__tag">Keuken</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 06</span>
+              <span class="data-name">Groene &amp; Marmeren Keuken</span>
+              <span class="data-meta">Maatwerk keuken</span>
+              <span class="data-tag">Keuken</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="living" data-index="6" role="group" aria-roledescription="slide" aria-label="No. 07: Galerij-Geïnspireerde Minimalistische Woonkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/living-5.webp" alt="Galerij-Geïnspireerde Minimalistische Woonkamer — Haarlem 2024" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 07</span>
+                  <h4 class="cylinder-card__name">Galerij-Geïnspireerde Minimalistische Woonkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Woonkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 07</span>
+              <span class="data-name">Galerij-Geïnspireerde Minimalistische Woonkamer</span>
+              <span class="data-meta">Haarlem · 2024</span>
+              <span class="data-tag">Woonkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="kitchen" data-index="7" role="group" aria-roledescription="slide" aria-label="No. 08: Scandinavische Atelier Keuken" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/kitchen-3.webp" alt="Scandinavische Atelier Keuken — Scandinavisch maatwerk" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 08</span>
+                  <h4 class="cylinder-card__name">Scandinavische Atelier Keuken</h4>
+                </div>
+                <span class="cylinder-card__tag">Keuken</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 08</span>
+              <span class="data-name">Scandinavische Atelier Keuken</span>
+              <span class="data-meta">Scandinavisch maatwerk</span>
+              <span class="data-tag">Keuken</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="kitchen" data-index="8" role="group" aria-roledescription="slide" aria-label="No. 09: Klassieke Pantry Keuken" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/kitchen-4.webp" alt="Klassieke Pantry Keuken — Traditionele transformatie" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 09</span>
+                  <h4 class="cylinder-card__name">Klassieke Pantry Keuken</h4>
+                </div>
+                <span class="cylinder-card__tag">Keuken</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 09</span>
+              <span class="data-name">Klassieke Pantry Keuken</span>
+              <span class="data-meta">Traditionele transformatie</span>
+              <span class="data-tag">Keuken</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="kitchen" data-index="9" role="group" aria-roledescription="slide" aria-label="No. 10: Tactiele Studio Keuken" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/kitchen-5.webp" alt="Tactiele Studio Keuken — Architectonisch interieur" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 10</span>
+                  <h4 class="cylinder-card__name">Tactiele Studio Keuken</h4>
+                </div>
+                <span class="cylinder-card__tag">Keuken</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 10</span>
+              <span class="data-name">Tactiele Studio Keuken</span>
+              <span class="data-meta">Architectonisch interieur</span>
+              <span class="data-tag">Keuken</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bedroom" data-index="10" role="group" aria-roledescription="slide" aria-label="No. 11: Notenhout Slaapsuite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bedroom-1.webp" alt="Notenhout Slaapsuite — Master bedroom suite" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 11</span>
+                  <h4 class="cylinder-card__name">Notenhout Slaapsuite</h4>
+                </div>
+                <span class="cylinder-card__tag">Slaapkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 11</span>
+              <span class="data-name">Notenhout Slaapsuite</span>
+              <span class="data-meta">Master bedroom suite</span>
+              <span class="data-tag">Slaapkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bedroom" data-index="11" role="group" aria-roledescription="slide" aria-label="No. 12: Japandi Slaapvertrek" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bedroom-2.webp" alt="Japandi Slaapvertrek — Rustgevende slaapruimte" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 12</span>
+                  <h4 class="cylinder-card__name">Japandi Slaapvertrek</h4>
+                </div>
+                <span class="cylinder-card__tag">Slaapkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 12</span>
+              <span class="data-name">Japandi Slaapvertrek</span>
+              <span class="data-meta">Rustgevende slaapruimte</span>
+              <span class="data-tag">Slaapkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bedroom" data-index="12" role="group" aria-roledescription="slide" aria-label="No. 13: Loft Slaapkamer Suite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bedroom-3.webp" alt="Loft Slaapkamer Suite — Plafondhoge kastenwand" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 13</span>
+                  <h4 class="cylinder-card__name">Loft Slaapkamer Suite</h4>
+                </div>
+                <span class="cylinder-card__tag">Slaapkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 13</span>
+              <span class="data-name">Loft Slaapkamer Suite</span>
+              <span class="data-meta">Plafondhoge kastenwand</span>
+              <span class="data-tag">Slaapkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bedroom" data-index="13" role="group" aria-roledescription="slide" aria-label="No. 14: Paviljoen Gastensuite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bedroom-4.webp" alt="Paviljoen Gastensuite — Gastensuite &amp; kleedkamer" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 14</span>
+                  <h4 class="cylinder-card__name">Paviljoen Gastensuite</h4>
+                </div>
+                <span class="cylinder-card__tag">Slaapkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 14</span>
+              <span class="data-name">Paviljoen Gastensuite</span>
+              <span class="data-meta">Gastensuite &amp; kleedkamer</span>
+              <span class="data-tag">Slaapkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bedroom" data-index="14" role="group" aria-roledescription="slide" aria-label="No. 15: Warme Amber Slaapkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bedroom-5.webp" alt="Warme Amber Slaapkamer — Textiel &amp; verlichtingsplan" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 15</span>
+                  <h4 class="cylinder-card__name">Warme Amber Slaapkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Slaapkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 15</span>
+              <span class="data-name">Warme Amber Slaapkamer</span>
+              <span class="data-meta">Textiel &amp; verlichtingsplan</span>
+              <span class="data-tag">Slaapkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bath" data-index="15" role="group" aria-roledescription="slide" aria-label="No. 16: Travertin Badkamer Suite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bath-1.webp" alt="Travertin Badkamer Suite — Natuursteen badkamer" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 16</span>
+                  <h4 class="cylinder-card__name">Travertin Badkamer Suite</h4>
+                </div>
+                <span class="cylinder-card__tag">Badkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 16</span>
+              <span class="data-name">Travertin Badkamer Suite</span>
+              <span class="data-meta">Natuursteen badkamer</span>
+              <span class="data-tag">Badkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bath" data-index="16" role="group" aria-roledescription="slide" aria-label="No. 17: Terrazzo Inloopdouche" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bath-2.webp" alt="Terrazzo Inloopdouche — Inloopdouche suite" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 17</span>
+                  <h4 class="cylinder-card__name">Terrazzo Inloopdouche</h4>
+                </div>
+                <span class="cylinder-card__tag">Badkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 17</span>
+              <span class="data-name">Terrazzo Inloopdouche</span>
+              <span class="data-meta">Inloopdouche suite</span>
+              <span class="data-tag">Badkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bath" data-index="17" role="group" aria-roledescription="slide" aria-label="No. 18: Woonbeton Wellness Badkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bath-3.webp" alt="Woonbeton Wellness Badkamer — Wellness badkamer" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 18</span>
+                  <h4 class="cylinder-card__name">Woonbeton Wellness Badkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Badkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 18</span>
+              <span class="data-name">Woonbeton Wellness Badkamer</span>
+              <span class="data-meta">Wellness badkamer</span>
+              <span class="data-tag">Badkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bath" data-index="18" role="group" aria-roledescription="slide" aria-label="No. 19: Kalksteen &amp; Eiken Badkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bath-4.webp" alt="Kalksteen &amp; Eiken Badkamer — Zwevend wastafelmeubel" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 19</span>
+                  <h4 class="cylinder-card__name">Kalksteen &amp; Eiken Badkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Badkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 19</span>
+              <span class="data-name">Kalksteen &amp; Eiken Badkamer</span>
+              <span class="data-meta">Zwevend wastafelmeubel</span>
+              <span class="data-tag">Badkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="bath" data-index="19" role="group" aria-roledescription="slide" aria-label="No. 20: Monastieke Spa Suite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/bath-5.webp" alt="Monastieke Spa Suite — Complete renovatie" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 20</span>
+                  <h4 class="cylinder-card__name">Monastieke Spa Suite</h4>
+                </div>
+                <span class="cylinder-card__tag">Badkamer</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 20</span>
+              <span class="data-name">Monastieke Spa Suite</span>
+              <span class="data-meta">Complete renovatie</span>
+              <span class="data-tag">Badkamer</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="workspace" data-index="20" role="group" aria-roledescription="slide" aria-label="No. 21: Studio Loft Werkruimte" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/workspace-1.webp" alt="Studio Loft Werkruimte — Ingebouwde bibliotheek" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 21</span>
+                  <h4 class="cylinder-card__name">Studio Loft Werkruimte</h4>
+                </div>
+                <span class="cylinder-card__tag">Werkruimte</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 21</span>
+              <span class="data-name">Studio Loft Werkruimte</span>
+              <span class="data-meta">Ingebouwde bibliotheek</span>
+              <span class="data-tag">Werkruimte</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="workspace" data-index="21" role="group" aria-roledescription="slide" aria-label="No. 22: Architectonische Werkkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/workspace-2.webp" alt="Architectonische Werkkamer — Atelier werkplek" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 22</span>
+                  <h4 class="cylinder-card__name">Architectonische Werkkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Werkruimte</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 22</span>
+              <span class="data-name">Architectonische Werkkamer</span>
+              <span class="data-meta">Atelier werkplek</span>
+              <span class="data-tag">Werkruimte</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="workspace" data-index="22" role="group" aria-roledescription="slide" aria-label="No. 23: Akoestisch Houten Kantoor" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/workspace-3.webp" alt="Akoestisch Houten Kantoor — Focus werkruimte" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 23</span>
+                  <h4 class="cylinder-card__name">Akoestisch Houten Kantoor</h4>
+                </div>
+                <span class="cylinder-card__tag">Werkruimte</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 23</span>
+              <span class="data-name">Akoestisch Houten Kantoor</span>
+              <span class="data-meta">Focus werkruimte</span>
+              <span class="data-tag">Werkruimte</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="workspace" data-index="23" role="group" aria-roledescription="slide" aria-label="No. 24: Exclusieve Bibliotheek &amp; Werkkamer" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/workspace-4.webp" alt="Exclusieve Bibliotheek &amp; Werkkamer — Thuiskantoor op maat" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 24</span>
+                  <h4 class="cylinder-card__name">Exclusieve Bibliotheek &amp; Werkkamer</h4>
+                </div>
+                <span class="cylinder-card__tag">Werkruimte</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 24</span>
+              <span class="data-name">Exclusieve Bibliotheek &amp; Werkkamer</span>
+              <span class="data-meta">Thuiskantoor op maat</span>
+              <span class="data-tag">Werkruimte</span>
+            </div>
+          </article>
+          <article class="cylinder-card" data-category="workspace" data-index="24" role="group" aria-roledescription="slide" aria-label="No. 25: Garden Studio Suite" aria-selected="false" tabindex="-1">
+            <div class="cylinder-card__inner">
+              <div class="cylinder-card__media">
+                <img src="../img/workspace-5.webp" alt="Garden Studio Suite — Glazen wand &amp; uitzicht" class="cylinder-card__img" loading="lazy" decoding="async" width="800" height="600">
+                <div class="cylinder-card__lighting" aria-hidden="true"></div>
+                <div class="cylinder-card__shade" aria-hidden="true"></div>
+              </div>
+              <div class="cylinder-card__overlay" aria-hidden="true">
+                <div>
+                  <span class="cylinder-card__no">No. 25</span>
+                  <h4 class="cylinder-card__name">Garden Studio Suite</h4>
+                </div>
+                <span class="cylinder-card__tag">Werkruimte</span>
+              </div>
+            </div>
+            <div class="cylinder-card__data" hidden>
+              <span class="data-no">No. 25</span>
+              <span class="data-name">Garden Studio Suite</span>
+              <span class="data-meta">Glazen wand &amp; uitzicht</span>
+              <span class="data-tag">Werkruimte</span>
+            </div>
+          </article>
+          </div>
+
+          <div class="cylinder-nav-controls">
+            <button class="cylinder-arrow cylinder-arrow--prev" id="galleryPrev" type="button" aria-label="Vorige project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="cylinder-arrow cylinder-arrow--next" id="galleryNext" type="button" aria-label="Volgende project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Restrained Information Layer & Pagination -->
+        <div class="cylinder-info" id="cylinderInfo" aria-live="polite">
+          <div class="cylinder-info__primary">
+            <div class="cylinder-info__eyebrow">
+              <span class="cylinder-info__no" id="infoNo">No. 01</span>
+              <span class="cylinder-info__sep" aria-hidden="true">/</span>
+              <span class="cylinder-info__tag" id="infoTag">Woonkamer</span>
+            </div>
+            <h3 class="cylinder-info__title" id="infoTitle">Moderne Eiken Woonkamer</h3>
+            <p class="cylinder-info__meta" id="infoMeta">Volledig interieurontwerp</p>
+          </div>
+
+          <div class="cylinder-info__secondary">
+            <div class="cylinder-counter">
+              <span class="cylinder-counter__curr" id="infoCurr">01</span>
+              <span class="cylinder-counter__div" aria-hidden="true">/</span>
+              <span class="cylinder-counter__total" id="infoTotal">25</span>
+            </div>
+            <div class="cylinder-progress" aria-hidden="true">
+              <div class="cylinder-progress__bar" id="infoProgress" style="width: 4%;"></div>
+            </div>
+            <span class="cylinder-hint">Sleep of gebruik pijlen om te draaien</span>
+          </div>
+        </div>
+
+        <p id="filterEmpty" class="section-lead" hidden style="margin-top:2rem">Geen projecten gevonden in deze categorie.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section section--before-after" id="projects" aria-label="Projecten vóór en na">
+      <div class="container-x">
+        <div class="ba-header">
+          <div class="ba-header__intro" data-reveal>
+            <span class="eyebrow">TRANSFORMATIES</span>
+            <h2 class="section-title">Projecten vóór en na</h2>
+            <p class="section-lead">Ontdek hoe een doordachte visie gewone woonruimtes transformeert tot harmonieuze, rustgevende en persoonlijke interieurs.</p>
+          </div>
+          <div class="ba-header__nav" data-reveal>
+            <div class="ba-counter" aria-live="polite" aria-label="Projectenteller">
+              <span class="ba-counter__curr" id="baCounterCurr">01</span>
+              <span class="ba-counter__sep">/</span>
+              <span class="ba-counter__total" id="baCounterTotal">12</span>
+            </div>
+            <div class="ba-controls">
+              <button class="ba-nav-btn ba-nav-btn--prev" id="baPrevBtn" aria-label="Vorig project">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="ba-nav-btn ba-nav-btn--next" id="baNextBtn" aria-label="Volgend project">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Comparison Frame -->
+        <div class="ba-stage-wrap" data-reveal data-delay="1">
+          <div class="ba-stage" id="baStage" role="region" aria-label="Interactieve voor- en na-vergelijking" tabindex="0">
+            <!-- Base BEFORE photograph -->
+            <div class="ba-layer ba-layer--before">
+              <img src="../img/before-after/before/project-1-before.webp" id="baImgBefore" alt="Woonkamer voor renovatie" class="ba-img" width="632" height="848" loading="eager" decoding="async">
+              <span class="ba-badge ba-badge--before">VOOR</span>
+            </div>
+
+            <!-- Matching AFTER photograph with clipping boundary -->
+            <div class="ba-layer ba-layer--after" id="baAfterLayer">
+              <img src="../img/before-after/after/project-1-after.webp" id="baImgAfter" alt="Woonkamer na Klaproos Interieur renovatie" class="ba-img" width="632" height="848" loading="eager" decoding="async">
+              <span class="ba-badge ba-badge--after">NA</span>
+            </div>
+
+            <!-- Draggable Divider Handle -->
+            <div class="ba-divider" id="baDivider" role="slider" aria-label="Vergelijkingsschuifregelaar positie" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+              <div class="ba-divider__line"></div>
+              <div class="ba-divider__handle" aria-hidden="true">
+                <svg class="ba-divider__arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="ba-hint" id="baHint" aria-hidden="true">Sleep scheiding om te vergelijken</div>
+          </div>
+        </div>
+
+        <!-- Project Discovery Thumbnail Strip -->
+        </div>
+    </section>
+
+    <!-- ================= PROJECT CAROUSEL SECTION ================= -->
+    <section class="section section--project-carousel" id="projects-carousel" aria-label="Projectselectie carrousel">
+      <div class="container-x">
+        <div class="ba-carousel-wrap" data-reveal data-delay="1">
+          <button class="ba-carousel-btn ba-carousel-btn--prev" id="baCarouselPrev" aria-label="Vorig project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="ba-thumbs-track" id="baThumbsTrack" role="tablist" aria-label="Projectselectie">
+            <button class="ba-thumb is-active" role="tab" aria-selected="true" aria-label="Project 1: Nieuwe Woonkamer met Bouclé"
+            data-index="0"
+            data-before="../img/before-after/before/project-1-before.webp"
+            data-after="../img/before-after/after/project-1-after.webp"
+            data-cat="WOONKAMER"
+            data-title="Nieuwe Woonkamer met Bouclé"
+            data-meta="Amsterdam · 2024"
+            data-desc="Een volledige herontwerp die schoonheid en functionaliteit samenvoegt — fijne gipsmuren, eenvoudige en ongecompliceerde architectonische elementen en gebogen bouclé meubels die samen een warme en uitnodigende ruimte creëren; warmte die voortkomt uit eenvoudigheid en evenwicht."
+            data-alt-before="Woonkamer voor renovatie"
+            data-alt-after="Woonkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-1-after.webp" alt="Nieuwe Woonkamer met Bouclé" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">01 · WOONKAMER</span>
+              <span class="ba-thumb__title">Nieuwe Woonkamer met Bouclé</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 2: Moderne Keuken met Eiland"
+            data-index="1"
+            data-before="../img/before-after/before/project-2-before.webp"
+            data-after="../img/before-after/after/project-2-after.webp"
+            data-cat="KEUKEN"
+            data-title="Moderne Keuken met Eiland"
+            data-meta="Rotterdam · 2024"
+            data-desc="Een eigentijdse keuken waar functionaliteit en schoonheid samenkomen — strakke kabinetlijnen, een massief eiken eiland met geïntegreerde spoelbak en zachte indirecte verlichting die warmte en uitnodiging creëert."
+            data-alt-before="Keuken voor renovatie"
+            data-alt-after="Keuken na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-2-after.webp" alt="Moderne Keuken met Eiland" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">02 · KEUKEN</span>
+              <span class="ba-thumb__title">Moderne Keuken met Eiland</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 3: Maatwerk Thuiskantoor"
+            data-index="2"
+            data-before="../img/before-after/before/project-3-before.webp"
+            data-after="../img/before-after/after/project-3-after.webp"
+            data-cat="SLAAPKAMER"
+            data-title="Slaapkamer met Sculpturaal Bed"
+            data-meta="Amsterdam · 2024"
+            data-desc="Een warme en uitnodigende slaapkamer met een opvallend sculpturaal bed, zachte verlichting en een evenwichtige mix van houttexturen en stoffen die een gevoel van comfortabele elegantie oproepen."
+            data-alt-before="Slaapkamer voor renovatie"
+            data-alt-after="Slaapkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-3-after.webp" alt="Slaapkamer met Sculpturaal Bed" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">03 · SLAAPKAMER</span>
+              <span class="ba-thumb__title">Slaapkamer met Sculpturaal Bed</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 4: Sfeervolle Eetkamer op Maat"
+            data-index="3"
+            data-before="../img/before-after/before/project-4-before.webp"
+            data-after="../img/before-after/after/project-4-after.webp"
+            data-cat="EETKAMER"
+            data-title="Sfeervolle Eetkamer op Maat"
+            data-meta="Eindhoven · 2024"
+            data-desc="Een warme en verfijnde eetkamer rond een massief houten eettafel met comfortabele bouclé stoelen, subtiele indirecte plafondverlichting en een minimalistisch dressoir."
+            data-alt-before="Eetkamer voor renovatie"
+            data-alt-after="Eetkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-4-after.webp" alt="Sfeervolle Eetkamer op Maat" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">04 · EETKAMER</span>
+              <span class="ba-thumb__title">Sfeervolle Eetkamer op Maat</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 5: Luxe Entree Gang"
+            data-index="4"
+            data-before="../img/before-after/before/project-5-before.webp"
+            data-after="../img/before-after/after/project-5-after.webp"
+            data-cat="HAL"
+            data-title="Luxe Entree Gang"
+            data-meta="Amsterdam · 2024"
+            data-desc="Een verfijnde en luxueuze gang die leidt naar de hoofdingang — maatwerk houten kastenwand, gestreepte architectonische details, slimme verlichting en een boogspiegel die een onvergetelijke eerste indruk creëren."
+            data-alt-before="Hal voor renovatie"
+            data-alt-after="Hal na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-5-after.webp" alt="Luxe Entree Gang" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">05 · HAL</span>
+              <span class="ba-thumb__title">Luxe Entree Gang</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 6: Travertijn Luxe Badkamer"
+            data-index="5"
+            data-before="../img/before-after/before/project-6-before.webp"
+            data-after="../img/before-after/after/project-6-after.webp"
+            data-cat="BADKAMER"
+            data-title="Travertijn Luxe Badkamer"
+            data-meta="Groningen · 2023"
+            data-desc="Een minimalistische wellness-retraite bekleed met warm travertijn steen — sculpturale messing-fittingen, een verlichte spiegel en zwevende notenhout-wastafel met open planken creëren serene verfijning."
+            data-alt-before="Badkamer voor renovatie"
+            data-alt-after="Badkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-6-after.webp" alt="Travertijn Luxe Badkamer" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">06 · BADKAMER</span>
+              <span class="ba-thumb__title">Travertijn Luxe Badkamer</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 7: Galerij-Geïnspireerde Minimalistische Woonkamer"
+            data-index="6"
+            data-before="../img/before-after/before/project-7-before.webp"
+            data-after="../img/before-after/after/project-7-after.webp"
+            data-cat="WOONKAMER"
+            data-title="Galerij-Geïnspireerde Minimalistische Woonkamer"
+            data-meta="Haarlem · 2024"
+            data-desc="Een woonkamer ontworpen als een gecureerde galerij — hoge plafonds, warme eikenhouten vitrinekast met indirecte verlichting, een sculpturale gebogen bank en marmeren salontafel."
+            data-alt-before="Woonkamer voor renovatie"
+            data-alt-after="Woonkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-7-after.webp" alt="Galerij-Geïnspireerde Minimalistische Woonkamer" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">07 · WOONKAMER</span>
+              <span class="ba-thumb__title">Galerij-Geïnspireerde Minimalistische Woonkamer</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 8: Woonkamer met Houten TV Kast"
+            data-index="7"
+            data-before="../img/before-after/before/project-8-before.webp"
+            data-after="../img/before-after/after/project-8-after.webp"
+            data-cat="WOONKAMER"
+            data-title="Woonkamer met Houten TV Kast"
+            data-meta="Eindhoven · 2024"
+            data-desc="Een warme en uitnodigende woonkamer ontworpen rond een ambachtelijke houten TV-kast; rijke houtdecor, comfortabele meubelen en zachte verlichting creëren een gezellige en stijlvolle ruimte voor familiebijeenkomsten."
+            data-alt-before="Woonkamer voor renovatie"
+            data-alt-after="Woonkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-8-after.webp" alt="Woonkamer met Houten TV Kast" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">08 · WOONKAMER</span>
+              <span class="ba-thumb__title">Woonkamer met Houten TV Kast</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 9: Woonkamer met Sculpturale Vitrine"
+            data-index="8"
+            data-before="../img/before-after/before/project-9-before.webp"
+            data-after="../img/before-after/after/project-9-after.webp"
+            data-cat="WOONKAMER"
+            data-title="Woonkamer met Sculpturale Vitrine"
+            data-meta="Haarlem · 2024"
+            data-desc="Een boeiende woonkamer met een op maat gemaakte vitrinekast als blikvanger — verborgen plafondverlichting, interieurverlichting in de planken en een sculpturaal kunstwerk dat de ruimte tot leven brengt. Midden in de kamer staat een stijlvolle meubelgroep die uitnodigt tot ontmoeting."
+            data-alt-before="Woonkamer voor renovatie"
+            data-alt-after="Woonkamer na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-9-after.webp" alt="Woonkamer met Sculpturale Vitrine" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">09 · WOONKAMER</span>
+              <span class="ba-thumb__title">Woonkamer met Sculpturale Vitrine</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 10: Geïntegreerde Woon- & Eethoek"
+            data-index="9"
+            data-before="../img/before-after/before/project-10-before.webp"
+            data-after="../img/before-after/after/project-10-after.webp"
+            data-cat="WOONKAMER"
+            data-title="Geïntegreerde Woon- & Eethoek"
+            data-meta="Leiden · 2024"
+            data-desc="Een geïntegreerde woon- en eethoek waar het relaxatiegedeelte met bank en salontafel overloopt in de eettafel en verbonden is met de keuken. Warme tinten, natuurlijk hout en daglicht zorgen voor een sfeer die zowel kalm als intiem is."
+            data-alt-before="Woon- & eethoek voor renovatie"
+            data-alt-after="Woon- & eethoek na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-10-after.webp" alt="Geïntegreerde Woon- & Eethoek" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">10 · WOONKAMER</span>
+              <span class="ba-thumb__title">Geïntegreerde Woon- & Eethoek</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 11: Studie- & Rusthoek"
+            data-index="10"
+            data-before="../img/before-after/before/project-11-before.webp"
+            data-after="../img/before-after/after/project-11-after.webp"
+            data-cat="STUDIEHOEK"
+            data-title="Studie- & Rusthoek"
+            data-meta="Arnhem · 2023"
+            data-desc="Deze hoek is de 'Studie- & Rusthoek' van het huis; een knus hoekje met fauteuil, bijzettafel en leeslamp, ingericht voor lezen of een paar minuten rust. Een knus hoekje voor studie; tranquiliteit omarmd door hout en licht."
+            data-alt-before="Studiehoek voor renovatie"
+            data-alt-after="Studiehoek na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-11-after.webp" alt="Studie- & Rusthoek" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">11 · STUDIEHOEK</span>
+              <span class="ba-thumb__title">Studie- & Rusthoek</span>
+            </div>
+          </button>
+          <button class="ba-thumb" role="tab" aria-selected="false" aria-label="Project 12: Thuiskantoor"
+            data-index="11"
+            data-before="../img/before-after/before/project-12-before.webp"
+            data-after="../img/before-after/after/project-12-after.webp"
+            data-cat="WERKRUIMTE"
+            data-title="Thuiskantoor"
+            data-meta="Zwolle · 2024"
+            data-desc="Deze sectie is het 'Thuiskantoor' of 'Werk- & Studieruimte'; met een houten bureau bij het raam, kantoorstoel en geïntegreerde kasten die een ordelijke en heldere omgeving voor werk creëren. Een thuiskantoor; focus in het kader van hout en licht."
+            data-alt-before="Thuiskantoor voor renovatie"
+            data-alt-after="Thuiskantoor na Klaproos Interieur renovatie">
+            <div class="ba-thumb__media">
+              <img src="../img/before-after/after/project-12-after.webp" alt="Thuiskantoor" class="ba-thumb__img" loading="lazy" decoding="async" width="188" height="250">
+            </div>
+            <div class="ba-thumb__info">
+              <span class="ba-thumb__num">12 · WERKRUIMTE</span>
+              <span class="ba-thumb__title">Thuiskantoor</span>
+            </div>
+          </button>
+          </div>
+          <button class="ba-carousel-btn ba-carousel-btn--next" id="baCarouselNext" aria-label="Volgend project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      
+
+        <!-- Dedicated Project Description Section Directly Below the Image -->
+        <div class="ba-editorial" id="baEditorial" data-reveal data-delay="2">
+          <div class="ba-editorial__identity">
+            <span class="ba-editorial__cat" id="baCat">WOONKAMER</span>
+            <h3 class="ba-editorial__title" id="baTitle">Nieuwe Woonkamer met Bouclé</h3>
+            <div class="ba-editorial__meta" id="baMeta">Amsterdam &middot; 2024</div>
+          </div>
+          <div class="ba-editorial__narrative">
+            <p class="ba-editorial__desc" id="baDesc">Een volledige herontwerp die schoonheid en functionaliteit samenvoegt — fijne gipsmuren, eenvoudige en ongecompliceerde architectonische elementen en gebogen bouclé meubels die samen een warme en uitnodigende ruimte creëren; warmte die voortkomt uit eenvoudigheid en evenwicht.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section section--paper" id="process" aria-label="Onze werkwijze">
+      <div class="container-x">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">ONZE WERKWIJZE</span>
+          <h2 class="section-title">Een doordachte aanpak, van eerste gesprek tot verfijnd resultaat.</h2>
+          <p class="section-lead">Elk project begint bij het begrijpen van uw woning, leefstijl en doelen. Het exacte traject stemmen we af op uw gewenste dienst, van gericht advies tot complete turn-key realisatie.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step" data-reveal>
+            <span class="step__no">01</span>
+            <h3>Intake &amp; Woonwensen</h3>
+            <p>We beginnen met een grondige kennismaking om uw ruimte, dagelijkse routines, stijlvoorkeuren en investeringskader helder in kaart te brengen.</p>
+          </div>
+          <div class="step" data-reveal data-delay="1">
+            <span class="step__no">02</span>
+            <h3>Concept &amp; Ruimtelijk Ontwerp</h3>
+            <p>We ontwikkelen de esthetische richting: doordachte 2D-plattegronden, kleurenpaletten, materialen en fotorealistische 3D-beelden die het concept tastbaar maken.</p>
+          </div>
+          <div class="step" data-reveal data-delay="2">
+            <span class="step__no">03</span>
+            <h3>Selectie &amp; Inkoopbegeleiding</h3>
+            <p>Zorgvuldige selectie van meubels, verlichting, stoffen en maatwerk. Bij Design &amp; Shop en Signature Home nemen wij de complete inkoop en kwaliteitsbewaking uit handen.</p>
+          </div>
+          <div class="step" data-reveal data-delay="3">
+            <span class="step__no">04</span>
+            <h3>Realisatie &amp; Afstyling</h3>
+            <p>Coördinatie van de levering, vakkundige montage en de finishing touch met kunst en accessoires voor een harmonieus, instapklaar eindresultaat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO / DESIGNER ================= -->
+    <section class="section" id="studio" aria-label="Over het Atelier">
+      <div class="container-x">
+        <div class="about__grid">
+          <div class="about__media" data-reveal>
+            <img src="../img/studio.webp" alt="Klaproos Interieur studio interior design materials and inspiration" width="896" height="1200" loading="lazy" decoding="async">
+            <span class="frame" aria-hidden="true"></span>
+            <div class="about__badge" style="display: none;">
+              <!-- Badge removed - no fake founding date -->
+            </div>
+          </div>
+          <div class="about__body" data-reveal data-delay="1">
+            <span class="eyebrow">HET ATELIER</span>
+            <h2 class="section-title">Klaproos Interieur</h2>
+            <p>Klaproos Interieur benadert elke ruimte met diep respect voor verhoudingen, daglichtinval, tactiele materialen en hoe mensen écht leven. Onze focus ligt niet op vluchtige trends, maar op tijdloze interieurs die rust en evenwicht uitstralen.</p>
+            <blockquote class="about__quote">«Echt interieurontwerp gaat niet alleen over hoe een ruimte eruitziet, maar over hoe het leven zich daarin moeiteloos en sereen ontvouwt.»</blockquote>
+            <div class="about__sign">
+              <div>
+                <div class="name">Klaproos Interieur</div>
+                <div class="role">INTERIEURARCHITECTUUR &amp; MAATWERKDESIGN</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section section--dark" aria-label="Cliënt visies &amp; ervaringen">
+      <div class="container-x">
+        <div class="tst">
+          <span class="eyebrow" style="justify-content:center" data-reveal>DE KLAPROOS BENADERING</span>
+          <div class="tst__viewport" id="tstViewport">
+
+            <div class="tst__slide is-active">
+              <div class="tst__stars" aria-label="Five out of five stars" style="display: none;"></div>
+              <p class="tst__quote" style="font-style: normal; font-size: 1.15em; font-weight: 500;">&ldquo;Ontworpen rondom het echte leven&rdquo;</p>
+              <p style="margin-top: 1rem; color: var(--stone); line-height: 1.75;">Elk interieur begint met inzicht in hoe een ruimte wordt gebruikt, wat waardevol is voor de bewoners en wat moeiteloos moet aanvoelen in het dagelijks leven.</p>
+              <div class="tst__who">
+                <div class="name">Klaproos Interieur</div>
+                <div class="proj">INTERIEURARCHITECTUUR &amp; ADVIES</div>
+              </div>
+            </div>
+
+            <div class="tst__slide">
+              <div class="tst__stars" aria-label="Five out of five stars" style="display: none;"></div>
+              <p class="tst__quote" style="font-style: normal; font-size: 1.15em; font-weight: 500;">&ldquo;Doordacht van ruimte tot detail&rdquo;</p>
+              <p style="margin-top: 1rem; color: var(--stone); line-height: 1.75;">Indeling, binnenvallend licht, pure materialen, maatwerkmeubels en subtiele afwerking komen samen als één rustgevend en samenhangend geheel.</p>
+              <div class="tst__who">
+                <div class="name">Klaproos Interieur</div>
+                <div class="proj">ONTWERPFILOSOFIE</div>
+              </div>
+            </div>
+
+            <div class="tst__slide">
+              <div class="tst__stars" aria-label="Five out of five stars" style="display: none;"></div>
+              <p class="tst__quote" style="font-style: normal; font-size: 1.15em; font-weight: 500;">&ldquo;Begeleiding op maat van uw project&rdquo;</p>
+              <p style="margin-top: 1rem; color: var(--stone); line-height: 1.75;">Van gericht eenmalig advies tot volledige turn-key inrichting en ontzorging bij inkoop: elke dienst is afgestemd op de mate van ondersteuning die uw woning nodig heeft.</p>
+              <div class="tst__who">
+                <div class="name">Klaproos Interieur</div>
+                <div class="proj">ZEVEN DIENSTEN</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="tst__nav">
+            <button class="tst__arrow" id="tstPrev" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="tst__dots" id="tstDots" role="tablist" aria-label="Choose testimonial"></div>
+            <button class="tst__arrow" id="tstNext" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--paper" id="contact" aria-label="Contact met het atelier">
+      <div class="container-x">
+        <div class="contact__grid">
+          <div class="contact__info" data-reveal>
+            <span class="eyebrow">START EEN PROJECT</span>
+            <h2 class="section-title">Start uw interieurproject</h2>
+            <p class="section-lead">Deel uw wensen met ons of vraag direct een vrijblijvend adviesgesprek aan. We nemen binnen twee werkdagen contact met u op.</p>
+            <ul class="contact__list">
+              <li style="display: none;">
+                <!-- Location removed - no verified address -->
+              </li>
+              <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <div><div class="k">E-mail</div><div class="v"><a href="mailto:klaproosinterieur@gmail.com">klaproosinterieur@gmail.com</a></div></div>
+              </li>
+              <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l1 4v2a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span>
+                <div><div class="k">Telefoon</div><div class="v"><a href="tel:+31645968633">+31 6 45 96 86 33</a></div></div>
+              </li>
+              <li>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                <div><div class="k">Openingstijden</div><div class="v">Op afspraak</div></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact__form" data-reveal data-delay="1">
+            <!-- Consultation Gateway Microcopy + CTA -->
+            <div class="contact__gateway" data-reveal>
+              <p class="contact__gateway-note">Voor een snelle intake gebruikt u onderstaand formulier. Voor een uitgebreide aanvraag start u direct.</p>
+              <button type="button" class="btn-x btn-brass contact__gateway-cta" id="contactGatewayCta" aria-label="Vrijblijvende consultatie aanvragen">
+                START UW AANVRAAG
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row two">
+                <div>
+                  <label class="form-label" for="cf-name">Uw naam</label>
+                  <input class="form-control-x" type="text" id="cf-name" name="name" placeholder="bijv. Emma de Vries" required>
+                  <span class="form-error" data-error>Vul alstublieft uw naam in.</span>
+                </div>
+                <div>
+                  <label class="form-label" for="cf-email">E-mailadres</label>
+                  <input class="form-control-x" type="email" id="cf-email" name="email" placeholder="emma@voorbeeld.nl" required>
+                  <span class="form-error" data-error>Vul een geldig e-mailadres in.</span>
+                </div>
+              </div>
+
+              <div class="form-row two">
+                <div>
+                  <label class="form-label" for="cf-phone">Telefoonnummer</label>
+                  <input class="form-control-x" type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="+31 6 12345678" required>
+                  <span class="form-error" data-error>Vul alstublieft uw telefoonnummer in.</span>
+                </div>
+                <div style="display: flex; align-items: end;">
+                  <p class="form-note" style="font-size: .82rem; color: var(--stone); margin: 0; padding-bottom: .5rem;">We gebruiken dit om uw eerste adviesgesprek in te plannen.</p>
+                </div>
+              </div>
+
+              <div class="form-row two">
+                <div>
+                  <label class="form-label" for="cf-type">Gewenste dienst</label>
+                  <select class="form-control-x" id="cf-type" name="type" required>
+                    <option value="">Selecteer een dienst…</option>
+                    <option value="Online Interior Advice">Online Interieuradvies</option>
+                    <option value="Home Visit Advice">Interieuradvies aan Huis</option>
+                    <option value="Room Refresh">Room Refresh (Kamer Make-over)</option>
+                    <option value="Complete Room">Complete Ruimte Inrichting</option>
+                    <option value="Whole Home">Totaalconcept Gehele Woning</option>
+                    <option value="Design & Shop">Design &amp; Shop Begeleiding</option>
+                    <option value="Signature Home">Signature Maatwerk Woning</option>
+                  </select>
+                  <span class="form-error" data-error>Kies alstublieft een dienst.</span>
+                </div>
+                <div>
+                  <label class="form-label" for="cf-budget">Indicatief budget</label>
+                  <select class="form-control-x" id="cf-budget" name="budget">
+                    <option value="">Optioneel</option>
+                    <option>Onder €25k</option>
+                    <option>€25k – €75k</option>
+                    <option>€75k – €150k</option>
+                    <option>€150k +</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="cf-message">Omschrijving van uw project</label>
+                <textarea class="form-control-x" id="cf-message" name="message" placeholder="Vertel ons over uw woning, de vertrekken die u wilt aanpakken en uw gewenste tijdlijn..." required></textarea>
+                <span class="form-error" data-error>Geef alstublieft iets meer details (minimaal 10 tekens).</span>
+              </div>
+
+              <button type="submit" class="btn-x btn-solid" style="width:100%; justify-content:center">
+                Aanvraag Verzenden
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="form-note">Door dit te verzenden gaat u ermee akkoord dat wij contact met u opnemen over uw project. Wij delen uw gegevens nooit met derden.</p>
+              <div class="form-success" id="formSuccess" role="status">Hartelijk dank — uw aanvraag is ontvangen. Wij nemen binnen twee werkdagen contact met u op.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CUSTOMER REVIEWS ================= -->
+    <section class="kr-reviews-section" id="klaproos-reviews-section" aria-labelledby="krReviewsHeading">
+      <svg class="kr-reviews-botanical kr-reviews-botanical--tl" viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M12 185 C 45 140, 78 96, 140 52"/>
+        <path d="M58 128 C 36 96, 22 65, 34 38 C 56 48, 72 82, 58 128 Z"/>
+        <path d="M92 94 C 122 86, 152 94, 168 118 C 138 122, 110 112, 92 94 Z"/>
+        <path d="M118 68 C 102 38, 114 16, 138 14 C 146 38, 138 56, 118 68 Z"/>
+      </svg>
+      <svg class="kr-reviews-botanical kr-reviews-botanical--br" viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M12 185 C 45 140, 78 96, 140 52"/>
+        <path d="M58 128 C 36 96, 22 65, 34 38 C 56 48, 72 82, 58 128 Z"/>
+        <path d="M92 94 C 122 86, 152 94, 168 118 C 138 122, 110 112, 92 94 Z"/>
+        <path d="M118 68 C 102 38, 114 16, 138 14 C 146 38, 138 56, 118 68 Z"/>
+      </svg>
+
+      <div class="container-x kr-reviews-container">
+        <header class="kr-reviews-header">
+          <div class="kr-reviews-eyebrow">KLAPROOS INTERIEUR</div>
+          <h2 class="kr-reviews-title" id="krReviewsHeading">Onze Klantbeoordelingen</h2>
+          <p class="kr-reviews-subtitle">Echte verhalen. Echte tevredenheid.</p>
+          <div class="kr-reviews-inline-score">
+            <div class="kr-stars" id="krInlineStars" aria-hidden="true"></div>
+            <div id="krInlineScore">
+              <span class="kr-reviews-score-count">Beoordelingen laden…</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dynamic Rating Summary & Breakdown -->
+        <div class="kr-summary-card" id="krSummaryCard">
+          <div class="kr-summary-score-col">
+            <div class="kr-summary-big" id="krSummaryBig">—</div>
+            <div class="kr-stars kr-summary-stars" id="krSummaryStars" aria-hidden="true"></div>
+            <div class="kr-summary-based" id="krSummaryBased">Gebaseerd op goedgekeurde beoordelingen</div>
+            <div class="kr-avatar-stack" id="krAvatarStack" aria-hidden="true"></div>
+          </div>
+          <div class="kr-summary-bars" id="krSummaryBars"></div>
+        </div>
+
+        <!-- Empty State (shown only when 0 approved reviews) -->
+        <div class="kr-empty-state" id="krEmptyState" hidden>
+          <h3>Nog geen gepubliceerde beoordelingen</h3>
+          <p>Deel als eerste uw ervaring met Klaproos Interieur.</p>
+        </div>
+
+        <!-- Responsive Review Carousel (3 desktop / 2 tablet / 1 mobile) -->
+        <div class="kr-carousel-wrap" id="krCarouselWrap">
+          <button type="button" class="kr-carousel-btn" id="krCarouselPrev" aria-label="Vorige beoordelingen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="kr-carousel-viewport">
+            <div class="kr-carousel-track" id="krCarouselTrack" aria-live="polite"></div>
+          </div>
+          <button type="button" class="kr-carousel-btn" id="krCarouselNext" aria-label="Volgende beoordelingen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="kr-carousel-dots" id="krCarouselDots" aria-label="Paginatie beoordelingen"></div>
+
+        <div class="kr-carousel-cta-row">
+          <button type="button" class="kr-cta-pill" id="krJumpToFormBtn">
+            <span>Deel uw ervaring</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Review Submission Card -->
+        <div class="kr-submit-card">
+          <div class="kr-submit-form-col">
+            <div class="kr-submit-eyebrow">KLAPROOS INTERIEUR</div>
+            <h3 class="kr-submit-title">Deel Uw Beoordeling</h3>
+            <p class="kr-submit-lead">Uw feedback helpt ons om nog mooiere en doordachtere interieurs voor onze opdrachtgevers te creëren.</p>
+
+            <form id="krReviewForm" novalidate>
+              <input type="hidden" id="krRatingValue" name="rating" value="">
+              <input type="text" id="krWebsiteTrap" name="website" class="kr-sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="kr-rating-picker">
+                <div class="kr-rating-stars" role="radiogroup" aria-label="Selecteer aantal sterren">
+                  <button type="button" class="kr-star-btn" data-rating="1" role="radio" aria-checked="false" aria-label="1 ster">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                  <button type="button" class="kr-star-btn" data-rating="2" role="radio" aria-checked="false" aria-label="2 sterren">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                  <button type="button" class="kr-star-btn" data-rating="3" role="radio" aria-checked="false" aria-label="3 sterren">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                  <button type="button" class="kr-star-btn" data-rating="4" role="radio" aria-checked="false" aria-label="4 sterren">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                  <button type="button" class="kr-star-btn" data-rating="5" role="radio" aria-checked="false" aria-label="5 sterren">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                </div>
+                <span class="kr-rating-hint" id="krRatingHint">Selecteer uw beoordeling *</span>
+              </div>
+
+              <div class="kr-form-group">
+                <label class="kr-sr-only" for="krReviewText">Uw beoordeling</label>
+                <textarea class="kr-textarea" id="krReviewText" name="reviewText" maxlength="2000" placeholder="Uw beoordeling... *" required></textarea>
+                <div class="kr-char-meta">
+                  <span></span>
+                  <span id="krCharCount">0 / 2000 tekens</span>
+                </div>
+              </div>
+
+              <div class="kr-form-row-2">
+                <div>
+                  <label class="kr-sr-only" for="krCustomerName">Uw naam</label>
+                  <input class="kr-input" type="text" id="krCustomerName" name="customerName" maxlength="100" placeholder="Uw naam *" required>
+                </div>
+                <div>
+                  <label class="kr-sr-only" for="krCustomerCity">Uw woonplaats</label>
+                  <input class="kr-input" type="text" id="krCustomerCity" name="customerCity" maxlength="100" placeholder="Uw woonplaats (optioneel)">
+                </div>
+              </div>
+
+
+              <div id="krTurnstileWrap" hidden style="margin-bottom: 1rem;"></div>
+
+              <div class="kr-challenge-box" id="krChallengeBox">
+                <label class="kr-challenge-label" id="krChallengeLabel" for="krChallengeAnswer">Beveiligingscontrole wordt geladen…</label>
+                <div class="kr-challenge-controls">
+                  <input class="kr-challenge-input" type="text" inputmode="numeric" id="krChallengeAnswer" autocomplete="off" aria-label="Antwoord beveiligingsvraag">
+                  <button type="button" class="kr-challenge-refresh" id="krChallengeRefresh" title="Nieuwe vraag" aria-label="Nieuwe vraag">↻</button>
+                </div>
+              </div>
+
+              <div class="kr-submit-actions">
+                <button type="submit" class="kr-submit-btn" id="krSubmitBtn">
+                  <span id="krSubmitBtnLabel">Beoordeling versturen</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <div class="kr-form-alert kr-form-alert--error" id="krFormError" role="alert"></div>
+                <div class="kr-form-alert kr-form-alert--success" id="krFormSuccess" role="status"></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="kr-submit-media-col">
+            <img src="/img/serene-curved-mediterranean-living-room.webp" alt="Warm architectonisch interieur ontworpen door Klaproos Interieur" loading="lazy" decoding="async">
+            <div class="kr-submit-media-scrim" aria-hidden="true"></div>
+            <div class="kr-submit-media-arch" aria-hidden="true"></div>
+            <div class="kr-submit-media-quote">“Uw mening is voor ons<br>van grote waarde”</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Lightbox Modal -->
+      <div class="kr-lightbox" id="krLightbox" role="dialog" aria-modal="true" aria-label="Klantfoto">
+        <div class="kr-lightbox__dialog">
+          <button type="button" class="kr-lightbox__close" id="krLightboxClose" aria-label="Sluiten">&times;</button>
+          <img id="krLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container-x">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="Klaproos Interieur — home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="../img/klaproos-logo.webp" alt="Klaproos Logo" width="52" height="52" decoding="async" loading="lazy">
+            </span>
+            Klaproos
+            <span class="brand-sub">Interieur</span>
+          </a>
+          <p>Tactiele en architectonische interieurs gevormd rondom de manier waarop u écht leeft.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/klaproosinterieur/?utm_source=chatgpt.com" aria-label="Klaproos Interieur on Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://wa.me/31645968633" aria-label="Klaproos Interieur on WhatsApp" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+            </a>
+            <a href="tel:+31645968633" aria-label="Klaproos Interieur phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="about.html">Over Klaproos</a></li>
+            <li><a href="service.html">Diensten</a></li>
+            <li><a href="index.html#process">Onze Werkwijze</a></li>
+            <li><a href="index.html#work">Portfolio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Ontdek</h4>
+          <ul>
+            <li><a href="about.html">Over Ons</a></li>
+            <li><a href="index.html#work">Interieur Inspiratie</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="consultation.html">Consultatie</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__kvk">
+        <div class="footer__kvk-title">KVK Gegevens</div>
+        <div class="footer__kvk-grid">
+          <div class="footer__kvk-item">
+            <span class="footer__kvk-label">KVK-nummer</span>
+            <span class="footer__kvk-value"><strong>42216254</strong></span>
+          </div>
+          <div class="footer__kvk-item">
+            <span class="footer__kvk-label">Handelsnaam</span>
+            <span class="footer__kvk-value">Klaproos Interieur</span>
+          </div>
+          <div class="footer__kvk-item">
+            <span class="footer__kvk-label">Inschrijfdatum</span>
+            <span class="footer__kvk-value">9 november 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 Klaproos Interieur · Alle rechten voorbehouden.</p>
+        <p class="footer__meta">Ontworpen door Shaghayegh — Oprichtster &amp; Interieurarchitect · Laatst bijgewerkt: oktober 2026</p>
+      </div>
+    </div>
+
+    <!-- Mobile Botanical Decoration (visible only ≤768px) -->
+    <svg class="footer__mobile-botanical" viewBox="0 0 390 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Main stem (left side) -->
+        <path d="M 80 300 C 75 250 85 200 70 150 C 58 110 65 70 72 30" stroke-width="1.2" opacity="0.35"/>
+        
+        <!-- Second stem (center-left) -->
+        <path d="M 150 300 C 155 260 140 220 148 175 C 155 140 145 100 155 60" stroke-width="1" opacity="0.28"/>
+        
+        <!-- Third stem (right side) -->
+        <path d="M 310 300 C 315 260 305 210 318 165 C 328 128 320 85 325 45" stroke-width="1" opacity="0.25"/>
+        
+        <!-- Small leaf on left stem (around y=200) -->
+        <path d="M 70 200 C 50 190 38 178 42 165 C 58 172 68 185 70 200 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.9" opacity="0.4"/>
+        
+        <!-- Small leaf right of left stem (around y=160) -->
+        <path d="M 73 160 C 95 150 110 155 112 168 C 96 168 80 162 73 160 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.9" opacity="0.4"/>
+        
+        <!-- Leaf on second stem (around y=180) -->
+        <path d="M 148 180 C 128 172 118 160 122 148 C 138 153 146 165 148 180 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.9" opacity="0.35"/>
+        
+        <!-- Leaf on second stem right side (around y=130) -->
+        <path d="M 150 130 C 170 122 182 128 182 140 C 168 140 155 135 150 130 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.9" opacity="0.35"/>
+        
+        <!-- Tiny poppy bud left stem top -->
+        <path d="M 72 30 C 65 22 60 12 65 5 C 72 0 80 8 78 18 C 76 26 72 30 72 30 Z" fill="rgba(198,165,106,0.08)" stroke-width="1" opacity="0.4"/>
+        
+        <!-- Tiny poppy bud second stem top -->
+        <path d="M 155 60 C 150 50 148 38 154 32 C 160 26 168 32 166 42 C 163 52 155 60 155 60 Z" fill="rgba(198,165,106,0.08)" stroke-width="1" opacity="0.4"/>
+        
+        <!-- Small floating petal -->
+        <path d="M 220 120 C 215 112 218 105 226 108 C 232 112 228 122 220 120 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.8" opacity="0.3"/>
+        
+        <!-- Right stem small leaf -->
+        <path d="M 318 165 C 338 158 350 164 350 176 C 336 176 322 170 318 165 Z" fill="rgba(198,165,106,0.06)" stroke-width="0.9" opacity="0.25"/>
+        
+        <!-- Right stem tiny bud top -->
+        <path d="M 325 45 C 320 36 318 26 323 20 C 330 15 337 22 334 32 C 331 40 325 45 325 45 Z" fill="rgba(198,165,106,0.06)" stroke-width="1" opacity="0.3"/>
+      </g>
+    </svg>
+
+    <!-- Linear Poppy Motif (گل شقایق خطی لوکس) -->
+    <svg class="footer__poppy-art" viewBox="0 0 400 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="poppyGlow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8B5AC" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#C6786B" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Main stem with natural organic curve -->
+        <path d="M 240 480 C 235 400 210 320 225 240 C 235 190 250 160 255 130" stroke-width="1.8" />
+        <!-- Secondary stem with nodding bud -->
+        <path d="M 218 340 C 170 300 130 250 145 180 C 152 145 135 110 115 100" stroke-width="1.5" />
+        
+        <!-- Nodding poppy bud -->
+        <path d="M 115 100 C 105 95 95 105 95 120 C 95 135 110 145 125 135 C 135 125 130 108 115 100 Z" fill="url(#poppyGlow)" stroke-width="1.3" />
+        <path d="M 102 108 C 108 118 115 126 122 130" stroke-width="0.9" opacity="0.7"/>
+        <path d="M 115 95 C 112 85 108 78 105 72" stroke-width="1.2"/>
+
+        <!-- Small leaf accents on stem -->
+        <path d="M 228 360 C 255 350 280 365 295 385 C 275 385 250 378 226 366" stroke-width="1.2" fill="url(#poppyGlow)" opacity="0.8"/>
+        <path d="M 221 285 C 195 280 175 292 160 308 C 178 306 202 298 223 288" stroke-width="1.2" fill="url(#poppyGlow)" opacity="0.8"/>
+
+        <!-- Main Poppy Blossom -->
+        <!-- Outer Petal Back Left -->
+        <path d="M 255 130 C 220 120 170 90 175 45 C 190 15 245 25 260 55 C 265 85 260 110 255 130 Z" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 195 40 C 215 65 235 90 255 125" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 220 30 C 235 55 248 85 257 120" stroke-width="0.8" opacity="0.6"/>
+
+        <!-- Outer Petal Back Right -->
+        <path d="M 255 130 C 285 115 340 95 355 55 C 365 25 315 10 285 30 C 265 50 258 90 255 130 Z" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 330 45 C 310 70 285 95 258 126" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 300 25 C 285 55 272 85 256 120" stroke-width="0.8" opacity="0.6"/>
+
+        <!-- Left Main Petal -->
+        <path d="M 255 130 C 210 135 150 125 140 85 C 130 50 170 40 205 60 C 235 75 250 105 255 130 Z" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 160 75 C 190 90 220 110 252 128" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 175 62 C 205 80 230 102 254 126" stroke-width="0.8" opacity="0.6"/>
+
+        <!-- Right Main Petal -->
+        <path d="M 255 130 C 295 135 355 130 370 95 C 382 60 340 45 305 65 C 275 80 260 105 255 130 Z" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 350 82 C 320 95 290 112 258 128" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 330 65 C 305 82 280 105 256 126" stroke-width="0.8" opacity="0.6"/>
+
+        <!-- Foreground Petal Front -->
+        <path d="M 215 115 C 205 145 230 175 255 175 C 280 175 305 145 295 115 C 280 135 230 135 215 115 Z" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 235 155 C 245 145 255 138 255 130" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 275 155 C 265 145 255 138 255 130" stroke-width="0.8" opacity="0.6"/>
+
+        <!-- Center Poppy Seed Capsule (Crowned disc) -->
+        <ellipse cx="255" cy="122" rx="9" ry="8" fill="url(#poppyGlow)" stroke-width="1.4" />
+        <path d="M 255 114 L 255 130" stroke-width="1" />
+        <path d="M 247 118 L 263 126" stroke-width="1" />
+        <path d="M 247 126 L 263 118" stroke-width="1" />
+        <circle cx="255" cy="122" r="3" fill="currentColor" stroke="none" opacity="0.85"/>
+
+        <!-- Radiating Delicate Stamen lines around capsule -->
+        <circle cx="242" cy="112" r="1.2" fill="currentColor" />
+        <circle cx="246" cy="107" r="1.2" fill="currentColor" />
+        <circle cx="255" cy="104" r="1.2" fill="currentColor" />
+        <circle cx="264" cy="107" r="1.2" fill="currentColor" />
+        <circle cx="268" cy="112" r="1.2" fill="currentColor" />
+        <circle cx="270" cy="122" r="1.2" fill="currentColor" />
+        <circle cx="268" cy="132" r="1.2" fill="currentColor" />
+        <circle cx="262" cy="138" r="1.2" fill="currentColor" />
+        <circle cx="248" cy="138" r="1.2" fill="currentColor" />
+        <circle cx="242" cy="132" r="1.2" fill="currentColor" />
+        <circle cx="240" cy="122" r="1.2" fill="currentColor" />
+
+        <path d="M 250 116 L 244 113" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 252 115 L 248 109" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 255 114 L 255 106" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 258 115 L 262 109" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 260 116 L 266 113" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 262 122 L 268 122" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 260 128 L 266 131" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 258 129 L 261 136" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 252 129 L 249 136" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 250 128 L 244 131" stroke-width="0.8" opacity="0.7"/>
+        <path d="M 248 122 L 242 122" stroke-width="0.8" opacity="0.7"/>
+      </g>
+    </svg>
+  </footer>
+
+  <script defer src="../js/transitions.min.js"></script>
+  <script defer src="../js/before-after-renderer.min.js?v=3"></script>
+  <script defer src="../js/main.min.js?v=10"></script>
+  <script defer src="../js/contact-form-integration.min.js?v=8"></script>
+  <script defer src="../js/consultation-widget.min.js?v=2"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="../js/accordion-gallery.min.js?v=15"></script>
+  
+  <!-- Wire Contact Gateway CTA -->
+  <script>
+  (function() {
+    'use strict';
+    var btn = document.getElementById('contactGatewayCta');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        if (window.kpOpenConsultation) {
+          window.kpOpenConsultation();
+        }
+      });
+    }
+  })();
+  </script>
+
+  <!-- Structured Data: Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Klaproos Interieur",
+    "url": "https://klaproosinterieur.nl",
+    "logo": "https://klaproosinterieur.nl/img/klaproos-logo.webp",
+    "description": "Interieur ontwerp en meubel atelier dat warme, tactiele, architectonische woningen creëert",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+31-6-45968633",
+      "contactType": "Customer Service",
+      "email": "klaproosinterieur@gmail.com",
+      "areaServed": "NL",
+      "availableLanguage": ["nl", "en"]
+    }
+  }
+  </script>
+
+  <!-- Structured Data: WebSite Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Klaproos Interieur",
+    "url": "https://klaproosinterieur.nl",
+    "description": "Interieur ontwerp en meubel atelier — professionele advies diensten",
+    "inLanguage": "nl",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Klaproos Interieur"
+    }
+  }
+  </script>
+  <script defer src="/js/reviews.min.js?v=2"></script>
+  <script defer src="/js/cms-runtime.js?v=2"></script>
+</body>
+</html>

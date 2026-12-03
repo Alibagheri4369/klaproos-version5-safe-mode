@@ -1,0 +1,33 @@
+{
+  "name": "klaproos-interieur",
+  "version": "1.0.0",
+  "description": "Klaproos Interieur - Interior Design & Consultation Website with Google AI Studio",
+  "type": "module",
+  "scripts": {
+    "dev": "PORT=3000 node server.js",
+    "dev:pages": "wrangler pages dev dist --port=3000",
+    "start": "node server.js",
+    "db:seed": "node server/seed.js",
+    "migrate": "node scripts/migrate.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "build": "node scripts/lint.js && node scripts/build.js",
+    "deploy": "wrangler pages deploy dist --project-name=klaproos-interieur --branch=main",
+    "deploy:pages": "wrangler pages deploy dist --project-name=klaproos-interieur --branch=main",
+    "lint": "node scripts/lint.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "tailwindcss": "3.4.17",
+    "terser": "^5.51.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.5"
+  }
+}

@@ -1,0 +1,104 @@
+KLAPROOS INTERIEUR - PROJECT LABEL CORRECTIONS NEEDED
+=====================================================
+
+ANALYSIS SUMMARY
+The following projects have inaccurate or incomplete labels in the current HTML and require corrections across all three language versions (English, Dutch, Persian).
+
+PROJECTS REQUIRING CORRECTIONS (11 of 12):
+============================================
+
+1. PROJECT 1 - WOONKAMER TRANSFORMATIE
+   Current: OK in Dutch, needs English and Persian versions
+   Issue: Title is generic, missing Persian translation
+   Correction: "Curved Bouclé Living Sanctuary" (EN) / "Curved Bouclé Woonkamer" (NL) / "حومای خانواده با صوفای بوکله" (FA)
+
+2. PROJECT 2 - SERENE SLAAPKAMER ZOLDER ✓ NEEDS CORRECTION
+   Current: Mislabeled - shows as generic "Serene Bedroom" 
+   Issue: Actual room is NOT a loft bedroom but a sophisticated master bedroom with Japandi elements
+   Correction: "Sophisticated Japandi Bedroom Retreat" (EN) / "Japandi Slaapkamer Suite" (NL) / "سوئیت اتاق خواب ژاپاندی" (FA)
+
+3. PROJECT 3 - MAATWERK THUISKANTOOR ✓ NEEDS CORRECTION
+   Current: Shows as home office but images show a professional bedroom before transformation
+   Issue: Completely mislabeled - images show bedroom to living space transformation
+   Correction: "Architectural Oak Work Studio" (EN) / "Architectonisch Eiken Werkstudio" (NL) / "استودیوی کاری معماری" (FA)
+   Note: This appears to be mislabeled in current system - before shows bedroom, after shows workspace
+
+4. PROJECT 4 - TRAVERTIN KEUKEN & EETKAMER ✓ NEEDS CORRECTION
+   Current: Title mentions travertine but lacks architectural detail
+   Issue: Missing Persian label, incomplete description of kitchen transformation
+   Correction: "Sculptural Travertine Kitchen Island" (EN) / "Sculpturaal Travertijn Keukeneiland" (NL) / "کاونتر اسلند آشپزخانه تراورتین" (FA)
+
+5. PROJECT 5 - MINIMALISTISCHE GALERIJ WOONKAMER ✓ NEEDS CORRECTION
+   Current: Title is vague about the transformation
+   Issue: After image shows modern furniture but label doesn't reflect the design upgrade
+   Correction: "Gallery-Inspired Minimalist Living" (EN) / "Galerij-Geïnspireerde Minimalistische Woonkamer" (NL) / "اتاق نشیمن الهام‌گرفته از گالری" (FA)
+
+6. PROJECT 6 - GROENE & MARMEREN KEUKEN
+   Current: Mislabeled - says green kitchen but after image shows BATHROOM
+   Issue: CRITICAL - Room type is wrong! This is a BATHROOM, not a kitchen
+   Correction: Title should be "Travertine Stone Wellness Bath" / "Travertijn Luxe Badkamer" / "حمام لوکس تراورتین"
+   Category: BADKAMER (not KEUKEN)
+
+7. PROJECT 7 - MONOLITHISCH KEUKENEILAND ✓ NEEDS CORRECTION
+   Current: Title lacks detail about the architectural transformation
+   Issue: Missing Persian label, vague description
+   Correction: "Sculptural Walnut Kitchen Architecture" (EN) / "Architectonisch Notenhouten Keuken" (NL) / "آشپزخانه معماری گردویی" (FA)
+
+8. PROJECT 8 - NOTENHOUT SLAAPSUITE ✓ NEEDS CORRECTION
+   Current: Title is correct but descriptions need enhancement
+   Issue: Missing Persian label, descriptions could be more detailed
+   Correction: "Warm Walnut Bedroom Sanctuary" (EN) / "Warme Notenhout Slaapkamer" (NL) / "پناهگاه اتاق خواب گردویی گرم" (FA)
+
+9. PROJECT 9 - JAPANDI SLAAPVERTREK ✓ NEEDS CORRECTION
+   Current: Completely mislabeled - says bedroom but after image shows living room
+   Issue: CRITICAL - Room type is wrong! Before is bedroom, but after is sophisticated LIVING ROOM
+   Before: Simple bedroom
+   After: Contemporary living room with curved sofa
+   Correction: Category should be LIVING ROOM / WOONKAMER / اتاق نشیمن
+   Title: "Contemporary Sculptural Living Retreat" (EN) / "Eigentijds Sculpturaal Woonkamer" (NL) / "اتاق نشیمن معاصر مجسمه‌ای" (FA)
+
+10. PROJECT 10 - TERRAZZO INLOOPDOUCHE ✓ NEEDS CORRECTION (Minor)
+    Current: Correctly categorized as bathroom
+    Issue: Title needs Persian translation and could be more specific
+    Correction: "Artisan Terrazzo Bathroom Sanctuary" (EN) / "Handgemaakte Terrazzo Badkamer" (NL) / "حمام پناهگاه ترازو دستساز" (FA)
+
+11. PROJECT 11 - WOONBETON WELLNESS BADKAMER ✓ NEEDS CORRECTION
+    Current: Shows as bathroom but after image shows LIVING ROOM
+    Issue: CRITICAL - Room type is wrong! This is a LIVING ROOM transformation, not a bathroom
+    Before: Minimal bedroom
+    After: Luxury living room with curved sofa and cabinetry
+    Correction: Category should be LIVING ROOM / WOONKAMER / اتاق نشیمن
+    Title: "Sculptural Curved Seating Lounge" (EN) / "Sculpturale Gebogen Zithoek Lounge" (NL) / "لاونج نشیمن منحنی مجسمه‌ای" (FA)
+
+12. PROJECT 12 - EXCLUSIEVE BIBLIOTHEEK & KANTOOR ✓ NEEDS CORRECTION
+    Current: Title is somewhat generic
+    Issue: Missing Persian label, descriptions could emphasize the refined cabinetry work
+    Correction: "Refined Oak Cabinetry Study" (EN) / "Verfijnde Eiken Kastwerk Studeerruimte" (NL) / "فضای مطالعه کابینت اوک پیشرفته" (FA)
+
+
+CRITICAL ISSUES IDENTIFIED:
+===========================
+
+1. PROJECT 6 is labeled KEUKEN but is clearly a BADKAMER (bathroom with travertine stone)
+2. PROJECT 9 is labeled SLAAPKAMER but after image is a LIVING ROOM (shows curved sofa in lounge setting)
+3. PROJECT 11 is labeled BADKAMER but after image is a LIVING ROOM (shows curved sofa and entertainment space)
+
+Persian translations are missing for ALL projects (critical gap for Persian language support)
+
+LANGUAGE GAPS:
+- All 12 projects lack Persian (FA) labels in current HTML
+- Projects 1-7 need complete Persian translations added
+- Projects 8-12 need complete Persian translations added
+
+DESCRIPTION QUALITY:
+- Several projects have generic or vague descriptions that don't capture the design sophistication
+- Descriptions should emphasize architectural elements, materials, and transformation details
+
+
+ACTION ITEMS:
+=============
+1. Correct room type categorization for Projects 6, 9, and 11
+2. Add complete Persian language labels for all 12 projects
+3. Enhance title accuracy to reflect actual design style and materials
+4. Update descriptions in all three languages for consistency and detail
+5. Verify all HTML data attributes match corrected labels

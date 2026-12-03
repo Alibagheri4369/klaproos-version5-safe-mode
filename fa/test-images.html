@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test - Before/After Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f5f5f5;
+    }
+    .project {
+      margin-bottom: 3rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .label {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .success {
+      color: green;
+    }
+    .error {
+      color: red;
+      border: 2px solid red;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Test - Before/After Images</h1>
+  <p>این صفحه برای تست لود شدن تصاویر است</p>
+
+  <div class="project">
+    <h2>پروژه 1: بازسازی کامل سالن پذیرایی</h2>
+    <div class="images">
+      <div>
+        <div class="label">قبل</div>
+        <img src="../img/before-after/before/project-1-before.webp" alt="Before" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر قبل لود نشد!</div>'">
+      </div>
+      <div>
+        <div class="label">بعد</div>
+        <img src="../img/before-after/after/project-1-after.webp" alt="After" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر بعد لود نشد!</div>'">
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <h2>پروژه 2: سوئیت خواب آرامش‌بخش شیروانی</h2>
+    <div class="images">
+      <div>
+        <div class="label">قبل</div>
+        <img src="../img/before-after/before/project-2-before.webp" alt="Before" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر قبل لود نشد!</div>'">
+      </div>
+      <div>
+        <div class="label">بعد</div>
+        <img src="../img/before-after/after/project-2-after.webp" alt="After" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر بعد لود نشد!</div>'">
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <h2>پروژه 12: کتابخانه و دفتر کار لوکس</h2>
+    <div class="images">
+      <div>
+        <div class="label">قبل</div>
+        <img src="../img/before-after/before/project-12-before.webp" alt="Before" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر قبل لود نشد!</div>'">
+      </div>
+      <div>
+        <div class="label">بعد</div>
+        <img src="../img/before-after/after/project-12-after.webp" alt="After" onerror="this.parentElement.innerHTML='<div class=error>❌ تصویر بعد لود نشد!</div>'">
+      </div>
+    </div>
+  </div>
+
+  <div class="success" style="padding: 1rem; background: #e8f5e9; border-radius: 8px; margin-top: 2rem;">
+    ✅ اگر همه تصاویر بالا نمایش داده شدند، یعنی مسیرها صحیح هستند!
+  </div>
+
+  <script>
+    window.addEventListener('load', function() {
+      const images = document.querySelectorAll('img');
+      let loaded = 0;
+      let failed = 0;
+      
+      images.forEach(img => {
+        if (img.complete && img.naturalHeight !== 0) {
+          loaded++;
+        } else if (img.complete && img.naturalHeight === 0) {
+          failed++;
+        }
+      });
+      
+      console.log(`✅ Loaded: ${loaded} images`);
+      console.log(`❌ Failed: ${failed} images`);
+      console.log(`📊 Total: ${images.length} images`);
+    });
+  </script>
+</body>
+</html>
