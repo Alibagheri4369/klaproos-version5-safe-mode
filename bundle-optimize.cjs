@@ -5,6 +5,18 @@ const terser = require('terser');
 
 console.log('--- Starting Advanced Optimization & Bundling ---');
 
+// Unique version per build -> cache-busting for local assets.
+// Keeps long "immutable" caching while making new deploys show up instantly.
+const BUILD_VERSION = process.env.BUILD_VERSION || Date.now().toString(36);
+
+// Append/replace ?v=<build> on local css/js/img references (incl. srcset).
+function bustAssets(html) {
+  return html.replace(
+    /((?:\.\.\/|\/)?(?:css|js|img|admin)\/[^"'\s,)>?]+?\.(?:css|js|webp|png|jpe?g|svg))(\?v=[^"'\s,)>]*)?/g,
+    (match, url) => `${url}?v=${BUILD_VERSION}`
+  );
+}
+
 // 1. Combine & Minify CSS
 const cssFilesForMain = [
   'css/typography-normalize.css',
@@ -143,6 +155,7 @@ function processAllHtmlFiles() {
     if (fs.existsSync(fullPath)) {
       let rawHtml = fs.readFileSync(fullPath, 'utf8');
       let optHtml = optimizeHtmlHeadAndAssets(rawHtml, item.isSubDir);
+      optHtml = bustAssets(optHtml);
       fs.writeFileSync(fullPath, optHtml, 'utf8');
       console.log(`✓ Processed HTML: ${item.path}`);
     }
