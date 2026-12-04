@@ -1,0 +1,17 @@
+name = "klaproos-interieur"
+compatibility_date = "2026-01-29"
+compatibility_flags = ["nodejs_compat"]
+
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "klaproos-db"
+database_id = "3e5e3c22-f7b4-40b5-bd17-aaf68074a624"
+
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "b862ccc639774bea9ae0e91dc026f10f"
+
+# Secrets (e.g. KLAPROOS_ADMIN_PASSWORD) are managed via Cloudflare, not committed here:
+#   wrangler pages secret put KLAPROOS_ADMIN_PASSWORD --project-name=klaproos-interieur
